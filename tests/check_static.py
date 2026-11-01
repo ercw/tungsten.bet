@@ -134,7 +134,10 @@ check("hexicans: eight bets in all, Hviid's two in one box", sum(len(b["bet"]) f
 check("hexicans: screenshot quotes say who said them", all(t.get("by") for b in hx for t in b["terms"] if t.get("image")))
 hx_imgs = [b["avatar"] for b in hx if b.get("avatar")] + [e["file"] for b in hx for e in b.get("exhibits", [])]
 check("hexicans: every image it shows is in deploy/img/hexicans", all((ROOT / "deploy" / "img" / "hexicans" / f).is_file() for f in hx_imgs), str([f for f in hx_imgs if not (ROOT / "deploy" / "img" / "hexicans" / f).is_file()]))
-check("hexicans: every exhibit points at an archived post", all(e["post"] in posts for b in hx for e in b.get("exhibits", [])))
+check("hexicans: exhibits cite archived posts or explicitly identify recovered images", all(e["post"] in posts if e.get("post") else bool(e.get("recovered_source")) for b in hx for e in b.get("exhibits", [])))
+katie_exhibits = next(b for b in hx if b["id"] == "katie")["exhibits"]
+check("hexicans: Katie's cartoon and mousepad follow her prediction, before the later money posts", [e["file"] for e in katie_exhibits] == ["katie-14000x.jpg", "katie-hviid-testnet-cartoon.jpg", "katie-mousepad.jpg", "katie-another-40k.jpg", "katie-told-you-so.jpg", "katie-lost-chart.jpg"])
+check("hexicans: the mousepad caption quotes its archived source", "Too Spooky’s Mousepad came in the mail today." in posts["1792055077458616619"]["text"])
 check("pls_daily.json: no day at or above $0.001 (every PLS bet's line)", all(v < 0.001 for _, v in pls["prices"]), str(max(pls["prices"], key=lambda x: x[1])))
 
 # ---- built pages are what the data builds ----

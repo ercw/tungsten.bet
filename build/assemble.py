@@ -817,8 +817,9 @@ def build_hexicans(posts):
         return (f'<q>{H.escape(t["quote"])}</q> <span class="dim">@{H.escape(t.get("by", p["user"]))}, '
                 f'{hx_day(p["at"][:10])}</span> <a class="x" href="{H.escape(url)}" target="_blank" rel="noopener">[x]</a>')
     def exhibit(e, cls=""):
-        p = posts[e["post"]]
-        return (f'<figure class="ex {cls}"><a href="{H.escape(p["url"])}" target="_blank" rel="noopener"><img src="/img/hexicans/{H.escape(e["file"])}" '
+        # A recovered image without a verified public post links to its own full-size file.
+        url = posts[e["post"]]["url"] if e.get("post") else f'/img/hexicans/{e["file"]}'
+        return (f'<figure class="ex {cls}"><a href="{H.escape(url)}" target="_blank" rel="noopener"><img src="/img/hexicans/{H.escape(e["file"])}" '
                 f'alt="{H.escape(e["alt"])}" loading="lazy"></a><figcaption>{H.escape(e["cap"])}</figcaption></figure>')
     arts = []
     for i, b in enumerate(bets, 1):
