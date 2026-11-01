@@ -850,7 +850,16 @@ def build_hexicans(posts):
                     for pid in paragraph.get("posts", [])
                 )
                 paragraphs.append(f'<p>{H.escape(paragraph["text"])} {links}</p>')
-            story_row = f'\n          <dt>{H.escape(story["label"])}</dt><dd class="side-story">{"".join(paragraphs)}</dd>'
+            person = story.get("person")
+            heading = ""
+            if person:
+                heading = (
+                    f'<div class="guarantor-heading"><a href="https://x.com/{H.escape(person["handle"])}" target="_blank" rel="noopener">'
+                    f'<img src="/img/hexicans/{H.escape(person["image"])}" width="112" height="112" alt="{H.escape(person["alt"])}" loading="lazy"></a>'
+                    f'<div><h4>{H.escape(person["name"])}</h4><a href="https://x.com/{H.escape(person["handle"])}" target="_blank" rel="noopener">'
+                    f'@{H.escape(person["handle"])}</a><div class="dim">Katie’s partner · the solvency reference</div></div></div>'
+                )
+            story_row = f'\n          <dt>{H.escape(story["label"])}</dt><dd class="side-story">{heading}{"".join(paragraphs)}</dd>'
         arts.append(f"""      <article class="box hbet {b["camp"]}" id="bet-{H.escape(b["id"])}">
         <span class="box-t">#{i} · <span class="tag">{"HEX" if b["camp"] == "hex" else "PulseChain"}</span></span><span class="box-t r">{stake}</span>
         {who_row}

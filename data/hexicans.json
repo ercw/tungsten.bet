@@ -328,6 +328,13 @@
     ],
     "side_story": {
       "label": "the guarantor",
+      "person": {
+        "name": "Gib",
+        "handle": "gibmercs",
+        "image": "gib-profile.jpg",
+        "alt": "Gib’s X profile photo: dark curly hair and a trimmed beard, seated in a blue-and-black chair",
+        "image_source": "https://pbs.twimg.com/profile_images/1796345295611305984/2G9R3zi-_200x200.jpg"
+      },
       "paragraphs": [
         {
           "text": "Her solvency reference was her partner Gib, @gibmercs. His own $10,000 INC-versus-9MM bet came with a payment plan: “~2/3 months,” once he was back in the country with his computer. Katie explained he’d forgotten his Trezor in Australia. “Yes I have 50k, yes he has 10k lol.”",
