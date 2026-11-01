@@ -819,8 +819,9 @@ def build_hexicans(posts):
     def exhibit(e, cls=""):
         # A recovered image without a verified public post links to its own full-size file.
         url = posts[e["post"]]["url"] if e.get("post") else f'/img/hexicans/{e["file"]}'
+        size = f' width="{int(e["display_width"])}"' if e.get("display_width") else ""
         return (f'<figure class="ex {cls}"><a href="{H.escape(url)}" target="_blank" rel="noopener"><img src="/img/hexicans/{H.escape(e["file"])}" '
-                f'alt="{H.escape(e["alt"])}" loading="lazy"></a><figcaption>{H.escape(e["cap"])}</figcaption></figure>')
+                f'alt="{H.escape(e["alt"])}"{size} loading="lazy"></a><figcaption>{H.escape(e["cap"])}</figcaption></figure>')
     arts = []
     for i, b in enumerate(bets, 1):
         who = f'{H.escape(b["who"]["name"])} <a href="https://x.com/{H.escape(b["who"]["handle"])}" target="_blank" rel="noopener">@{H.escape(b["who"]["handle"])}</a>'

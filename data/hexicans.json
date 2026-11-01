@@ -272,12 +272,14 @@
       },
       {
         "file": "katie-hviid-testnet-cartoon.jpg",
+        "display_width": 560,
         "recovered_source": "Original image recovered from Eric's Photos library, IMG_4255.JPG; public post not yet identified.",
         "alt": "Two screaming Wojak-style women flank a collage of Katie and Hviid posts predicting that PulseChain Testnet V3 is imminent",
         "cap": "“Testnet V3 is imminent.” Katie and Hviid’s pre-launch posts, collected into one meme."
       },
       {
         "file": "katie-mousepad.jpg",
+        "display_width": 560,
         "post": "1792055077458616619",
         "alt": "A custom contoured mousepad printed with Katie's beach selfie, photographed on a wooden desk",
         "cap": "The fan merchandise. @yourfriendSOMMI, 19 May 2024: “Too Spooky’s Mousepad came in the mail today.”"
