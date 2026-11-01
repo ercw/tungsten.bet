@@ -840,13 +840,24 @@ def build_hexicans(posts):
         exs = "".join(exhibit(e) for e in b.get("exhibits", []))
         after = sorted(b.get("after", []), key=lambda t: posts[t["post"]]["at"])
         after_row = (f'\n          <dt>paying up</dt><dd class="words">{"<br>".join(quote(t) for t in after)}</dd>' if after else "")
+        story = b.get("side_story")
+        story_row = ""
+        if story:
+            paragraphs = []
+            for paragraph in story["paragraphs"]:
+                links = " ".join(
+                    f'<a class="x" href="{H.escape(posts[pid]["url"])}" target="_blank" rel="noopener">[x]</a>'
+                    for pid in paragraph.get("posts", [])
+                )
+                paragraphs.append(f'<p>{H.escape(paragraph["text"])} {links}</p>')
+            story_row = f'\n          <dt>{H.escape(story["label"])}</dt><dd class="side-story">{"".join(paragraphs)}</dd>'
         arts.append(f"""      <article class="box hbet {b["camp"]}" id="bet-{H.escape(b["id"])}">
         <span class="box-t">#{i} · <span class="tag">{"HEX" if b["camp"] == "hex" else "PulseChain"}</span></span><span class="box-t r">{stake}</span>
         {who_row}
         <dl class="kv">
           <dt>the bet</dt><dd>{"<br>".join(H.escape(x) for x in b["bet"])}</dd>
           <dt>their words</dt><dd class="words">{"<br>".join(quote(t) for t in sorted(b["terms"], key=lambda t: posts[t["post"]]["at"]))}</dd>
-          <dt>what happened</dt><dd>{H.escape(b["result"])} <a class="x" href="{H.escape(b["check_url"])}" target="_blank" rel="noopener">[prices]</a></dd>{after_row}
+          <dt>what happened</dt><dd>{H.escape(b["result"])} <a class="x" href="{H.escape(b["check_url"])}" target="_blank" rel="noopener">[prices]</a></dd>{story_row}{after_row}
           <dt>paid</dt><dd>{paid}</dd>
         </dl>{exs}
       </article>""")

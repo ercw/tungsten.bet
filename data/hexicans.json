@@ -326,6 +326,23 @@
         "quote": "abandon his account when I win just like Katie P"
       }
     ],
+    "side_story": {
+      "label": "the guarantor",
+      "paragraphs": [
+        {
+          "text": "Her solvency reference was her partner Gib, @gibmercs. His own $10,000 INC-versus-9MM bet came with a payment plan: “~2/3 months,” once he was back in the country with his computer. Katie explained he’d forgotten his Trezor in Australia. “Yes I have 50k, yes he has 10k lol.”",
+          "posts": ["1877878662873120889", "1876103046834295186", "1877886831255257490"]
+        },
+        {
+          "text": "By March, Eric was still asking. On the day Katie conceded her own bet, she also reported Gib had been in a major car crash. Later she said he was home.",
+          "posts": ["1903175237979562429", "1909185103676490021", "1914601018190631226"]
+        },
+        {
+          "text": "Two people vouching for each other. No escrow.",
+          "posts": []
+        }
+      ]
+    },
     "paid_note": "Conceded on 7 April 2025 and asked for a few weeks."
   },
   {

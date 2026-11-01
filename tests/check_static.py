@@ -138,6 +138,10 @@ check("hexicans: exhibits cite archived posts or explicitly identify recovered i
 katie_exhibits = next(b for b in hx if b["id"] == "katie")["exhibits"]
 check("hexicans: Katie's cartoon and mousepad follow her prediction, before the later money posts", [e["file"] for e in katie_exhibits] == ["katie-14000x.jpg", "katie-hviid-testnet-cartoon.jpg", "katie-mousepad.jpg", "katie-another-40k.jpg", "katie-told-you-so.jpg", "katie-lost-chart.jpg"])
 check("hexicans: the mousepad caption quotes its archived source", "Too Spooky’s Mousepad came in the mail today." in posts["1792055077458616619"]["text"])
+katie_story = next(b for b in hx if b["id"] == "katie")["side_story"]
+check("hexicans: Katie's guarantor aside cites archived primary posts", all(pid in posts for p in katie_story["paragraphs"] for pid in p.get("posts", [])))
+check("hexicans: the Trezor and 2/3-month quotes match their sources", "Yes I have 50k, yes he has 10k lol." in posts["1877886831255257490"]["text"] and "In ~2/3 months I’ll be able to pay" in posts["1876103046834295186"]["text"])
+check("hexicans: Gib's separate bet stays out of Eric's tally", not any(b["who"]["handle"].lower() == "gibmercs" for b in hx))
 check("pls_daily.json: no day at or above $0.001 (every PLS bet's line)", all(v < 0.001 for _, v in pls["prices"]), str(max(pls["prices"], key=lambda x: x[1])))
 
 # ---- built pages are what the data builds ----
