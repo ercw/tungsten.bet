@@ -417,3 +417,30 @@ No caveat text removed; no label, flag or rating of an existing item changed. `d
 - The abstract does not mention AI. A text search of the paper found no other statement about the model, no formal verification, and no proposed experimental test.
 
 **On the page:** added as item P15 (tier 3, llm true, physical false, quantum false, preprint, 2026-11, P 3, H someday, W 3, C 0.5); LADDER row matter false, necessary "arguable", leap none, qubits false, proposed for the author to confirm.
+
+---
+
+# Additions of 30 November 2026, under a looser rule
+
+On 30 November 2026 the maintainer changed the rule for what the James page lists (see CONTRIBUTING.md, rule 1): a credible report of a capability is enough, verified or not, provided the entry says what it rests on. Ten items were added that day. Most had been looked at earlier and left off because their source could not be opened or nothing had been built. Each such caveat begins "Not verified here:". What was and was not read:
+
+| Item | What it is | Read at the source | Not read |
+|---|---|---|---|
+| Q11 | Anthropic's reported quantum algorithm against structured lattices | Scott Aaronson, "Now It Can Be Told", scottaaronson.blog/?p=10405, 30 Nov 2026 | The paper, unreleased at the time; Anthropic's site showed no announcement yet |
+| Q12 | Aaronson–Ambainis conjecture | Aaronson, scottaaronson.blog/?p=10295, 8 Nov 2026 | Physical Superintelligence's post and Lean certificate |
+| Q13 | Quantum X Labs decoder | Nothing; headline and coverage | The press release of 9 Nov 2026 |
+| Q14 | Gemini 4 Argon and AlphaQubit | Nothing; a search engine's rendering of Pushmeet Kohli's post of 13 Oct 2026 | The post on x.com |
+| M10 | OpenAI chip design | Nothing; press coverage of Hot Chips and of the post | OpenAI's post of 18 Nov 2026 (openai.com refuses automated readers) |
+| M11 | OpenAI handheld device | Nothing; press coverage | OpenAI's post of 3 Nov 2026 |
+| M12 | Frostbite processor | Nothing; Tom's Hardware and others | Architect Labs' post of 18 Nov 2026 |
+| M13 | Nottingham pyrochlore coatings | arXiv 2511.21297 abstract and record (26 Nov 2025) | The university's announcement of 26 Oct 2026; the dual-phase detail is from a search summary of the preprint |
+| P16 | Planet candidates with Astra | Nothing; press coverage | OpenAI's post of 24 Nov 2026 |
+| P17 | Grad's conjecture | arXiv 2609.24739 abstract and record (21 Sep 2026) | The paper's statement on language models; the Landreman and DeepMind papers |
+
+Passages relied on for Q11, from Aaronson's post: "it appears that Anthropic is going to imminently release a paper entitled "Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings."" "Specifically, assuming (as I henceforth will) that the claimed result is correct, the structured lattice problems called RingLWE and ModuleLWE can no longer be considered quantumly hard. The AI discovered a quasipolynomial (meaning, n^polylog(n)) time quantum algorithm to solve these problems, albeit one whose constants are apparently bad enough to render it impractical, even supposing you had a scalable quantum computer capable of running (e.g.) Shor's factoring algorithm." "this is a huge development in cryptanalysis, but not an imminent danger to current encryption: firstly because the attack needs a quantum computer, secondly because of the huge constants, thirdly because these ModuleLWE-based systems apparently aren't used in isolation even when they're currently used." "stuff like generic LWE and lattice problems, which are apparently still standing".
+
+Passages for Q12, from Aaronson's post of 8 Nov: "a startup called Physical Superintelligence has announced a proof of the AA Conjecture, specifically showing that there's a variable of influence at least ~1/d6, which they say they obtained using their proprietary research harness on an internal Claude model. (What role the harness played, compared to the internal model, is something I don't know.) The effort was led by David Turturean and Jim Halverson at PSI." "there's a Lean certificate, and secondly, human experts … have already gone over it and understood it." "No, this doesn't kill quantum supremacy, or change how we build quantum computers".
+
+Still left off, for reasons other than verification: NVIDIA's decoder of 16 Nov (its authors present it as a conventional algorithm, not an AI result); biology (protein binders, vault particles, AlphaGenome 2, GPT-6 protein design), which James set aside; and pure computer science such as the Exponential Time Hypothesis, VP versus VNP and the Unique Games Conjecture, apart from what item P9 already notes.
+
+Ladder rows for all ten are proposals for the author to confirm. Three reach step 1 of James's test (M10, M11, M13); none reaches step 2.

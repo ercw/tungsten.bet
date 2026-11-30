@@ -69,6 +69,34 @@
     "qubits": true,
     "why": "Quantum programs verified by formal proof; nothing ran on hardware. As Q8, relevant to running algorithms on qubits, but nothing was built."
   },
+  "Q11": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": true,
+    "why": "A quantum algorithm found by an AI, for the kind of machine James doubts. It raises what a quantum computer could do and builds none. Reported, with the paper still unreleased."
+  },
+  "Q12": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Quantum complexity theory. Nothing was built."
+  },
+  "Q13": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": true,
+    "why": "As Q1: a decoder run over data from real processors. A company's preliminary figure."
+  },
+  "Q14": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": true,
+    "why": "A language model made decoding software faster. Engineers do that too, so whether AI was necessary is arguable. Nothing physical was made."
+  },
   "X1": {
     "matter": false,
     "necessary": true,
@@ -145,6 +173,34 @@
     "leap": "early sign",
     "qubits": false,
     "why": "Boards were manufactured from a language model's files and worked. Engineers design such boards routinely, so AI was not necessary. Eric rates it an early sign because the model did the whole design; the devices themselves are ordinary."
+  },
+  "M10": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "Circuits improved by a model are in a fabricated chip, as with M4. Whether AI was necessary is arguable: the reports describe assistance and a faster schedule. Not verified at the source."
+  },
+  "M11": {
+    "matter": true,
+    "necessary": false,
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A device designed by a model was manufactured, as with M9. People design such devices routinely, so AI was not necessary. Not verified at the source."
+  },
+  "M12": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "A processor designed by agents that exists only as layout files. It shows where chip design is heading; nothing has been made."
+  },
+  "M13": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A machine-learning loop chose ceramic compositions and four were made. Whether AI was necessary is arguable for so small a search."
   },
   "P1": {
     "matter": true,
@@ -250,5 +306,19 @@
     "leap": "none",
     "qubits": false,
     "why": "A theory proposal by a physicist who credits the model with several calculations and proofs. Nothing was made, and the paper does not say the work needed the model."
+  },
+  "P16": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "Candidate signals in telescope data, none confirmed. Analysis, not engineering."
+  },
+  "P17": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Mathematics of plasma equilibria. It bears on how stellarators are designed, but no device was built."
   }
 }
