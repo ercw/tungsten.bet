@@ -444,3 +444,58 @@ Passages for Q12, from Aaronson's post of 8 Nov: "a startup called Physical Supe
 Still left off, for reasons other than verification: NVIDIA's decoder of 16 Nov (its authors present it as a conventional algorithm, not an AI result); biology (protein binders, vault particles, AlphaGenome 2, GPT-6 protein design), which James set aside; and pure computer science such as the Exponential Time Hypothesis, VP versus VNP and the Unique Games Conjecture, apart from what item P9 already notes.
 
 Ladder rows for all ten are proposals for the author to confirm. Three reach step 1 of James's test (M10, M11, M13); none reaches step 2.
+
+# Update of 1 December 2026
+
+The scheduled two-week update. One day had passed since the additions of 30 November, so most of this is the backlog named then and the release of Anthropic's lattice papers. The looser rule of 30 November applies: an entry says what it rests on. Six items were added (Q15, Q16, M14, M15, M16, M17) and one was revised (Q11).
+
+| Item | What it is | Read at the source | Not read |
+|---|---|---|---|
+| Q11 | Anthropic's lattice papers, now released | github.com/anthropics/formal-math: the root README and `lattices/README.md`; paper 1 (283 pages), its abstract, contents and the passages on limits and on ML-KEM; Aaronson's update of the evening of 30 Nov at scottaaronson.blog/?p=10405 | The proofs (not built here); papers 2 to 4; the statement of the Cryptography Incident Review Group at cirg.org (host not reachable from here); Chris Peikert's thread on x.com |
+| Q15 | Agent-run neutral-atom processor | arXiv 2611.36787 abstract (27 Nov 2026); the full text searched for the model used | The results in detail; the authors' affiliations |
+| Q16 | T-gate reduction by an agent loop | arXiv 2611.33509 abstract (24 Nov 2026) | The full text |
+| M14 | DiffSyn zeolite | arXiv 2509.17094 abstract (21 Sep 2025); Crossref record of doi 10.1038/s43588-025-00949-9 (Nature Computational Science, 2 Feb 2026) | The journal article |
+| M15 | PoLARIS nanoplatelets | Crossref record of doi 10.1038/s41467-026-72765-2 (Nature Communications, 4 May 2026): title, authors, date | The article and NC State's announcement; the figures are from a search summary of the announcement |
+| M16 | BEE-NET superconductors | arXiv 2503.20005 abstract, versions 1 and 2; Crossref record of doi 10.1038/s41524-026-01964-8 (npj Computational Materials, 27 Jan 2026) | The journal article |
+| M17 | AIMS microscope agent | arXiv 2607.16544 abstract (17 Jul 2026); the full text searched for the model used | The results in detail |
+
+## Q11, passages
+
+Paper 1 is titled "Galactic quasi-polynomial quantum algorithms for integral and module lattices", by "Anthropic", dated November 2026. The title Aaronson relayed on 30 November was a different one. From the abstract: "For module lattices of polylogarithmic rank over power-of-two cyclotomic rings, we approximate SVP, SIVP and CVP within a factor linear in the dimension. In this setting we also solve random instances of search Module-LWE with short secret and error, for suitable moduli of polynomial size". And: "The algorithms are galactic: the bounds on their running times are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA."
+
+From the overview: "The algorithms are galactic, that is, asymptotically fast but too slow for inputs of realistic size; in particular, they are not practical for the parameter sets of cryptographic standards." "Decoding and sampling in general lattices, LWE, SIS and the lattice isomorphism problem for general lattices are not treated." On ML-KEM-512: "some sampling instances have rank over Z greater than" a number the paper prints as n to the power 52·5², about 2 to the 10400.
+
+From `lattices/README.md`: "The results were discovered by an internal research Claude model. The formalization was written by AI models." "The main theorems: 132 statements". "They assume no conjecture and no published theorem: the cited results that the proofs use are formalized as well, with their proofs." The example statement for Module-LWE has `time := 2 ^ (c * rank ^ 8 * n.log2 ^ 2)`. "That the statements say what the papers say is for the reader to judge; AI readers have compared them with the text." From the root README: "`lattices/` is not submitted to Palomar for now."
+
+From Aaronson's update: "even while the scaling of the attack is n^O(log n) (where n is the "structure degree") for any fixed lattice rank r, it's also exponential in poly(r)." "the NIST standard ML-KEM-512 uses only r=2—so in that case, the new attack is considered to be impractical "merely" because the constant factors are galactic. Personally, I'm deeply uncomfortable with any cryptosystem whose security rests only on constant factors".
+
+Changes to the item: title, who, what, artifact and url now describe the released paper; the caveat has an update appended; confidence goes from 0.5 to 0.7, because the paper exists and comes with machine-checked proofs, which were not checked here. The label stays `company-reported`: it is the company's own release and is not refereed. Qubit counts for the attack that appear in press coverage (21,000 in one place, billions in another) disagree with each other, are not in what was read, and are not on the page.
+
+## Passages for the new items
+
+Q15, abstract: "The agent is powered by a general-purpose large language model (LLM) and operates through laboratory knowledge Skills distilled from experts." "Safety boundaries for high-power laser operation are encoded in the library and enforced by deterministic checks outside the language model." "On a 87Rb Rydberg neutral-atom platform, the system executed calibration tasks over a 90-day deployment with more than 850 experimental engagements. The results demonstrate autonomous maintenance under experimentalist supervision". Full text: "The agent ran in the Claude Code harness; daily operation and maintenance during the deployment used GLM-5."
+
+Q16, abstract: "It achieves chemical accuracy for its training data and achieved median and geometric-mean T95 reductions of 85.35% and 84.82%, respectively." "The searches started from a calibrated, nested second-order PF with uniform synthesis precision." "These classically verified results show cost savings from shared protocols across molecules and reactions".
+
+M14, abstract: quoted in the item. Dated to the preprint, September 2025, as M13 is.
+
+M16: version 1 of the preprint (25 Mar 2025, before the bet) does not mention synthesis; version 2 (25 Sep 2025) adds "We report the successful synthesis and experimental confirmation of superconductivity in two of these previously unreported compounds." The item is dated to version 2. The affiliation is from the authors' names and was not checked.
+
+M17, full text: "Here we introduce AIMS, a closed-loop large-language-model (LLM) agent that operates a cryogenic MIM platform end to end." "The navigation and measurement loops of AIMS were built on Claude Opus 4". The affiliation is from the authors' names and was not checked.
+
+## Open threads, checked 1 December and unchanged
+
+- P10 (Yang–Mills): the review group's page was last updated 25 November; the submission of 15 November is still "work in progress".
+- P14 (unforced Navier–Stokes): the repository still says the certificate "is not in this repository"; the paper is the version of 20 November.
+- P9: the newest entry in OpenAI's history file is 24 November.
+- X2, P13, P15, P12, P8, M7, M10, M12, Q8, Q10: nothing new found. openai.com still refuses automated readers, so M10, M11 and P16 remain unread at the source.
+- James O'Beirne: no new statement found.
+
+## Looked at and left off
+
+- arXiv 2611.41529 (30 Nov), machine-checked costs for Grover attacks on AES and SHA-2: a formalization by a person, not an AI result. It notes that "recent AI-discovered parallel-search protocols" give "no gain for single-target key search".
+- arXiv 2611.36367 (26 Nov), an agent that infers adsorbate configurations from spectra: analysis, nothing made or measured anew.
+- Anthropic's other formalizations in the same repository (a refutation of the Exponential Time Hypothesis, VP ≠ VNP, 3SUM and APSP): pure computer science, left off as before.
+- A newsletter's claim that DeepMind agents sped up quantum algorithms for fusion control: no primary source found.
+
+Ladder rows for the six new items are proposals for the author to confirm. Five reach step 1 of James's test (Q15, M14, M15, M16, M17); none reaches step 2. Q15 is the first quantum item rated as touching matter: an agent physically operating a processor, where earlier ones designed circuits or decoded data.

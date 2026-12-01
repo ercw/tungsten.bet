@@ -74,7 +74,7 @@
     "necessary": true,
     "leap": "none",
     "qubits": true,
-    "why": "A quantum algorithm found by an AI, for the kind of machine James doubts. It raises what a quantum computer could do and builds none. Reported, with the paper still unreleased."
+    "why": "A Claude model found a quantum algorithm for the kind of machine James doubts, and the paper is now out with machine-checked proofs. It raises what a quantum computer could do and builds none. The paper calls its own algorithms galactic: fast in the limit, useless at real key sizes today."
   },
   "Q12": {
     "matter": false,
@@ -96,6 +96,20 @@
     "leap": "none",
     "qubits": true,
     "why": "A language model made decoding software faster. Engineers do that too, so whether AI was necessary is arguable. Nothing physical was made."
+  },
+  "Q15": {
+    "matter": true,
+    "necessary": false,
+    "leap": "early sign",
+    "qubits": true,
+    "why": "A language model physically ran a quantum processor: it aligned beams and tuned gates on real atoms for three months. People do this work already, so AI was not necessary. Eric rates it an early sign because it is AI doing hands-on work on qubits, which is the part James says cannot be done."
+  },
+  "Q16": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": true,
+    "why": "A cheaper recipe for running chemistry on a fault-tolerant quantum computer, found by a language model in a loop. Checked on a classical computer only; nothing was built. Whether people would have found the same protocol is arguable."
   },
   "X1": {
     "matter": false,
@@ -201,6 +215,34 @@
     "leap": "early sign",
     "qubits": false,
     "why": "A machine-learning loop chose ceramic compositions and four were made. Whether AI was necessary is arguable for so small a search."
+  },
+  "M14": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A model wrote the recipe and the material was made, with a composition nobody had reached. One zeolite is a proof of concept, and a chemist might have found the route, so necessity is arguable."
+  },
+  "M15": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A robot lab made the material and chose its own next experiments. It sped up a search people could have run by hand, so necessity is arguable. Details are from the university, not read in the paper."
+  },
+  "M16": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "The screen picked compounds nobody had reported, and two were made and superconduct. A search of 1.3 million structures is not done by hand, but the same could be said of older computational screens, so necessity is arguable. Low temperatures."
+  },
+  "M17": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A language model drove a real instrument at low temperature, decided what to measure next, and turned up something the textbook picture gets wrong. It made no material. A skilled experimentalist could run the same microscope, so necessity is arguable."
   },
   "P1": {
     "matter": true,
