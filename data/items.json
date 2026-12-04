@@ -360,6 +360,27 @@
     "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
   },
   {
+    "id": "X3",
+    "date": "2026-12",
+    "title": "Rumour: OpenAI has proved P = BQP, that an ordinary computer can do whatever a quantum computer can. On the record: AI labs told the US government of discoveries that weaken cryptography in use",
+    "domain": "cryptography",
+    "tier": 3,
+    "llm": true,
+    "physical": false,
+    "quantum": true,
+    "verification": "company-reported",
+    "contested": true,
+    "who": "Unnamed sources, in headlines Martin Shkreli relayed on x.com from Godel Terminal, 4 Dec 2026 · NSA advisory of 2 Dec 2026, as quoted by Scott Aaronson",
+    "what": "The headlines read 'OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES' and 'OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES'. P = BQP would mean that every problem a quantum computer solves efficiently, an ordinary computer solves efficiently too, including the factoring behind RSA. What is on the record is narrower. On 2 Dec the NSA advised an 'Immediate Transition to Post-Quantum Cryptography', because 'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use.' Eight companies, OpenAI and Anthropic among them, backed the advice the same day.",
+    "artifact": "None",
+    "caveat": "Not verified here: this is a rumour. There is no paper and no statement from OpenAI, the sources are unnamed, and the post is known here only from a screenshot. What the labs disclosed is not public, and the NSA's words fit a much smaller break. Filippo Valsorda's reading of the advisory, as coverage summarises it, is a classical attack on 256-bit elliptic curves, with larger keys still accepted for now; a usable P = BQP would not spare larger keys. Scott Aaronson, who has heard this rumour since November, puts about 30% on the statement being true at all, and says of the rumoured proof that 'something must've gotten mangled in transmission'. A Google researcher is reported to have said of the workshop where the rumour began, 'It's not been proven at MIT'. On its own terms the algorithm is 'galactic', which means too slow to run. Shkreli, by his own account in coverage, holds OpenAI shares and has bet against quantum computing.",
+    "P": 2,
+    "H": "years",
+    "W": 4,
+    "C": 0.2,
+    "url": "https://scottaaronson.blog/?p=10430"
+  },
+  {
     "id": "M1",
     "date": "2023-11",
     "title": "GNoME predicts 2.2 million crystals; 736 match later experimental entries; A-Lab synthesizes 36 of 57 targets (corrected from 41 of 58)",

@@ -125,6 +125,13 @@
     "qubits": false,
     "why": "Pure mathematics. Nothing was made or controlled, so it reaches none of James's steps, whatever its weight as mathematics. James answered a smaller theory result with \"I rest my case!\""
   },
+  "X3": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": true,
+    "why": "A rumour, and mathematics if true, so it reaches none of James's steps. It bears on qubits backwards: it would not help build a quantum computer, it would make one unnecessary. That would be the workaround to the physical limits that Eric predicted, and also a reason for James never to change his mind."
+  },
   "M1": {
     "matter": true,
     "necessary": "arguable",
