@@ -127,10 +127,17 @@
   },
   "X3": {
     "matter": false,
+    "necessary": false,
+    "leap": "none",
+    "qubits": false,
+    "why": "Denied by OpenAI within a day, so there is no result to rate. Kept as a record: for one evening it looked as if AI had made the quantum computer unnecessary, which would have settled the bet in a way neither side planned."
+  },
+  "X4": {
+    "matter": false,
     "necessary": true,
     "leap": "none",
-    "qubits": true,
-    "why": "A rumour, and mathematics if true, so it reaches none of James's steps. It bears on qubits backwards: it would not help build a quantum computer, it would make one unnecessary. That would be the workaround to the physical limits that Eric predicted, and also a reason for James never to change his mind."
+    "qubits": false,
+    "why": "Mathematics, so it reaches none of James's steps, and no qubits are involved. If the reports are right, AI weakened elliptic curves on ordinary hardware, which is the job quantum computers were feared for. Two labs found it separately and decades of cryptographers had not, so Eric counts AI as necessary."
   },
   "M1": {
     "matter": true,
