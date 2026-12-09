@@ -541,3 +541,27 @@ The elliptic-curve reading rests on things not read here. Search summaries say t
 X4's confidence of 0.8 is that weaknesses of some kind exist as the two labs and the government say. It is not confidence in the elliptic-curve reading, and nothing here measures how serious they are.
 
 A post by Nic Carter of 9 Dec 2026, which the maintainer sent, could not be opened: x.com is not reachable from this environment. Nothing on the page rests on it.
+
+# Addition later on 9 December 2026: Q17, and the Google paper Nic Carter pointed to
+
+The maintainer sent a post by Nic Carter (x.com/nic_carter/status/2130578815994802293, 9 Dec 2026, 08:22 UTC). It was read through api.fxtwitter.com at the maintainer's direction. The post reports arXiv 2612.13694 and quotes its abstract.
+
+That paper is by people at Google Quantum AI and is not an AI result, so it has no entry of its own. It rests on, and cites, AI-guided work on the circuits involved. One of those works was already here (Q8). Another is added as Q17, and the Google paper is described inside that entry.
+
+| Source | Read | Not read |
+|---|---|---|
+| arXiv 2612.13694, Khattar, Zalcman, Ekerå, Babbush and Gidney, "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies", 8 Dec 2026, 21 pages | Abstract; the full text for its mentions of AI, its hardware assumptions, Table I and the conclusion | The derivations |
+| arXiv 2609.09582 v2, "ECDSA.Fail: Open Autoresearch for Optimizing Elliptic-Curve Point Addition in Shor's Algorithm", 9 Sep 2026, 62 pages | Abstract; the full text searched for how agents were used | The results in detail; the leaderboard at ecdsa.fail |
+| arXiv 2609.28882, its technical companion, 24 Sep 2026 | Abstract | The rest |
+| arXiv 2609.05625, Häner et al., the circuit the Google paper takes its timing from | Abstract | The rest |
+| doubleAI's "WarpSpeed" post, which the Google paper also cites as AI-guided | Nothing | The post; left off the page until it can be read |
+
+Google paper, abstract: "We estimate that at most 13 quantumly networked machines or at most 37 classically networked machines are sufficient to cut the private-key recovery time down to ∼ 21 seconds on a fast-clock superconducting architecture for the secp256k1 elliptic curve group used by major cryptocurrencies. This increases the success probability of on-spend attacks in Bitcoin from ∼ 61% to ∼ 96% and, for the first time, brings the specter of on-spend attacks to Ethereum."
+
+Google paper, on AI. Introduction: "Ongoing AI-guided circuit discovery efforts [15–19] continue to push point-addition and modular inversion gate counts even lower." References 15 to 19 are the ECDSA.Fail site and its two papers, doubleAI's post, and Gu, Kemeny, Yelin and Lukin (arXiv 2610.22367), which is item Q8. Section II: "our preliminary AI-assisted estimates indicate that n = 19 runs then suffice to reach ≥ 99% success probability in the classical post-processing, as opposed to the at most n = 37 runs that we report", and "since we have not yet done this by hand (only by using AI) and do not, as of yet, have a complete estimation framework available that we trust, we report the higher number of runs." Conclusion: "the on-spend attack latency tracks the runtime of one WPA directly, a quantity that has been steadily falling as better point-addition and modular inversion circuits have been found [14–19]."
+
+Google paper, on hardware. Table I assumes "a fast-clock superconducting architecture (1 µs surface code cycle time, 10 µs reaction time, 15 µs per Toffoli) and the windowed point-addition circuit of Häner et al." at 1457 logical qubits per machine. Conclusion: "Quantum networking remains an unresolved technological challenge [85], especially for superconducting qubit architectures." On slower machines: a neutral-atom or ion-trap computer taking 2,100 seconds "would enable on-spend attacks against Bitcoin and Bitcoin Cash to succeed with probability exceeding 3%."
+
+ECDSA.Fail paper, abstract: quoted in the item. Full text: "Contributors may edit circuits directly or delegate implementation and testing to coding agents." "Participants often assigned long-running objectives through persistence mechanisms such as Claude Code's /loop command and Codex's /goal command, allowing agents to conduct repeated propose–implement–evaluate cycles with limited supervision."
+
+The ladder row for Q17 is a proposal for the author to confirm. It reaches none of James's steps.

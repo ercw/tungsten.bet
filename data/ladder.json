@@ -111,6 +111,13 @@
     "qubits": true,
     "why": "A cheaper recipe for running chemistry on a fault-tolerant quantum computer, found by a language model in a loop. Checked on a classical computer only; nothing was built. Whether people would have found the same protocol is arguable."
   },
+  "Q17": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": true,
+    "why": "Circuits for a machine that does not exist, so it reaches none of James's steps. It bears on qubits directly: this is the algorithm that takes Bitcoin's keys, getting cheaper with coding agents in the loop, and Google's team now counts on that trend continuing. People and agents worked side by side, so necessity is arguable."
+  },
   "X1": {
     "matter": false,
     "necessary": true,
