@@ -265,6 +265,13 @@
     "qubits": false,
     "why": "A language model drove a real instrument at low temperature, decided what to measure next, and turned up something the textbook picture gets wrong. It made no material. A skilled experimentalist could run the same microscope, so necessity is arguable."
   },
+  "M18": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "The closest yet to the field James named: it is about how materials break. But it is a proof about a model of a crack. Nothing was made or measured, so it reaches none of his steps. The author says a formal proof of this size was not practical without the agents; the effect itself was known from simulation, and the method of proof is older human mathematics."
+  },
   "P1": {
     "matter": true,
     "necessary": true,

@@ -565,3 +565,27 @@ Google paper, on hardware. Table I assumes "a fast-clock superconducting archite
 ECDSA.Fail paper, abstract: quoted in the item. Full text: "Contributors may edit circuits directly or delegate implementation and testing to coding agents." "Participants often assigned long-running objectives through persistence mechanisms such as Claude Code's /loop command and Codex's /goal command, allowing agents to conduct repeated propose–implement–evaluate cycles with limited supervision."
 
 The ladder row for Q17 is a proposal for the author to confirm. It reaches none of James's steps.
+
+# Addition of 12 December 2026: M18, a machine-checked proof of supersonic fracture
+
+The maintainer sent the alphaXiv page for "Supersonic fracture proved from the interatomic potential" by Markus J. Buehler (MIT), dated 11 December 2026. It is filed under materials as M18, in the section for theory and simulation.
+
+| Source | Read | Not read |
+|---|---|---|
+| alphaXiv page, www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential | The page and its overview | |
+| The paper, 31 pages with its Supplementary Information | Abstract; introduction; the statements of Theorems 5 and 6; the discussion; the section "AI-assisted development"; the references for the earlier simulations | The proofs; the Supplementary Information in detail |
+| Repository lamm-mit/multiscale-fracture-lean | The README | The Lean source. The library was not built here, so "no sorry, no added axioms" is taken from the paper and the README |
+
+The paper is marked an alphaXiv exclusive. A search of arXiv found no copy.
+
+Abstract: "Here we prove that this supersonic fracture follows from the interatomic potential alone. For a chain of atoms bonded to a substrate and governed by undamped Newtonian dynamics, with a bilinear potential that makes the bonds at the tip stiffer than the prestretched material behind it, we prove that a steady crack exists that moves faster than the sound speed of the stretched material behind the tip, and that its speed is limited instead by the sound speed of the stiff bonds at the tip." "The supersonic crack is then established in two independent ways, by a computer-assisted argument at the parameters of earlier molecular dynamics simulations and by an analytic Wiener–Hopf argument valid over a range of speeds and for every material scale. All results are theorems of a Lean 4 library, checked by the proof assistant with no unproved steps and no axioms beyond the standard ones."
+
+On the AI: "The Lean development, the computer-assisted certificates and their generators, the numerical and MD scripts, and the first draft of the manuscript were produced by AI agents (Claude Fable 5.2 and Claude Opus 5.5, Anthropic) working under the direction of the author. The agents proposed proof strategies, wrote the Lean code and the certificate generators, ran the simulations and numerical checks, and drafted the text. The author set the scope and the standard of proof (no unproved step, no added axiom, no continuum result as a hypothesis of an atomistic theorem), chose among proof routes, and reviewed the results." Discussion: "the proofs reach a complexity and length that often exceed what a human can master in all details. AI agents change this: working under human direction, they explore the physics with simulations, propose conjectures, find proof strategies, and write and repair thousands of formal statements, while the proof checker guarantees that nothing incorrect enters the result".
+
+On scope. Theorems 5 and 6 "are stated for the stiffness ratios k1/k0 = 1/4 and kp/k0 = 1/10". Theorem 6 covers "Mach 1.949 to 1.955 with respect to c1". Theorem 5 gives a crack at Mach 1.868237 and on the range Mach 1.86813 to 1.86830. "Comparisons with MD are numerical checks; they are never part of a proof." "The theorems confirm the supersonic cracks found in our molecular dynamics simulations two decades ago"; the references are the author's thesis of 2004 and his book of 2008. "In one dimension, the next steps are supersonic existence over the full supersonic range of speeds and for general stiffness ratios, and convergence from rest for the undamped chain."
+
+The paper sets itself beside two results already on this page: "a Lean-checked proof of finite-time blowup of the three-dimensional Navier–Stokes equations with smooth forcing" (P8) and "a proof developed with Claude and checked in Lean, a proof of the Riemann hypothesis" (X2).
+
+README: "A Lean 4 / Mathlib formalization of one-dimensional dynamic fracture, from an interatomic pair potential to crack initiation and crack speed". "4489 theorems, no `sorry`, no added axioms."
+
+The ladder row for M18 is a proposal for the author to confirm. It reaches none of James's steps. "Necessary" is rated arguable: the author says formal proof at this size was not practical without the agents, and the effect and the Wiener–Hopf method are older human work.

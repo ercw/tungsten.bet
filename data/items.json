@@ -763,6 +763,26 @@
     "url": "https://arxiv.org/abs/2607.16544"
   },
   {
+    "id": "M18",
+    "date": "2026-12",
+    "title": "Supersonic fracture proved in Lean from the force law between atoms, for a one-dimensional model, with Claude agents writing the proofs",
+    "domain": "materials",
+    "tier": 3,
+    "llm": true,
+    "physical": false,
+    "quantum": false,
+    "verification": "preprint",
+    "who": "Markus J. Buehler (MIT) directing Claude Fable 5.2 and Claude Opus 5.5 agents · alphaXiv, 11 Dec 2026; Lean library at github.com/lamm-mit/multiscale-fracture-lean",
+    "what": "A crack can outrun the speed of sound in the stretched material around it when the bonds at its tip are stiffer. The author found this in his own simulations two decades ago. The paper now proves it for a chain of atoms glued to a substrate: 'a steady crack exists that moves faster than the sound speed of the stretched material behind the tip', analytically at every speed from Mach 1.949 to 1.955, and by a computer-assisted argument near Mach 1.87, where it meets the old simulations. 'All results are theorems of a Lean 4 library', 4,489 of them. The Lean code, the simulations and the first draft 'were produced by AI agents (Claude Fable 5.2 and Claude Opus 5.5, Anthropic) working under the direction of the author'. The paper calls itself 'the first machine-checked derivation of dynamic fracture from an interatomic potential'.",
+    "artifact": "None; a Lean 4 library",
+    "caveat": "A theorem about a model, not about a material. The model is a one-dimensional chain with nearest-neighbour bonds and a two-slope force law, at one pair of stiffness ratios. The paper's own next steps are 'supersonic existence over the full supersonic range of speeds and for general stiffness ratios, and convergence from rest', and after that two and three dimensions. The effect was already known from simulation, and the paper says its comparisons with simulation 'are never part of a proof'. Nothing was made or measured. One author; posted on alphaXiv, not on arXiv; not refereed. Not verified here: the Lean library was not built. The count of theorems, and that none uses 'sorry' or an added axiom, are the paper's and the repository's own statements.",
+    "P": 5,
+    "H": "decades",
+    "W": 1.5,
+    "C": 0.8,
+    "url": "https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential"
+  },
+  {
     "id": "P1",
     "date": "2022-02",
     "title": "Reinforcement learning controls the plasma in a tokamak",
