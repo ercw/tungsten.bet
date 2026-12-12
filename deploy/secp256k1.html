@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080604">
+<title>Open bet: secp256k1 at 90 bits · tungsten.bet</title>
+<meta name="description" content="On 10 December 2026 Eric offered a cube to anyone who thinks 256-bit ECDSA keys will not be reduced to 90 bits of effective security or less within two years. Gwart took it thirteen minutes later, and on 12 December Eric told him he was on. Peter Rizun wrote two pages of terms for the same bet. Eric put $1,000 on those and kept the tungsten for, in his words, the psyop crowd.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap">
+<style>
+/* tungsten.bet, text mode. One monospace for everything you read, a pixel face for display.
+   One palette: an amber phosphor terminal. Selection is reverse video. Boxes carry their titles in the border. */
+:root {
+  --desk: #080604; --paper: #15100a;
+  --ink: #ffc677; --ink-2: #e4a95a; --dim: #9b7544; --rule: #5b4224;
+  --wash: rgba(255, 190, 100, 0.10); --hot: #ff6236;
+  --link: #ffe1a8; --vlink: #d8ad74;
+  --q: #ffdca0; --m: #ffc677; --p: #ff9b4c; --x: #c99856;
+  --glow: 0 0 7px rgba(255, 168, 60, 0.45);
+  --sheet-bg: repeating-linear-gradient(to bottom, rgba(255, 190, 100, 0.035) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 25%, #1e170d 0%, #120d07 70%);
+  --sheet-shadow: 0 0 0 10px #1c1812, 0 0 0 11px #2d271e, 0 24px 70px rgba(0, 0, 0, 0.7), inset 0 0 140px rgba(0, 0, 0, 0.55);
+  --sheet-radius: 18px;
+  --betline: #ffffff;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --pixel: "VT323", "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--desk); }
+body {
+  margin: 0; background: var(--desk); color: var(--ink);
+  font-family: var(--mono); font-size: 15px; line-height: 1.6;
+  padding: 28px 16px 72px; overflow-wrap: break-word;
+}
+::selection { background: var(--ink); color: var(--paper); }
+a { color: var(--link); text-underline-offset: 2px; }
+a:visited { color: var(--vlink); }
+a:hover { background: var(--link); color: var(--paper); text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dim { color: var(--dim); }
+.hot { color: var(--hot); }
+p { margin: 0; }
+
+/* The sheet: the screen */
+.sheet {
+  position: relative; max-width: 1000px; margin: 0 auto;
+  background: var(--sheet-bg); box-shadow: var(--sheet-shadow); border-radius: var(--sheet-radius);
+  padding: 20px 68px 56px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 46px;
+}
+
+/* Top line */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 2ch; flex-wrap: wrap; border-bottom: 1px solid var(--ink-2); padding-bottom: 6px; margin-bottom: -18px; }
+.top .site b { font-weight: 700; }
+.btn { background: none; border: 0; padding: 0 0.3ch; cursor: pointer; color: var(--ink); text-align: left; }
+.btn:hover, .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px 4ch; align-items: center; }
+.cube-fig { margin: 0; display: grid; gap: 4px; justify-items: center; }
+#cube { width: 300px; height: 300px; max-width: 100%; display: block; }
+.cube-cap { font-size: 12px; text-align: center; max-width: 34ch; line-height: 1.45; }
+.hero-text { display: grid; gap: 16px; }
+.kicker { color: var(--dim); }
+h1 {
+  font-family: var(--pixel); font-weight: 400; font-size: clamp(54px, 8vw, 92px); line-height: 0.86;
+  text-transform: uppercase; margin: 0; letter-spacing: 0.01em; text-shadow: var(--glow); text-wrap: balance;
+}
+.cursor { display: inline-block; width: 0.5em; height: 0.82em; background: var(--hot); margin-left: 0.12em; vertical-align: -0.06em; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.lede { max-width: 66ch; }
+.hero-meta { color: var(--dim); }
+.hero-meta b { color: var(--ink); font-weight: 700; }
+
+/* Section headings: == Title ===== */
+.rule-h { display: flex; align-items: baseline; gap: 1.2ch; margin: 0 0 18px; font-family: var(--pixel); font-weight: 400; font-size: 36px; line-height: 1; text-shadow: var(--glow); }
+.rule-h::before { content: "=="; color: var(--dim); }
+.fill { flex: 1 1 0; width: 0; min-width: 2ch; overflow: hidden; white-space: nowrap; color: var(--dim); }
+.fill::before { content: "================================================================================================================================================================================"; }
+.fill.dash::before { content: "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.sub { color: var(--dim); margin: -8px 0 16px; max-width: 76ch; }
+
+/* Boxes with the title set into the border */
+.box { position: relative; border: 1px solid var(--ink-2); padding: 20px 2ch 14px; }
+.box.dbl { border: 3px double var(--ink-2); }
+.box-t { position: absolute; top: -0.85em; left: 1.4ch; padding: 0 1ch; background: var(--paper); color: var(--ink); white-space: nowrap; max-width: calc(100% - 3ch); overflow: hidden; text-overflow: ellipsis; }
+.box-t.r { left: auto; right: 1.4ch; color: var(--dim); }
+
+/* The bet, as a chat log */
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.log li { display: grid; grid-template-columns: 17ch 10ch minmax(0, 1fr); gap: 0 1ch; }
+.log .ts { color: var(--dim); white-space: nowrap; }
+.log a.ts:hover { color: var(--paper); }
+.log .nick { white-space: nowrap; text-align: right; }
+.log .nick.j { color: var(--hot); }
+.log .msg { max-width: 72ch; }
+.log .gap { color: var(--dim); }
+.log li.sys { grid-template-columns: 28ch minmax(0, 1fr); }
+.log li.sys .msg { color: var(--dim); grid-column: 2; }
+.log li.sys .msg b { color: var(--ink); font-weight: 400; }
+.log li.sys .msg .hot b { color: var(--hot); }
+.status { margin-top: 16px; border-top: 1px dashed var(--rule); padding-top: 12px; max-width: 86ch; }
+.status b { font-weight: 700; }
+
+/* James's sentences */
+.claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 2ch; }
+.claim { display: grid; gap: 12px; align-content: start; }
+.claim .reply { color: var(--ink-2); }
+.claim .reply q { font-style: italic; }
+.claim blockquote { margin: 0; font-style: italic; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.claim blockquote a { font-style: normal; font-size: 12px; }
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1ch; border-top: 1px dashed var(--rule); padding-top: 10px; font-family: var(--pixel); font-size: 30px; line-height: 1; text-transform: uppercase; text-shadow: var(--glow); }
+.verdict .vlbl { font-family: var(--mono); font-size: 13px; color: var(--dim); text-transform: none; text-shadow: none; }
+.verdict .vm { color: var(--hot); }
+.claim .note { color: var(--ink-2); font-size: 14px; }
+
+/* The ladder */
+.prompt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2ch; font-family: var(--pixel); font-size: 54px; line-height: 1; text-shadow: var(--glow); margin-bottom: 14px; }
+.prompt .ps { color: var(--dim); }
+.prompt #count.zero { color: var(--hot); }
+.prompt .of { color: var(--dim); font-size: 34px; }
+.prompt #slice-name { font-size: 34px; }
+.ladder { display: grid; gap: 1px; margin: 4px 0 14px; }
+/* The bar sits under the step name at every width, and its blocks wrap, so the row cannot outgrow the page as results are added */
+.lrow { display: grid; grid-template-columns: 4ch minmax(0, 1fr) 3ch; gap: 0 1.2ch; align-items: baseline; width: 100%; padding: 2px 0.6ch; }
+.lrow .lr-bar { grid-column: 2; grid-row: 2; min-width: 0; padding: 2px 0 3px; }
+.lrow .lr-n { grid-column: 3; grid-row: 1 / 3; align-self: center; text-align: right; font-weight: 700; }
+.lrow .lr-def { grid-column: 2 / 4; grid-row: 3; color: var(--dim); font-size: 13px; padding-bottom: 4px; }
+.lrow:hover .lr-def, .lrow[aria-pressed="true"] .lr-def { color: inherit; }
+.lrow .lr-note { color: var(--hot); }
+.lrow:hover .lr-note, .lrow[aria-pressed="true"] .lr-note { color: inherit; }
+/* One block per item: real blocks with gaps, so the count can be read off the bar */
+.blocks { display: flex; flex-wrap: wrap; gap: 2px; }
+.blocks i { flex: none; width: 0.6em; height: 0.95em; background: currentColor; opacity: 0.2; }
+.blocks i.on { opacity: 1; }
+
+/* The chart, in characters */
+.achart-wrap { position: relative; }
+.achart { margin: 0; font-family: var(--mono); line-height: 1.12; white-space: pre; overflow: hidden; color: var(--dim); cursor: crosshair; user-select: none; }
+.achart .ax { color: var(--rule); }
+.achart .grid { color: var(--rule); opacity: 0.6; }
+.achart .t { color: var(--ink); }
+.achart .gh { color: var(--rule); }
+.achart .co { color: var(--hot); font-weight: 700; }
+.achart .mk-q { color: var(--q); } .achart .mk-m { color: var(--m); } .achart .mk-p { color: var(--p); } .achart .mk-x { color: var(--x); }
+.achart .hl { background: var(--wash); }
+.achart .yr { color: var(--dim); }
+.achart .bet { color: var(--betline); font-weight: 700; }
+.chart-info { min-height: 3.2em; margin-top: 8px; border-top: 1px dashed var(--rule); padding-top: 8px; }
+.chart-info .when { font-weight: 700; }
+.legend { color: var(--dim); display: flex; flex-wrap: wrap; gap: 2px 2.4ch; margin-bottom: 10px; }
+.legend .k-q { color: var(--q); } .legend .k-m { color: var(--m); } .legend .k-p { color: var(--p); } .legend .k-x { color: var(--x); }
+.callouts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+.callouts li { display: grid; grid-template-columns: 4ch 9ch minmax(0, 1fr); gap: 0 1ch; cursor: pointer; }
+.callouts li:hover { background: var(--wash); }
+.callouts li.empty { grid-template-columns: 1fr; cursor: default; color: var(--dim); }
+.callouts .cn { color: var(--hot); font-weight: 700; }
+.callouts .when { color: var(--dim); }
+.method { color: var(--dim); margin-top: 16px; max-width: 86ch; font-size: 13.5px; }
+
+/* Items: one box per paper, its id and date set in the border */
+.items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.statusbar {
+  position: sticky; top: 0; z-index: 6; background: var(--ink); color: var(--paper);
+  display: flex; justify-content: space-between; gap: 2ch; padding: 1px 1ch; margin: 0 -1ch -22px;
+  white-space: nowrap; overflow: hidden;
+}
+.statusbar span { overflow: hidden; text-overflow: ellipsis; }
+.statusbar a, .statusbar a:visited { color: var(--paper); }
+.statusbar a:hover { background: var(--paper); color: var(--ink); }
+.group-h { scroll-margin-top: 40px; }
+.group-h .count { color: var(--dim); font-family: var(--mono); font-size: 15px; text-shadow: none; white-space: nowrap; }
+.group-desc { max-width: 76ch; margin: -6px 0 0; color: var(--ink-2); }
+.recs { display: grid; gap: 34px; margin-top: 26px; }
+.rec { position: relative; border: 1px solid var(--ink-2); padding: 22px 2ch 14px; transition: opacity 0.2s ease; scroll-margin-top: 48px; }
+.rec.out { opacity: 0.3; }
+.rec.hi { background: var(--wash); }
+.rec > .box-t { font-weight: 700; }
+.rec > .box-t.r { font-weight: 400; color: var(--ink-2); }
+.rec .contested { color: var(--hot); }
+.rec-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 3ch; align-items: start; }
+.rec.has-art .rec-top { grid-template-columns: minmax(0, 1fr) auto; }
+.rec .dom { color: var(--dim); }
+.rec .badges-m { display: none; }
+.rec .g-q { color: var(--q); } .rec .g-m { color: var(--m); } .rec .g-p { color: var(--p); } .rec .g-x { color: var(--x); }
+.rec h3 { font-size: 16.5px; font-weight: 700; line-height: 1.4; margin: 2px 0 4px; max-width: 76ch; text-wrap: pretty; }
+.rec .who { color: var(--ink-2); font-size: 14px; }
+.rec .what { margin-top: 10px; max-width: 72ch; text-wrap: pretty; }
+.art { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.art pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.22; padding: 8px 1.2ch; border: 1px dashed var(--rule); color: var(--ink); text-shadow: var(--glow); white-space: pre; }
+.art figcaption { font-size: 12px; color: var(--dim); max-width: 32ch; text-align: center; line-height: 1.4; }
+.kv { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 3px 1ch; margin: 14px 0 0; border-top: 1px dashed var(--rule); padding-top: 10px; }
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; max-width: 76ch; text-wrap: pretty; }
+.kv dd.cav { color: var(--ink-2); font-style: italic; }
+.kv .flags { display: flex; flex-wrap: wrap; gap: 0 2.4ch; }
+.kv .flags .on { font-weight: 700; }
+.kv .flags .off { color: var(--dim); }
+.kv .score { color: var(--dim); }
+
+/* Footnote, footer */
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 4ch; }
+.foot-notes { display: grid; gap: 10px; max-width: 76ch; color: var(--ink-2); }
+.tile { margin: 0; font-family: var(--mono); line-height: 1.25; text-shadow: var(--glow); }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13.5px; }
+.sources li { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 1ch; }
+.sources .sid { color: var(--dim); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .cube-fig { justify-self: center; }
+  .claims { grid-template-columns: minmax(0, 1fr); }
+  #cube { width: 260px; height: 260px; }
+}
+@media (max-width: 720px) {
+  body { padding: 0; font-size: 13.5px; }
+  .sheet { padding: 14px 14px 40px; border-radius: 0; gap: 38px; }
+  h1 { font-size: 50px; }
+  .rule-h { font-size: 30px; }
+  .rule-h .fill { display: none; }
+  .group-h .count { margin-left: auto; }
+  .log li { grid-template-columns: minmax(0, 1fr); }
+  .log li .nick { text-align: left; }
+  .log li:not(.sys) .ts { font-size: 11.5px; }
+  .log li.sys { grid-template-columns: minmax(0, 1fr); }
+  .log li.sys .msg { grid-column: 1; }
+  .prompt { font-size: 44px; }
+  .prompt .of, .prompt #slice-name { font-size: 28px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kv dt { margin-top: 6px; }
+  .rec { padding: 22px 1.4ch 12px; }
+  .rec > .box-t.r { display: none; }
+  .rec .badges-m { display: inline; }
+  .rec.has-art .rec-top { grid-template-columns: minmax(0, 1fr); }
+  .art pre { font-size: 12px; }
+  .foot { grid-template-columns: minmax(0, 1fr); }
+  .callouts li { grid-template-columns: 4ch minmax(0, 1fr); }
+  .callouts .when { grid-column: 2; }
+  .callouts .ct { grid-column: 2; }
+  .group-h { flex-wrap: wrap; }
+  .group-h .fill { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  .rec { transition: none; }
+}
+</style>
+<style>
+/* open bet pages only */
+.terms { grid-template-columns: 14ch minmax(0, 1fr); }
+.terms q { font-style: italic; }
+.terms .x { font-size: 12px; }
+.terms sup, .doc sup { font-size: 0.72em; line-height: 0; }
+.log.wide li { grid-template-columns: 17ch 16ch minmax(0, 1fr); }
+.log.wide li.sys { grid-template-columns: 34ch minmax(0, 1fr); }
+.log.wide .msg { white-space: pre-line; font-variant-ligatures: none; }
+.log.wide .msg a { overflow-wrap: anywhere; }
+.cube-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cube-nav li { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 1ch; }
+.cube-nav .n { color: var(--dim); }
+.cube-nav [aria-current] { font-weight: 700; }
+.cube-nav .here { color: var(--dim); }
+.rules { display: grid; gap: 6px; max-width: 80ch; color: var(--ink-2); }
+.rules q { font-style: italic; }
+#cube { width: 260px; height: 260px; filter: blur(1.6px); opacity: 0.85; }
+.cube-cap::after { content: "_"; animation: blink 1.1s steps(1) infinite; }
+.stack { display: grid; gap: 30px; }
+/* A document someone posted as pictures, set as text: the page's own type, the document's own order. */
+.doc { display: grid; gap: 9px; max-width: 84ch; margin-top: 4px; }
+.doc + .doc { margin-top: 18px; border-top: 1px dashed var(--rule); padding-top: 18px; }
+.doc h3 { margin: 0; font-family: var(--pixel); font-weight: 400; font-size: 30px; line-height: 1; text-shadow: var(--glow); }
+.doc h4 { margin: 8px 0 0; font: inherit; font-weight: 700; }
+.doc .dsub { color: var(--ink-2); }
+.doc .term { display: grid; grid-template-columns: 3ch minmax(0, 1fr); }
+.doc .term .n { color: var(--hot); font-weight: 700; }
+.doc .route { border: 1px solid var(--rule); padding: 9px 2ch; display: grid; gap: 6px; }
+.doc .route > p > b { color: var(--hot); }
+.doc ul { margin: 0; padding-left: 2.4ch; display: grid; gap: 5px; list-style: none; }
+.doc ul > li { position: relative; }
+.doc ul > li::before { content: "-"; position: absolute; left: -2ch; color: var(--dim); }
+.doc ul ul { margin-top: 5px; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.45; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 6px 2ch 6px 0; border-bottom: 1px dashed var(--rule); }
+.doc th, .doc td:not(:last-child) { white-space: nowrap; }
+.doc th { font-weight: 400; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.doc .pg { color: var(--dim); font-size: 12px; }
+.pages { margin: 20px 0 0; border-top: 1px dashed var(--rule); padding-top: 14px; display: grid; gap: 8px; }
+.pages .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pages .row a { display: block; background: none; width: min(300px, 100%); }
+.pages img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pages .row a:hover img { border-color: var(--link); }
+.pages figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); max-width: 70ch; }
+.sublog { margin-top: 20px; border-top: 1px dashed var(--rule); padding-top: 14px; }
+@media (max-width: 720px) {
+  .terms { grid-template-columns: minmax(0, 1fr); }
+  .log.wide li, .log.wide li.sys { grid-template-columns: minmax(0, 1fr); }
+  .log.wide li.sys .msg { grid-column: 1; }
+  #cube { width: 220px; height: 220px; }
+  .doc h3 { font-size: 26px; }
+  .doc thead { display: none; }
+  .doc tr { display: grid; gap: 1px; padding: 7px 0; border-bottom: 1px dashed var(--rule); }
+  .doc th, .doc td, .doc td:not(:last-child) { border: 0; padding: 0; white-space: normal; }
+  .doc td:first-child { font-weight: 700; }
+  .doc td:not(:first-child)::before { content: attr(data-l) ": "; color: var(--dim); }
+  .pages .row a { width: calc(50% - 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube-cap::after { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet" id="top">
+
+  <header class="top">
+    <span class="site"><a href="/"><b>tungsten.bet</b></a>/secp256k1</span>
+    <a class="dim" href="/">[all cubes]</a>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <figure class="cube-fig">
+      <canvas id="cube" width="260" height="260" role="img" aria-label="A slowly turning tungsten cube drawn in ASCII characters, out of focus because the bet is still open."></canvas>
+      <figcaption class="cube-cap dim">open, not a cube yet</figcaption>
+    </figure>
+    <div class="hero-text">
+      <p class="kicker">Eric Wall's tungsten cube bet, still open</p>
+      <h1 id="title">secp256k1 at 90 bits</h1>
+      <p class="lede">On 10 December 2026 Eric offered a cube to anyone who thinks 256-bit ECDSA keys will not be reduced to 90 bits of effective security or less within two years. Gwart took it thirteen minutes later, and on 12 December Eric told him he was on. Peter Rizun wrote two pages of terms for the same bet. Eric put $1,000 on those and kept the tungsten for, in his words, the psyop crowd.</p>
+      <p class="hero-meta">Against Gwart (<a href="https://x.com/GwartyGwart" target="_blank" rel="noopener">@GwartyGwart</a>). Offered 10 Dec 2026, settles 10 Dec 2028. This page is the record as of 12 Dec 2026.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="terms-h">
+    <h2 class="rule-h" id="terms-h"><span>The bet</span><span class="fill" aria-hidden="true"></span></h2>
+    <div class="box dbl">
+      <span class="box-t">terms.txt</span><span class="box-t r">from x.com</span>
+      <dl class="kv terms">
+        <dt>Eric</dt><dd><q>Anyone willing to bet a tungsten cube on that 256-bit ECDSA keys aren’t reduced to ≤90 bits of effective security within 2 yrs?</q> <a class="x" href="https://x.com/ercwl/status/2131165799301906595" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>Gwart</dt><dd><q>Sure I’ll take this</q> <a class="x" href="https://x.com/GwartyGwart/status/2131168961504907619" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>stake</dt><dd>Gwart asked what size of cube, and whether he gets the whole collection if he wins. Eric: <q>1.5” inch cube and yes those are the rules of the (my) game</q> <a class="x" href="https://x.com/ercwl/status/2131169367014428780" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>on</dt><dd>Eric, 12 Dec 2026: <q>fine @GwartyGwart you’re on</q> <a class="x" href="https://x.com/ercwl/status/2131750500169064774" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>sides</dt><dd>Eric says the keys get there. Gwart says they do not. Eric to Gwart: <q>you do understand you’re betting *against* a cube-root/cube-root-adjacent attack being revealed to exist in the next 2 yrs right</q> <a class="x" href="https://x.com/ercwl/status/2131750872715550785" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>Gwart</dt><dd><q>Gun to head I have no idea what I’m betting against but I know I’m probably getting at least 15:1 on my money. Anyways, deal 🤝</q> <a class="x" href="https://x.com/GwartyGwart/status/2131764671040380999" target="_blank" rel="noopener">[x.com]</a></dd>
+        <dt>why 90</dt><dd>A 256-bit curve is rated at 128 bits because the best known attack takes about the square root of the number of keys, 2<sup>128</sup> steps. An attack at the cube root would take about 2<sup>85</sup>, which is under 90.</dd>
+        <dt>deadline</dt><dd>The offer says “within 2 yrs” and was posted on 10 Dec 2026 at 23:14 UTC, so 10 Dec 2028. Peter&#x27;s terms, below, give the same date.</dd>
+        <dt>test</dt><dd>None is written for this bet. The offer does not say how effective security is measured or who decides, and no arbiter is named. Eric&#x27;s reading is the one he gave Gwart: a cube-root or cube-root-adjacent attack “being revealed to exist” inside the two years. Peter&#x27;s terms, below, ask for more: a real solve or public code, within limits on time, setup and storage. They were written for Peter&#x27;s bet, and neither Eric nor Gwart has said they apply here.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="log-h">
+    <h2 class="rule-h" id="log-h"><span>The thread</span><span class="fill" aria-hidden="true"></span></h2>
+    <div class="box dbl">
+      <span class="box-t">#tungsten-bet</span><span class="box-t r">x.com · times UTC</span>
+      <ol class="log wide">
+        <li><a class="ts" href="https://x.com/ercwl/status/2131165799301906595" target="_blank" rel="noopener">2026-12-10 23:14</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Seeing some growing takes that there isn’t really a problem with secp256k1 and it’s a Big Corp NSA Covid psyop to FUD the curve… 
+
+Anyone willing to bet a tungsten cube on that 256-bit ECDSA keys aren’t reduced to ≤90 bits of effective security within 2 yrs?</span></li>
+        <li><a class="ts" href="https://x.com/GwartyGwart/status/2131168961504907619" target="_blank" rel="noopener">2026-12-10 23:27</a><span class="nick j">&lt;GwartyGwart&gt;</span><span class="msg">Sure I’ll take this</span></li>
+        <li><a class="ts" href="https://x.com/GwartyGwart/status/2131169102165152073" target="_blank" rel="noopener">2026-12-10 23:28</a><span class="nick j">&lt;GwartyGwart&gt;</span><span class="msg">What size tungsten cube again and don’t I get your whole collection if I win?</span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131169367014428780" target="_blank" rel="noopener">2026-12-10 23:29</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">1.5” inch cube and yes those are the rules of the (my) game</span></li>
+        <li><a class="ts" href="https://x.com/GwartyGwart/status/2131170130256175446" target="_blank" rel="noopener">2026-12-10 23:32</a><span class="nick j">&lt;GwartyGwart&gt;</span><span class="msg">ok lock me in before someone else</span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131750500169064774" target="_blank" rel="noopener">2026-12-12 13:58</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">fine @GwartyGwart you’re on</span></li>
+        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>bet on</b>, Eric says 256-bit ECDSA keys are reduced to 90 bits or less within two years; Gwart says they are not</span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131750872715550785" target="_blank" rel="noopener">2026-12-12 13:59</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">you do understand you’re betting *against* a cube-root/cube-root-adjacent attack being revealed to exist in the next 2 yrs right</span></li>
+        <li><a class="ts" href="https://x.com/GwartyGwart/status/2131764671040380999" target="_blank" rel="noopener">2026-12-12 14:54</a><span class="nick j">&lt;GwartyGwart&gt;</span><span class="msg">Gun to head I have no idea what I’m betting against but I know I’m probably getting at least 15:1 on my money. Anyways, deal 🤝</span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131810407274713165" target="_blank" rel="noopener">2026-12-12 17:56</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">tldr you’re betting against this being a ruse: <a href="https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588" target="_blank" rel="noopener">https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588</a>
+
+still many ways you could win though, not a bad bet!</span></li>
+        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>open</b>, settles 10 Dec 2028</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="peter-h">
+    <h2 class="rule-h" id="peter-h"><span>Peter Rizun&#x27;s terms</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">Peter Rizun asked what the requirements were before he would agree: memory, precomputation, the machine it runs on. Eric asked what they would need to be, and Peter answered with two pages. They are Peter&#x27;s terms for a bet between Peter and Eric, and they are given here in full.</p>
+    <div class="stack">
+      <div class="box dbl">
+        <span class="box-t">peter.txt</span><span class="box-t r">where it stands</span>
+        <dl class="kv terms">
+          <dt>Peter</dt><dd>11 Dec 2026: <q>is this fair? I&#x27;ll take the other side of your bet on these terms.</q> <a class="x" href="https://x.com/PeterRizun/status/2131246777055707380" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>Eric</dt><dd>12 Dec, after asking whether Peter believes the labs found nothing: <q>If so, you&#x27;re not my opponent. The people I want to bet against are the ones dismissing this whole thing as a conspiracy/ploy.</q> <a class="x" href="https://x.com/ercwl/status/2131541777064604093" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>stake</dt><dd>Eric: <q>So: $1,000 on your terms (3x the value of the cube). Tungsten I&#x27;m saving for the psyop crowd.</q> <a class="x" href="https://x.com/ercwl/status/2131541777064604093" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>storage</dt><dd>Eric: <q>The exabyte cap is unfair though. That’s like $25m, when we have single ECDSA keys holding north of a billion. Raise it to 100 EB to be fair.</q> <a class="x" href="https://x.com/ercwl/status/2131545098676551890" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>Peter</dt><dd>On storage: <q>call it a $2.5B storage budget. Spend it how you like: e.g., 100 EB of disk, 25 EB of flash, or 1 EB of RAM. But each is charged at its real speed</q> <a class="x" href="https://x.com/PeterRizun/status/2131790999597044013" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>Peter</dt><dd>On the stake: <q>If that&#x27;s psyop crowd, I want the cube. If not, $1,000 it is.</q> <a class="x" href="https://x.com/PeterRizun/status/2131790999597044013" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>arbiter</dt><dd>Peter: <q>We also need an arbiter. I propose @GAndrewStone.</q> <a class="x" href="https://x.com/PeterRizun/status/2131790999597044013" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>Eric</dt><dd><q>I think everything you said is reasonable except for the part where things are intentionally exacerbated to FUD Bitcoin.</q> <a class="x" href="https://x.com/ercwl/status/2131793134778495143" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>standing</dt><dd>As of 12 Dec 2026: Eric offered $1,000 on these terms, and Peter accepted that if he cannot have the cube. Eric called Peter&#x27;s reply reasonable but for one point. He has not yet said cube or $1,000, and has not named an arbiter.</dd>
+        </dl>
+      </div>
+      <div class="box dbl">
+        <span class="box-t">the two pages</span><span class="box-t r">set as text</span>
+        <div class="doc" id="page-1">
+          <h3>Bet terms: secp256k1</h3>
+          <p class="dsub">Will secp256k1 be reduced to ≤90 bits of security by 10 December 2028? Stake: one tungsten cube.</p>
+          <div class="term"><span class="n">1.</span><p><b>Reference machine.</b> One core of an AMD Ryzen 9 9950X, running any code that executes on it.</p></div>
+          <div class="term"><span class="n">2.</span><p><b>One operation.</b> 100 nanoseconds of run time on the reference core. This is close to the time of one secp256k1 point addition, the basic step of every known attack on the curve.</p></div>
+          <div class="term"><span class="n">3.</span><p><b>Cost of an attack.</b> Its total run time on the reference core, whatever instructions it uses, divided by 100 ns. Work split across many cores is added up.</p></div>
+          <div class="term"><span class="n">4.</span><p><b>“90 bits.”</b> A uniformly random key is recovered from its public key alone, with success probability ≥ 1/2, at a cost of at most 2<sup>90</sup> operations. That is 3.9 trillion core-years.</p></div>
+          <h4>5. Eric wins if either happens by the deadline</h4>
+          <div class="route"><p><b>(a) A real solve on the smaller sibling curve.</b> Someone publicly recovers the discrete log of a nothing-up-my-sleeve point on secp192k1 (derived by hashing a fixed public string, so nobody knows the key in advance).</p></div>
+          <div class="route"><p><b>(b) Public code that demonstrates it.</b> Since no one can run 2<sup>90</sup> operations, the attack is tested on smaller versions of the curve and projected up. The code must:</p>
+            <ul>
+              <li>actually crack keys on at least three smaller curves of the same type, the largest at least 112 bits;</li>
+              <li>be measurably faster than today’s best attack (Pollard rho) on the largest of those;</li>
+              <li>have its measured costs, projected to the full 256-bit curve, come in under all three limits:
+                <ul>
+                  <li>≤ 2<sup>90</sup> operations per key (3.9 trillion core-years);</li>
+                  <li>≤ 2<sup>95</sup> operations of one-time setup that does not depend on the key (125 trillion core-years);</li>
+                  <li>≤ 1 exabyte of stored data in total.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <h4>6. What doesn’t count</h4>
+          <ul>
+            <li>Quantum attacks, unless a real machine breaks a real secp256k1 key.</li>
+            <li>Attacks on implementations: weak randomness, side channels, leaked or biased nonces.</li>
+            <li>Unpublished, classified or unverifiable claims.</li>
+          </ul>
+          <div class="term"><span class="n">7.</span><p><b>Disputes.</b> An arbiter agreed before the bet starts rules on anything unclear, in particular the projection in 5(b).</p></div>
+          <div class="term"><span class="n">8.</span><p><b>Default.</b> If neither 5(a) nor 5(b) has happened by 10 December 2028, Peter wins.</p></div>
+          <p class="pg">1 of 2 · Bet terms</p>
+        </div>
+        <div class="doc" id="page-2">
+          <h3>What the limits mean in core-years</h3>
+          <p class="dsub">A core-year is one core of the reference chip running flat out for one year.</p>
+          <p><b>Why define an operation as time.</b> “Bits of security” counts operations, but says nothing about how big an operation is. An attack could claim 2<sup>90</sup> “steps” where each step is itself an enormous computation. Fixing one operation at 100 ns on a named processor closes that gap: whatever the attack does, it is charged for how long it actually takes.</p>
+          <p><b>Why 100 ns.</b> It is a round number close to one point addition (measured at 127 ns on a slow cloud core with libsecp256k1; a fast desktop core should be somewhat under 100 ns). So “2<sup>90</sup> operations” still means roughly what cryptographers mean by 90-bit security on this curve.</p>
+          <p><b>The conversion.</b> At 100 ns, one core does 10 million operations per second, or 3.16 × 10<sup>14</sup> per year.</p>
+          <table><thead><tr><th>Limit</th><th>Operations</th><th>Core-years</th><th>To picture it</th></tr></thead><tbody><tr><td data-l="Limit">Per key</td><td data-l="Operations">2<sup>90</sup></td><td data-l="Core-years">3.9 trillion</td><td data-l="To picture it">A billion cores running for about 3,900 years</td></tr><tr><td data-l="Limit">One-time setup</td><td data-l="Operations">2<sup>95</sup></td><td data-l="Core-years">125 trillion</td><td data-l="To picture it">A billion cores running for about 125,000 years</td></tr><tr><td data-l="Limit">Today’s best attack</td><td data-l="Operations">about 2<sup>126</sup></td><td data-l="Core-years">about 3 × 10<sup>23</sup></td><td data-l="To picture it">A billion cores for roughly 20,000 times the age of the universe</td></tr></tbody></table>
+          <p><b>What Eric needs.</b> Today’s best attack (about 2<sup>126.5</sup> point additions) has to get roughly 100 billion times cheaper to reach the per-key limit.</p>
+          <h4>How route (b) works</h4>
+          <ul>
+            <li><b>Small curves.</b> secp256k1 has smaller relatives with the same shape (y² = x³ + b) but fewer bits. On those, an attack finishes in hours or days on real hardware, so it can be timed.</li>
+            <li><b>Three sizes.</b> The projection to 256 bits depends on how fast run time grows with curve size. One measurement gives no growth rate; three give a trend. The largest must be at least 112 bits so the trend isn’t drawn from toy sizes.</li>
+            <li><b>Faster than rho.</b> On a 112-bit curve Pollard rho needs about 2<sup>56</sup> point additions. The new attack must beat that on the clock, on the same machine. This rules out a method that is slower at every testable size but claimed to win at 256 bits.</li>
+          </ul>
+          <h4>Why route (a) is a fair test</h4>
+          <p>With today’s methods secp192k1 costs about 2<sup>94.5</sup> point additions, tens of trillions of core-years. That is more than the 90-bit limit itself, so nobody gets there by brute force. With an attack of the claimed strength it would drop to around 2<sup>67</sup>, a few hundred thousand core-years, which a funded team could run.</p>
+          <p class="pg">2 of 2 · What the limits mean</p>
+        </div>
+        <figure class="pages"><div class="row"><a href="https://x.com/PeterRizun/status/2131200962434064411/photo/1" target="_blank" rel="noopener"><img src="/img/secp256k1/peter-terms-1.jpg" alt="Page 1 of Peter Rizun&#x27;s terms, headed “Bet terms: secp256k1”. The text is transcribed on this page." width="1400" height="1660" loading="lazy"></a><a href="https://x.com/PeterRizun/status/2131200962434064411/photo/2" target="_blank" rel="noopener"><img src="/img/secp256k1/peter-terms-2.jpg" alt="Page 2 of Peter Rizun&#x27;s terms, headed “What the limits mean in core-years”. The text is transcribed on this page." width="1400" height="1595" loading="lazy"></a></div><figcaption>The two pages as Peter posted them, 11 Dec 2026. <a class="x" href="https://x.com/PeterRizun/status/2131200962434064411" target="_blank" rel="noopener">[x.com]</a></figcaption></figure>
+      </div>
+      <div class="box dbl">
+        <span class="box-t">#fine-print</span><span class="box-t r">x.com · times UTC</span>
+        <ol class="log wide">
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131168997790101872" target="_blank" rel="noopener">2026-12-10 23:27</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg">90 bits OK, but before I agree what are the requirements (e.g., memory, pre-computation, etc) for the platform it is running on?</span></li>
+          <li><a class="ts" href="https://x.com/ercwl/status/2131192121709277662" target="_blank" rel="noopener">2026-12-11 00:59</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">what would they need to be for you to take the bet?</span></li>
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131200962434064411" target="_blank" rel="noopener">2026-12-11 01:34</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg"><span class="gap">[the two pages above]</span></span></li>
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131246777055707380" target="_blank" rel="noopener">2026-12-11 04:36</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg">is this fair? I&#x27;ll take the other side of your bet on these terms.
+
+The point of the fine print is to rule out &quot;fake&quot; breaks: ones that need an infeasible amount of memory or precomputation, or that count 2^90 &quot;operations&quot; where each operation is itself a huge computation.
+
+So I pinned it to something physical: 1 operation = 100 ns on a real CPU core, about one EC curve point addition. 90 bits = 3.9 trillion core-years.
+
+And if someone just breaks secp192k1 for real, you win, no arguments.</span></li>
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131460249861369871" target="_blank" rel="noopener">2026-12-11 18:44</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg">Getting cold feet @ercwl? Things didn&#x27;t turn out well for the last person who lost a bet to me. But your odds are better: you just need a 100-billion-fold speedup. He needed God to repeal the memoryless property of the exponential distribution. <span class="gap">[posted with a picture, not shown here]</span></span></li>
+          <li><a class="ts" href="https://x.com/ercwl/status/2131541777064604093" target="_blank" rel="noopener">2026-12-12 00:08</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Let me ask you this:
+
+Do you believe Anthropic/OpenAI are conspiring with the NSA/US government to FUD 256-bit ECC/Bitcoin, i.e. that they have *not* in fact made a discovery on the scale of a cube-root or cube-root-adjacent speedup?
+
+Your terms tell me you might actually think they have, and that you&#x27;re only skeptical an attack gets demonstrated in the near to mid term.
+
+If so, you&#x27;re not my opponent. The people I want to bet against are the ones dismissing this whole thing as a conspiracy/ploy.
+
+I still think you&#x27;re more likely to lose than not. So: $1,000 on your terms (3x the value of the cube).
+
+Tungsten I&#x27;m saving for the psyop crowd.</span></li>
+          <li><a class="ts" href="https://x.com/ercwl/status/2131545098676551890" target="_blank" rel="noopener">2026-12-12 00:22</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">The exabyte cap is unfair though. That’s like $25m, when we have single ECDSA keys holding north of a billion. Raise it to 100 EB to be fair.</span></li>
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131790999597044013" target="_blank" rel="noopener">2026-12-12 16:39</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg">A tungsten cube with your face on it is worth more to me than $1,000, but I understand if I&#x27;m not psyop enough to qualify. I&#x27;d say I&#x27;m at least psyop-adjacent. You be the judge. Here&#x27;s what I actually believe:
+
+- The labs did find something, and it&#x27;s probably cube-root-adjacent.
+
+- It is not practical on secp256k1, and I&#x27;m betting it still won&#x27;t be on 10 Dec 2028. Either each &quot;step&quot; is so expensive that the real cost is nowhere near 2^85, or it needs memory or setup nobody can build, or it bites other cryptosystems harder than this curve. That&#x27;s why my terms count wall-clock time on a real core and cap storage and setup.
+
+- The real worry is what else might be found, or which other system is weaker than we thought. Not that secp256k1 has fallen.
+
+- And yes, I think there&#x27;s a psyop on top of the real result. The urgency is overstated and it&#x27;s pointed at Bitcoin. Note the loud alarm coming from the Chaincode crowd -- my ears perked up when I heard &quot;duty of care.&quot; I think there are powers working to further capture and weaken Bitcoin. Never let a crisis go to waste, right? It feels a lot like &quot;two weeks to flatten the curve.&quot;
+
+I put my chance of losing at about 1 in 10. So I agree it could happen. It&#x27;s just unlikely, and at the even odds you&#x27;re offering, that is +EV for me.
+
+On your storage point: agreed, and I&#x27;ll take your framing. You priced 100 EB at $25/TB, so call it a $2.5B storage budget. Spend it how you like: e.g., 100 EB of disk, 25 EB of flash, or 1 EB of RAM. But each is charged at its real speed: roughly 10 ms per random read on disk, 100 µs on flash, 100 ns in RAM. No assuming RAM-speed access across 100 EB of spinning discs. Everything else in the terms stands.
+
+If that&#x27;s psyop crowd, I want the cube. If not, $1,000 it is.
+
+We also need an arbiter. I propose @GAndrewStone.</span></li>
+          <li><a class="ts" href="https://x.com/ercwl/status/2131793134778495143" target="_blank" rel="noopener">2026-12-12 16:47</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">I think everything you said is reasonable except for the part where things are intentionally exacerbated to FUD Bitcoin. 
+
+But you’re also betting that with 2 years of additional AI capability ramp-up, the current-day discovery of an impractical cube-root attack will still be impractical in 2 years. 
+
+Are you that bearish on that secp256k1 can be weakened further with 2 additional years of cracking away at this? Why? Is it a fundamental disbelief in AI progress, or a fundamental belief in the strength of elliptic curves that leads you to this? 
+
+You don’t think they have enough algebraic structure for genuine worry to be warranted?</span></li>
+          <li><a class="ts" href="https://x.com/PeterRizun/status/2131799043940704672" target="_blank" rel="noopener">2026-12-12 17:11</a><span class="nick j">&lt;PeterRizun&gt;</span><span class="msg">Neither. I&#x27;ll grant the exponent. I just don&#x27;t think exponents break keys. I expect AI to keep improving, and I take the NSA&#x27;s hint at face value: 384/3 = 128, so they&#x27;re planning as if a cube-root attack is real. I&#x27;m no expert, so treat this as a hunch with two reasons behind it. <span class="gap">[…]</span> I think the labs found a pocket, and I&#x27;m betting there&#x27;s no staircase under it.
+
+The NSA has to plan for the exponent. I only have to bet on what a real CPU can do by 2028.</span></li>
+          <li class="sys"><span class="ts"></span><span class="msg">-!- <b>not settled</b>, cube or $1,000, and the arbiter</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="asked-h">
+    <h2 class="rule-h" id="asked-h"><span>Also in the replies</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">Others asked to join or offered a bet of their own, and three asked what would count. In these threads, as of 12 December 2026, Eric has said “you’re on” to Gwart and to nobody else.</p>
+    <div class="box dbl">
+      <span class="box-t">#hands-up</span><span class="box-t r">x.com · times UTC</span>
+      <ol class="log wide">
+        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>asked to join</b></span></li>
+        <li><a class="ts" href="https://x.com/mst_03k/status/2131189973235663081" target="_blank" rel="noopener">2026-12-11 00:50</a><span class="nick j">&lt;mst_03k&gt;</span><span class="msg">Yes</span></li>
+        <li><a class="ts" href="https://x.com/jamesob/status/2131190531359429021" target="_blank" rel="noopener">2026-12-11 00:53</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Can I double up <span class="gap">[James has an open cube bet with Eric already]</span></span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131191046537413026" target="_blank" rel="noopener">2026-12-11 00:55</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">we’re going to have to consult a tungsten judge about this</span></li>
+        <li><a class="ts" href="https://x.com/LLFOURN/status/2131215609195303269" target="_blank" rel="noopener">2026-12-11 02:32</a><span class="nick j">&lt;LLFOURN&gt;</span><span class="msg">ERic you are going to lose and I will also take this bet. <span class="gap">[in reply to Peter&#x27;s two pages]</span></span></li>
+        <li><a class="ts" href="https://x.com/MKjrstad/status/2131283403999752610" target="_blank" rel="noopener">2026-12-11 07:02</a><span class="nick j">&lt;MKjrstad&gt;</span><span class="msg">I&#x27;m willing to bet that secp256k1 is not reduced to ≤90 bits security within 2 years. If latest Claude, Grok and Kimi agree on the ≤90 bits (2 of 3 is enough) then I have lost the bet. Do we have a bet?</span></li>
+        <li><a class="ts" href="https://x.com/coinjoined/status/2131313692645953701" target="_blank" rel="noopener">2026-12-11 09:02</a><span class="nick j">&lt;coinjoined&gt;</span><span class="msg">Can I get in on that at  85 bits? Since that was the widely circulated cubic attack claim</span></li>
+        <li><a class="ts" href="https://x.com/cloudhead/status/2131560298645758233" target="_blank" rel="noopener">2026-12-12 01:22</a><span class="nick j">&lt;cloudhead&gt;</span><span class="msg">I&#x27;ll take the bet there is no new practical attack discovered, ie. one that would put our coins at risk.</span></li>
+        <li><a class="ts" href="https://x.com/ercwl/status/2131562106361205060" target="_blank" rel="noopener">2026-12-12 01:29</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Where your comment gets lost is that a cube-root attack even just on paper still puts your coins at risk even if the same paper doesn’t solve the practical attack. A $1T cube-root attack today could very well be $1B 6 months later, and $100m in a year.</span></li>
+        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>asked what counts</b></span></li>
+        <li><a class="ts" href="https://x.com/toly/status/2131167567947739367" target="_blank" rel="noopener">2026-12-10 23:21</a><span class="nick j">&lt;toly&gt;</span><span class="msg">That doesn’t require all the ram in the world?</span></li>
+        <li><a class="ts" href="https://x.com/StefanoGogioso/status/2131190700297318607" target="_blank" rel="noopener">2026-12-11 00:53</a><span class="nick j">&lt;StefanoGogioso&gt;</span><span class="msg">Do you mean demonstrated in practice or a theoretical proof?</span></li>
+        <li><a class="ts" href="https://x.com/Keebinhand/status/2131194459417346179" target="_blank" rel="noopener">2026-12-11 01:08</a><span class="nick j">&lt;Keebinhand&gt;</span><span class="msg">&lt;= 90 bit classical or CRQC?</span></li>
+        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>no reply from Eric to these three</b>, what he told Gwart on 12 Dec is the nearest he came</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer aria-labelledby="foot-h">
+    <h2 class="rule-h" id="foot-h"><span>The collection</span><span class="fill" aria-hidden="true"></span></h2>
+    <div class="foot-notes">
+      <ol class="cube-nav" aria-label="Every cube">
+        <li><span class="n">#1</span><a href="/adam">Adam Back <span class="dim">· PlanB&#x27;s November target</span></a></li>
+        <li><span class="n">#2</span><a href="/keroles">Christian Keroles <span class="dim">· The Merge in 2022</span></a></li>
+        <li><span class="n">#3</span><a href="/bitcoinerrrrr">@bitcoinerrrrr <span class="dim">· ETH withdrawals in 2023</span></a></li>
+        <li><span class="n">#4</span><a href="/brad">Brad Mills <span class="dim">· ETH to $500</span></a></li>
+        <li><span class="n">#5</span><a href="/midas">@Midas1crypto <span class="dim">· WBTC in 2023</span></a></li>
+        <li><span class="n">open</span><a href="/jamesob">James O&#x27;Beirne <span class="dim">· still open, not a cube yet</span></a></li>
+        <li><span class="n">open</span><span aria-current="page">Gwart <span class="dim">· still open, not a cube yet</span> <span class="here">(this page)</span></span></li>
+      </ol>
+      <div class="rules">
+        <p>Every bet is made in public, for one 1.5-inch tungsten cube. <q>If I lose once, I will give that person ALL MY CUBES and stop betting.</q> <span class="dim">(<a href="https://x.com/ercwl/status/1662017303398031361" target="_blank" rel="noopener">ercwl, 26 May 2023</a>)</span></p>
+        <p>Quotes are word for word from the linked posts, as fetched on 12 Dec 2026.</p>
+        <p><a href="/">[ tungsten.bet ]</a> &nbsp; <a href="#top">[ back to top ]</a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ---------- Tungsten cubes ----------
+// Each cube is shaded as metal on an off-screen canvas (rotated corners, faces sorted back to front,
+// a key light, a sky/ground reflection, specular, bevel highlights on the edges, a contact shadow and an
+// engraved W), then sampled down to a character grid and drawn as ASCII in the page's own ink.
+// Heat (0–1) lights only the edges and a halo. One clock turns every cube on the page; a cube that is
+// off screen is not drawn, a hidden tab stops the clock, and reduced motion leaves each cube still.
+// build/assemble.py pastes this file into both pages at their CUBE placeholder.
+const Cubes = (() => {
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  const tiny = document.createElement('canvas'), tctx = tiny.getContext('2d', { willReadFrequently: true });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const RAMP = ' .,:;-=+*#%@';
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+  const V = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const F = [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+  const LT = norm([-0.5, -0.7, 0.65]);
+  const HOT = [255, 150, 48];
+  const W_GLYPH = [[-0.46, -0.3], [-0.27, 0.3], [-0.02, -0.12], [0.23, 0.3], [0.46, -0.3]];
+  const all = [];
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const k = all.find(k => k.cv === e.target); if (k) k.seen = e.isIntersecting;
+  })) : null;
+  let dark = false, INK = '#000', HOTC = '#f60', last = 0, lastDraw = 0, raf = 0;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function norm(v) { const l = Math.hypot(...v) || 1; return v.map(c => c / l); }
+  function paint(c2, size, k) {
+    const cy = Math.cos(k.ay), sy = Math.sin(k.ay), cx = Math.cos(k.ax), sx = Math.sin(k.ax);
+    const rot = ([x, y, z]) => {
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+      return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
+    };
+    // Edges are drawn wider when the cube is drawn in fewer rows of text, so they survive the downsampling.
+    const c = size / 2, s = size * k.scale, persp = 5, k1 = size / 340 * Math.max(1, 34 / k.rows), heat = k.heat;
+    const base = dark ? [98, 104, 112] : [78, 84, 92];
+    const sky = dark ? [205, 212, 220] : [245, 248, 250];
+    const ground = dark ? [24, 27, 31] : [92, 100, 108];
+    if (heat > 0.02 && k.halo) {
+      const g = c2.createRadialGradient(c, c, s * 0.6, c, c, s * 2.2);
+      g.addColorStop(0, `rgba(${HOT},${0.32 * heat})`); g.addColorStop(1, `rgba(${HOT},0)`);
+      c2.fillStyle = g; c2.fillRect(0, 0, size, size);
+    }
+    const sh = c2.createRadialGradient(c, c + s * 1.55, 0, c, c + s * 1.55, s * 1.5);
+    sh.addColorStop(0, `rgba(0,0,0,${dark ? 0.5 : 0.3})`); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c2.save(); c2.translate(c, c + s * 1.55); c2.scale(1, 0.32); c2.translate(-c, -(c + s * 1.55));
+    c2.fillStyle = sh; c2.fillRect(0, 0, size, size); c2.restore();
+    const P = V.map(rot);
+    const proj = p => { const q = persp / (persp - p[2]); return [c + p[0] * s * q, c + p[1] * s * q]; };
+    const faces = F.map((idx, fi) => {
+      const pts = idx.map(i => P[i]);
+      const a = pts[0], b = pts[1], d = pts[3];
+      const e1 = [b[0]-a[0], b[1]-a[1], b[2]-a[2]], e2 = [d[0]-a[0], d[1]-a[1], d[2]-a[2]];
+      const n = norm([e2[1]*e1[2]-e2[2]*e1[1], e2[2]*e1[0]-e2[0]*e1[2], e2[0]*e1[1]-e2[1]*e1[0]]);
+      return { fi, pts, n, z: pts.reduce((t, p) => t + p[2], 0) / 4 };
+    }).filter(f => f.n[2] > 0).sort((p, q) => p.z - q.z);
+    faces.forEach(f => {
+      const n = f.n;
+      const diff = Math.max(0, n[0] * LT[0] + n[1] * LT[1] + n[2] * LT[2]);
+      const ry = 2 * n[2] * n[1];
+      const skyMix = Math.max(0, Math.min(1, 0.5 - ry * 0.5));
+      const R = [2 * diff * n[0] - LT[0], 2 * diff * n[1] - LT[1], 2 * diff * n[2] - LT[2]];
+      const spec = Math.pow(Math.max(0, R[2]), 26) * 0.8;
+      const fresnel = Math.pow(1 - n[2], 2) * 0.25;
+      const lit = 0.28 + 0.55 * diff + fresnel;
+      const col = m => base.map((cc, i) => {
+        const env = ground[i] + (sky[i] - ground[i]) * skyMix;
+        return Math.min(255, Math.round((cc * 0.55 + env * 0.45) * lit * m + 255 * spec));
+      });
+      const q = f.pts.map(proj);
+      const g = c2.createLinearGradient(q[0][0], q[0][1], q[2][0], q[2][1]);
+      g.addColorStop(0, `rgb(${col(1.12)})`); g.addColorStop(0.55, `rgb(${col(0.97)})`); g.addColorStop(1, `rgb(${col(0.86)})`);
+      c2.beginPath(); q.forEach((p, i) => i ? c2.lineTo(p[0], p[1]) : c2.moveTo(p[0], p[1])); c2.closePath();
+      c2.fillStyle = g; c2.fill();
+      if (f.fi === 1) {
+        const w = W_GLYPH.map(([u, v]) => proj(rot([u * 0.95, v * 0.95, 1.003])));
+        c2.lineCap = 'round'; c2.lineJoin = 'round';
+        c2.lineWidth = Math.max(2, size * 0.03);
+        c2.strokeStyle = `rgba(${dark ? '230,235,240' : '20,22,25'},${0.55 + 0.25 * diff})`;
+        c2.beginPath(); w.forEach((p, i) => i ? c2.lineTo(p[0], p[1]) : c2.moveTo(p[0], p[1])); c2.stroke();
+      }
+    });
+    const edges = new Map();
+    faces.forEach(f => f.pts.forEach((p, i) => {
+      const a = f.pts[i], b = f.pts[(i + 1) % 4];
+      const key = [a, b].map(v => v.map(x => x.toFixed(3)).join(',')).sort().join('|');
+      const e = edges.get(key) || { a, b, faces: [] }; e.faces.push(f); edges.set(key, e);
+    }));
+    c2.lineCap = 'round';
+    edges.forEach(e => {
+      const n = norm(e.faces.reduce((t, f) => t.map((x, i) => x + f.n[i]), [0, 0, 0]));
+      const lk = Math.max(0, n[0] * LT[0] + n[1] * LT[1] + n[2] * LT[2]);
+      const pa = proj(e.a), pb = proj(e.b);
+      c2.lineWidth = 2.6 * k1;
+      c2.strokeStyle = `rgba(${sky},${0.2 + 0.55 * lk})`;
+      c2.beginPath(); c2.moveTo(pa[0], pa[1]); c2.lineTo(pb[0], pb[1]); c2.stroke();
+      if (heat > 0.02) {
+        c2.lineWidth = 3.6 * k1;
+        c2.strokeStyle = `rgba(${HOT},${heat * (0.55 + 0.4 * lk)})`;
+        c2.beginPath(); c2.moveTo(pa[0], pa[1]); c2.lineTo(pb[0], pb[1]); c2.stroke();
+      }
+    });
+  }
+  function draw(k) {
+    const { cv, ctx } = k;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const size = cv.clientWidth || 300;
+    if (cv.width !== Math.round(size * dpr)) { cv.width = cv.height = Math.round(size * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    const rows = k.rows = Math.max(12, Math.min(40, Math.round(size / k.cell)));
+    const cellH = size / rows, cellW = cellH * 0.6, cols = Math.floor(size / cellW);
+    const S = 256;
+    if (off.width !== S) { off.width = off.height = S; }
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, S, S);
+    paint(octx, S, k);
+    tiny.width = cols; tiny.height = rows;
+    tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
+    tctx.drawImage(off, 0, 0, cols, rows);
+    const px = tctx.getImageData(0, 0, cols, rows).data;
+    ctx.font = `700 ${(cellH * 0.95).toFixed(1)}px ${MONO}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const ox = (size - cols * cellW) / 2;
+    // Stretch this frame's brightness range across the whole ramp, so each face gets its own texture.
+    // Percentiles over the face pixels only (not the hot edges), so a thin bright edge cannot flatten the faces.
+    const lums = [];
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 140 || (px[i] - px[i + 2]) > 56) continue;
+      lums.push((0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / 255);
+    }
+    lums.sort((a, b) => a - b);
+    const lo = lums.length ? lums[Math.floor(lums.length * 0.06)] : 0;
+    const hi = lums.length ? lums[Math.floor(lums.length * 0.9)] : 1;
+    const span = Math.max(0.06, hi - lo);
+    for (let r = 0; r < rows; r++) {
+      for (let q = 0; q < cols; q++) {
+        const i = (r * cols + q) * 4, a = px[i + 3] / 255;
+        if (a < 0.05) continue;
+        const R = px[i], G = px[i + 1], B = px[i + 2];
+        const lum = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
+        const warm = Math.max(0, (R - B) / 255);
+        const x = ox + q * cellW + cellW / 2, y = r * cellH + cellH / 2;
+        if (a < 0.55) {
+          if ((q + r) % 3 !== 0) continue;
+          ctx.globalAlpha = Math.min(1, 0.2 + a);
+          if (warm > 0.25) { ctx.fillStyle = HOTC; ctx.fillText('.', x, y); }
+          else if (!dark) { ctx.fillStyle = INK; ctx.fillText(',', x, y); }
+          continue;
+        }
+        const t = Math.max(0, Math.min(1, (lum - lo) / span));      // 0 darkest face, 1 brightest
+        const ink = Math.min(1, 0.12 + 0.88 * (dark ? t : 1 - t) + warm * 0.2);
+        const ch = RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(ink * (RAMP.length - 1))))];
+        if (warm > 0.22) { ctx.globalAlpha = 1; ctx.fillStyle = HOTC; }
+        else { ctx.globalAlpha = 0.38 + 0.62 * ink; ctx.fillStyle = INK; }
+        ctx.fillText(ch, x, y);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame(t) {
+    const dt = Math.min(80, t - last); last = t;
+    all.forEach(k => { k.ay += dt * 0.00028 * k.speed; k.ax = k.tilt + Math.sin(t * 0.00019 + k.phase) * 0.07; });
+    if (t - lastDraw > 66) { lastDraw = t; all.forEach(k => k.seen && draw(k)); }
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    cancelAnimationFrame(raf);
+    if (reduce.matches || document.hidden) { all.forEach(draw); return; }
+    last = performance.now(); raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', start);
+  reduce.addEventListener('change', start);
+  addEventListener('resize', () => all.forEach(draw));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => all.forEach(draw));
+  return {
+    // o: heat 0–1, turn (starting angle), tilt (how far the camera looks down), speed, phase (of the nod),
+    //    cell (px per text row), scale (cube size in the canvas), halo
+    make(cv, o = {}) {
+      const k = { cv, ctx: cv.getContext('2d'), heat: o.heat ?? 1, ay: o.turn ?? 0.7, ax: o.tilt ?? -0.56, tilt: o.tilt ?? -0.56, speed: o.speed ?? 1,
+                  phase: o.phase ?? 0, cell: o.cell ?? 8, rows: 38, scale: o.scale ?? 0.29, halo: o.halo ?? true, seen: true };
+      all.push(k);
+      if (io) io.observe(cv);
+      return { setHeat(h) { k.heat = Math.max(0, Math.min(1, h)); draw(k); } };
+    },
+    setTheme(d) { dark = d; INK = css('--ink'); HOTC = css('--hot'); all.forEach(draw); },
+    start
+  };
+})();
+Cubes.make(document.getElementById('cube'), { heat: 1, tilt: -0.46, scale: 0.31, halo: false, turn: 9.99 });
+Cubes.setTheme(true);
+Cubes.start();
+</script>
+</body>
+</html>

@@ -83,12 +83,32 @@
     "claim_url": "https://x.com/jamesob/status/1928911469342806444",
     "stake": "a 1.5-inch tungsten cube",
     "page": "/jamesob",
+    "blurb": "James O'Beirne bet that quantum computing is obvious bullshit. Eric wins if James changes his mind by mid-2028. The page lists AI results from 2022–2026 against the test James gave: whether AI touched matter, whether it was necessary, whether the result was a huge leap, and whether it bears on physical qubits.",
     "note": "James's test, 31 May 2025. Eric: “Let’s do a 3 year bet. Tungsten cube?” James: “Done”. Simplified on 5 July 2025. Eric: “I bet that within 3 years, you’ll change your mind, and you now believe that quantum computing is not obvious bullshit.” James: “Yes, let's do it”. Counted from July, it settles 5 Jul 2028.",
     "sources": [
       {"label": "James's test, 31 May 2025", "url": "https://x.com/jamesob/status/1928911469342806444"},
       {"label": "“Done”, 31 May 2025", "url": "https://x.com/jamesob/status/1928913574241415202"},
       {"label": "Eric's simplification, 5 Jul 2025", "url": "https://x.com/ercwl/status/1941525148722659776"},
       {"label": "“Yes, let's do it”, 5 Jul 2025", "url": "https://x.com/jamesob/status/1941570265416335402"}
+    ]
+  },
+  {
+    "id": "gwart",
+    "status": "open",
+    "opened": "2026-12-10",
+    "settles": "2028-12-10",
+    "counterparty": {"handle": "GwartyGwart", "name": "Gwart"},
+    "claim": "Anyone willing to bet a tungsten cube on that 256-bit ECDSA keys aren’t reduced to ≤90 bits of effective security within 2 yrs?",
+    "claim_url": "https://x.com/ercwl/status/2131165799301906595",
+    "stake": "a 1.5-inch tungsten cube",
+    "page": "/secp256k1",
+    "blurb": "Eric bet that 256-bit ECDSA keys, the kind Bitcoin uses, will be down to 90 bits of effective security or less by December 2028. Gwart took the other side. The page has the thread, the people who asked to join, and the two pages of terms Peter Rizun wrote for the same bet. Eric put $1,000 on those terms instead of a cube.",
+    "note": "The quote is Eric's offer, 10 Dec 2026. Gwart, 13 minutes later: “Sure I’ll take this”. Eric, 12 Dec: “fine @GwartyGwart you’re on”. Gwart: “Anyways, deal 🤝”. The offer says “within 2 yrs”, which from 10 Dec 2026 is 10 Dec 2028.",
+    "sources": [
+      {"label": "Eric's offer, 10 Dec 2026", "url": "https://x.com/ercwl/status/2131165799301906595"},
+      {"label": "“Sure I’ll take this”, 10 Dec 2026", "url": "https://x.com/GwartyGwart/status/2131168961504907619"},
+      {"label": "“you’re on”, 12 Dec 2026", "url": "https://x.com/ercwl/status/2131750500169064774"},
+      {"label": "“deal 🤝”, 12 Dec 2026", "url": "https://x.com/GwartyGwart/status/2131764671040380999"}
     ]
   }
 ]

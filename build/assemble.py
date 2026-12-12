@@ -1,6 +1,6 @@
 """Build tungsten.bet from data/ and build/.
 
-    python3 -I build/assemble.py          # writes deploy/index.html and deploy/jamesob.html
+    python3 -I build/assemble.py          # writes every page in deploy/
     python3 -I build/assemble.py --check  # exit 1 if the deployed pages differ from what the data builds
 
 The data is the source of truth:
@@ -8,6 +8,7 @@ The data is the source of truth:
     data/ladder.json  the author's four ladder ratings per item
     data/bets.json    Eric's tungsten bets: the cubes he has announced winning, and the open ones
     data/cubes.json   one page per won cube: the terms and the thread
+    data/open.json    one page per open bet that is a thread, not a dataset: terms, thread, anything written beside it
     data/posts.json   the text of every post those pages quote, as fetched from x.com
     data/hexicans.json  the money bets with HEX and PulseChain holders (tungsten.bet/hexicans)
     data/pls_daily.json PLS daily prices from PulseX, launch to the last deadline
@@ -15,8 +16,9 @@ The templates hold everything else:
     build/template.html   the James page; /*ITEMS*/ and /*LADDER*/ are replaced by the data blocks
     build/root.html       the front page; /*STYLE*/ takes the James page's stylesheet so the two stay
                           in one visual system, /*SHELF*/ the pyramid of cubes, /*TROPHIES*/ the cubes won,
-                          /*OPEN*/ the open bets, /*RECORD*/ the tally
+                          /*OPEN*/ the open bets, one box each, /*RECORD*/ the tally
     build/cube.html       one cube page (tungsten.bet/adam and the others), filled from cubes.json and posts.json
+    build/bet.html        one open-bet page (tungsten.bet/secp256k1), filled from open.json and posts.json
     build/cube.js         the ASCII cube renderer, pasted into every page where /*CUBE*/ stands
     build/hexicans.html   the money-bets page; build/assets/ holds the HEX and PulseChain logos it draws as ASCII
     build/published/      a page published by hand ahead of its data, shipped as it is until the data changes
@@ -41,6 +43,10 @@ def load_cubes():
     cubes = json.loads((DATA / "cubes.json").read_text(encoding="utf-8"))
     posts = json.loads((DATA / "posts.json").read_text(encoding="utf-8"))
     return cubes, posts
+
+
+def load_open():
+    return json.loads((DATA / "open.json").read_text(encoding="utf-8"))
 
 
 def items_block(items):
@@ -107,6 +113,19 @@ def open_row(b):
             f'<span>{who(b)}: {quote(b)}{note} <span class="src">{sources(b)}</span></span></li>')
 
 
+def open_card(b):
+    """One open bet on the front page: its row, the link to its page, and what the page holds."""
+    page = H.escape(b["page"])
+    return f"""      <div class="box dbl open-card">
+        <span class="box-t">#tungsten-bet</span><span class="box-t r">open until {b["settles"][:4]}</span>
+        <ol class="open-list">
+{open_row(b)}
+        </ol>
+        <a class="big-link" href="{page}">[ tungsten.bet{page} ]</a>
+        <p>{H.escape(b["blurb"])}</p>
+      </div>"""
+
+
 def slot(n, b):
     """One cube in the pyramid. Each links to its own page."""
     handle = H.escape(b["counterparty"]["handle"])
@@ -132,7 +151,8 @@ def shelf(bets):
         if row:
             tiers.append('<div class="tier">' + "".join(slot(i + j + 1, b) for j, b in enumerate(row)) + "</div>")
         i += width
-    return f'<div class="tiers" style="--base:{base}">' + "\n".join(tiers) + "</div>"
+    cls = "tiers tight" if base > 3 else "tiers"  # past three across, the captions put the number on its own line
+    return f'<div class="{cls}" style="--base:{base}">' + "\n".join(tiers) + "</div>"
 
 
 def record(bets):
@@ -150,7 +170,7 @@ def build_root(bets):
     won = sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"])
     lost = [b for b in bets if b["status"] == "lost"]
     trophies = "\n".join(trophy_row(b) for b in won + lost)
-    opened = "\n".join(open_row(b) for b in bets if b["status"] == "open")
+    opened = "\n".join(open_card(b) for b in bets if b["status"] == "open")
     seen, srcs = set(), []
     for b in bets:
         for s in b.get("sources", []):
@@ -193,6 +213,25 @@ def log_row(e, posts):
             f'<span class="{nick}">&lt;{H.escape(p["user"])}&gt;</span><span class="msg">{msg}</span></li>')
 
 
+def collection_nav(bets, cubes, here):
+    """The list at the foot of every bet page: each cube won, then the bets still open. `here` is the bet the page is about."""
+    nav = []
+    for w in sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"]):
+        cw = next(x for x in cubes if x["bet"] == w["id"])
+        label = H.escape(w["counterparty"].get("name") or "@" + w["counterparty"]["handle"]) + f' <span class="dim">· {H.escape(cw["title"])}</span>'
+        if w["id"] == here:
+            nav.append(f'        <li><span class="n">#{w["n"]}</span><span aria-current="page">{label} <span class="here">(this page)</span></span></li>')
+        else:
+            nav.append(f'        <li><span class="n">#{w["n"]}</span><a href="{H.escape(w["page"])}">{label}</a></li>')
+    for o in (b for b in bets if b["status"] == "open"):
+        label = H.escape(o["counterparty"].get("name") or "@" + o["counterparty"]["handle"]) + ' <span class="dim">· still open, not a cube yet</span>'
+        if o["id"] == here:
+            nav.append(f'        <li><span class="n">open</span><span aria-current="page">{label} <span class="here">(this page)</span></span></li>')
+        else:
+            nav.append(f'        <li><span class="n">open</span><a href="{H.escape(o["page"])}">{label}</a></li>')
+    return "\n".join(nav)
+
+
 def build_cube_pages(bets, cubes, posts):
     """One page per won cube, at tungsten.bet/<route>."""
     tpl = (BUILD / "cube.html").read_text(encoding="utf-8")
@@ -203,16 +242,6 @@ def build_cube_pages(bets, cubes, posts):
     for c in cubes:
         b = by_bet[c["bet"]]
         name = b["counterparty"].get("name") or "@" + b["counterparty"]["handle"]
-        nav = []
-        for w in won:
-            cw = next(x for x in cubes if x["bet"] == w["id"])
-            label = H.escape(w["counterparty"].get("name") or "@" + w["counterparty"]["handle"]) + f' <span class="dim">· {H.escape(cw["title"])}</span>'
-            if w["id"] == c["bet"]:
-                nav.append(f'        <li><span class="n">#{w["n"]}</span><span aria-current="page">{label} <span class="here">(this page)</span></span></li>')
-            else:
-                nav.append(f'        <li><span class="n">#{w["n"]}</span><a href="{H.escape(w["page"])}">{label}</a></li>')
-        for o in (b for b in bets if b["status"] == "open"):
-            nav.append(f'        <li><span class="n">open</span><a href="{H.escape(o["page"])}">{H.escape(o["counterparty"]["name"])} <span class="dim">· still open, not a cube yet</span></a></li>')
         fill = {
             "/*TITLE*/": H.escape(f'Cube #{b["n"]}: {c["title"]} · tungsten.bet'),
             "/*DESC*/": H.escape(c["lede"]),
@@ -224,7 +253,7 @@ def build_cube_pages(bets, cubes, posts):
             "/*META*/": f'Won from {who(b)}. Announced {day(b["announced"])}.',
             "/*TERMS*/": "\n".join(term_row(t, posts) for t in c["terms"]),
             "/*LOG*/": "\n".join(log_row(e, posts) for e in c["log"]),
-            "/*NAV*/": "\n".join(nav),
+            "/*NAV*/": collection_nav(bets, cubes, c["bet"]),
             "/*TURN*/": f'{0.4 + b["n"] * 1.37:.2f}',
             "/*STYLE*/": stylesheet(),
         }
@@ -234,6 +263,185 @@ def build_cube_pages(bets, cubes, posts):
             html = html.replace(ph, v, 1)
         assert html.count("/*CUBE*/") == 1, "cube placeholder /*CUBE*/ missing"
         pages[DEPLOY / f'{c["route"]}.html'] = html.replace("/*CUBE*/", cube_js(), 1)
+    return pages
+
+
+SUP = re.compile(r"(?<=\d)\^([\d.]*\d)")
+URL = re.compile(r"https?://[^\s<]+")
+
+
+def rich(text):
+    """Escaped text with 2^90 set as a superscript, for the page's own words and for a transcribed document.
+    Posts are never passed through this: a post that types 2^90 keeps it."""
+    return SUP.sub(r"<sup>\1</sup>", H.escape(text))
+
+
+def rich_term_row(t, posts):
+    body = rich(t.get("pre", ""))
+    if t.get("quote"):
+        body += f'<q>{H.escape(t["quote"])}</q>'
+    body += rich(t.get("after", ""))
+    if t.get("post"):
+        body += " " + x_link(posts[t["post"]]["url"])
+    return f'        <dt>{H.escape(t["k"])}</dt><dd>{body}</dd>'
+
+
+def rich_log_row(e, posts):
+    """A thread line on an open-bet page: as log_row, plus links that work, and a post that is only pictures."""
+    if "sys" in e or not (e.get("media") or URL.search(e.get("excerpt", posts[e["post"]]["text"]))):
+        return log_row(e, posts)
+    p = posts[e["post"]]
+    if e.get("media"):
+        msg = f'<span class="gap">[{H.escape(e["media"])}]</span>'
+    else:
+        msg = URL.sub(lambda m: f'<a href="{m.group(0)}" target="_blank" rel="noopener">{m.group(0)}</a>',
+                      H.escape(e.get("excerpt", p["text"]))).replace("[…]", '<span class="gap">[…]</span>')
+    if e.get("note"):
+        msg += f' <span class="gap">[{H.escape(e["note"])}]</span>'
+    nick = "nick" if p["user"] == "ercwl" else "nick j"
+    return (f'        <li><a class="ts" href="{H.escape(p["url"])}" target="_blank" rel="noopener">{p["at"]}</a>'
+            f'<span class="{nick}">&lt;{H.escape(p["user"])}&gt;</span><span class="msg">{msg}</span></li>')
+
+
+def doc_items(items, pad):
+    out = [f'{pad}<ul>']
+    for it in items:
+        head = f'<b>{rich(it["head"])}</b> ' if it.get("head") else ""
+        sub = ("\n" + doc_items(it["items"], pad + "    ") + f'\n{pad}  ') if it.get("items") else ""
+        out.append(f'{pad}  <li>{head}{rich(it["text"])}{sub}</li>')
+    out.append(f'{pad}</ul>')
+    return "\n".join(out)
+
+
+def doc_strings(doc):
+    """Every piece of text a transcribed document shows, for the check against the post's image_text."""
+    def walk(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, list):
+            for y in x:
+                yield from walk(y)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("text", "head", "n", "label", "cols", "rows", "items", "blocks"):
+                    yield from walk(v)
+    for page in doc["pages"]:
+        yield from walk(page)
+
+
+def doc_html(doc, posts):
+    """A document posted as pictures, set as text block by block, then the pictures themselves."""
+    post = posts[doc["post"]]
+    pad, out = "        ", []
+    for i, page in enumerate(doc["pages"], 1):
+        rows = []
+        for b in page["blocks"]:
+            t = b["t"]
+            if t == "title":
+                rows.append(f'<h3>{rich(b["text"])}</h3>')
+            elif t == "sub":
+                rows.append(f'<p class="dsub">{rich(b["text"])}</p>')
+            elif t == "head":
+                rows.append(f'<h4>{rich(b["text"])}</h4>')
+            elif t == "term":
+                rows.append(f'<div class="term"><span class="n">{H.escape(b["n"])}</span><p><b>{rich(b["head"])}</b> {rich(b["text"])}</p></div>')
+            elif t == "para":
+                head = f'<b>{rich(b["head"])}</b> ' if b.get("head") else ""
+                rows.append(f'<p>{head}{rich(b["text"])}</p>')
+            elif t == "route":
+                inner = f'<p><b>{rich(b["head"])}</b> {rich(b["text"])}</p>'
+                if b.get("items"):
+                    inner += "\n" + doc_items(b["items"], pad + "    ") + "\n" + pad + "  "
+                rows.append(f'<div class="route">{inner}</div>')
+            elif t == "list":
+                rows.append(doc_items(b["items"], pad + "  ").lstrip())
+            elif t == "table":
+                head = "".join(f"<th>{rich(c)}</th>" for c in b["cols"])
+                body = "".join("<tr>" + "".join(f'<td data-l="{H.escape(k)}">{rich(c)}</td>' for k, c in zip(b["cols"], r)) + "</tr>" for r in b["rows"])
+                rows.append(f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
+            else:
+                raise ValueError(f"unknown document block {t!r}")
+        rows.append(f'<p class="pg">{H.escape(page["label"])}</p>')
+        out.append(f'{pad}<div class="doc" id="page-{i}">\n' + "\n".join(f"{pad}  {r}" for r in rows) + f'\n{pad}</div>')
+    pics = "".join(
+        f'<a href="{H.escape(post["url"])}/photo/{i}" target="_blank" rel="noopener"><img src="/img/{H.escape(doc["dir"])}/{H.escape(page["file"])}" '
+        f'alt="{H.escape(page["alt"])}" width="{page["w"]}" height="{page["h"]}" loading="lazy"></a>'
+        for i, page in enumerate(doc["pages"], 1))
+    out.append(f'{pad}<figure class="pages"><div class="row">{pics}</div><figcaption>{H.escape(doc["caption"])} '
+               f'{x_link(post["url"])}</figcaption></figure>')
+    return "\n".join(out)
+
+
+def build_open_pages(bets, cubes, opens, posts):
+    """One page per open bet that is a thread, at tungsten.bet/<route>: the terms, the thread, and whatever was
+    written beside it (terms someone else proposed, the people who asked to join)."""
+    tpl = (BUILD / "bet.html").read_text(encoding="utf-8")
+    by_bet = {b["id"]: b for b in bets}
+    order = [b["id"] for b in bets if b["status"] != "lost"]
+    pages = {}
+    for o in opens:
+        b = by_bet[o["bets"][0]]
+        more = []
+        side = o.get("side")
+        if side:
+            doc = dict(side["doc"], dir=o["route"])
+            more.append(f"""  <section aria-labelledby="{H.escape(side["id"])}-h">
+    <h2 class="rule-h" id="{H.escape(side["id"])}-h"><span>{H.escape(side["title"])}</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">{H.escape(side["intro"])}</p>
+    <div class="stack">
+      <div class="box dbl">
+        <span class="box-t">{H.escape(side["box"])}</span><span class="box-t r">where it stands</span>
+        <dl class="kv terms">
+{chr(10).join("  " + rich_term_row(t, posts) for t in side["standing"])}
+        </dl>
+      </div>
+      <div class="box dbl">
+        <span class="box-t">the two pages</span><span class="box-t r">set as text</span>
+{doc_html(doc, posts)}
+      </div>
+      <div class="box dbl">
+        <span class="box-t">#fine-print</span><span class="box-t r">x.com · times UTC</span>
+        <ol class="log wide">
+{chr(10).join("  " + rich_log_row(e, posts) for e in side["log"])}
+        </ol>
+      </div>
+    </div>
+  </section>""")
+        asked = o.get("asked")
+        if asked:
+            more.append(f"""  <section aria-labelledby="asked-h">
+    <h2 class="rule-h" id="asked-h"><span>{H.escape(asked["title"])}</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">{H.escape(asked["intro"])}</p>
+    <div class="box dbl">
+      <span class="box-t">{H.escape(asked["box"])}</span><span class="box-t r">x.com · times UTC</span>
+      <ol class="log wide">
+{chr(10).join(rich_log_row(e, posts) for e in asked["log"])}
+      </ol>
+    </div>
+  </section>""")
+        fill = {
+            "/*TITLE*/": H.escape(f'Open bet: {o["title"]} · tungsten.bet'),
+            "/*DESC*/": H.escape(o["lede"]),
+            "/*ROUTE*/": H.escape(o["route"]),
+            "/*CAP*/": "open, not a cube yet",
+            "/*KICKER*/": "Eric Wall's tungsten cube bet, still open",
+            "/*H1*/": H.escape(o["title"]),
+            "/*LEDE*/": H.escape(o["lede"]),
+            "/*META*/": f'Against {who(b)}. Offered {day(b["opened"])}, settles {day(b["settles"])}. This page is the record as of {day(o["as_of"])}.',
+            "/*TERMS*/": "\n".join(rich_term_row(t, posts) for t in o["terms"]),
+            "/*LOG*/": "\n".join(rich_log_row(e, posts) for e in o["log"]),
+            "/*MORE*/": "\n\n".join(more),
+            "/*NAV*/": collection_nav(bets, cubes, b["id"]),
+            "/*ASOF*/": day(o["as_of"]),
+            "/*TURN*/": f'{0.4 + (order.index(b["id"]) + 1) * 1.37:.2f}',
+            "/*STYLE*/": stylesheet(),
+        }
+        html = tpl
+        for ph, v in fill.items():
+            assert html.count(ph) == 1, f"bet placeholder {ph} missing"
+            html = html.replace(ph, v, 1)
+        assert html.count("/*CUBE*/") == 1, "bet placeholder /*CUBE*/ missing"
+        pages[DEPLOY / f'{o["route"]}.html'] = html.replace("/*CUBE*/", cube_js(), 1)
     return pages
 
 
@@ -430,6 +638,8 @@ def main(argv):
     cubes, posts = load_cubes()
     out = {DEPLOY / "jamesob.html": build_exhibit(items, ladder), DEPLOY / "index.html": build_root(bets)}
     out.update(build_cube_pages(bets, cubes, posts))
+    opens = load_open()
+    out.update(build_open_pages(bets, cubes, opens, posts))
     out[DEPLOY / "hexicans.html"] = build_hexicans(posts)
     if "--check" in argv:
         stale = [p.name for p, s in out.items() if not p.exists() or p.read_text(encoding="utf-8") != s]
@@ -440,7 +650,7 @@ def main(argv):
     for p, s in out.items():
         p.write_text(s, encoding="utf-8")
         print(f"wrote {p.relative_to(ROOT)} ({len(s):,} bytes)")
-    print(f"{len(items)} items, {len(ladder)} ladder rows, {len(bets)} bets, {len(cubes)} cube pages, {len(posts)} archived posts")
+    print(f"{len(items)} items, {len(ladder)} ladder rows, {len(bets)} bets, {len(cubes)} cube pages, {len(opens)} open-bet pages, {len(posts)} archived posts")
 
 
 if __name__ == "__main__":

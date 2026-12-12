@@ -52,6 +52,7 @@ check("bet ids unique", len({b["id"] for b in bets}) == len(bets))
 check("bet status valid", all(b["status"] in assemble.STATUS for b in bets), str([b["id"] for b in bets if b["status"] not in assemble.STATUS]))
 check("every bet has a claim, a stake and at least one source url", all(b["claim"].strip() and b["stake"].strip() and b.get("sources") and all(re.match(r"https?://", s["url"]) for s in b["sources"]) for b in bets))
 check("every bet names a page", all(b.get("page") for b in bets), str([b["id"] for b in bets if not b.get("page")]))
+check("every open bet says when it opened, when it settles and what its page holds", all(b.get("opened") and b.get("settles") and b.get("blurb", "").strip() for b in bets if b["status"] == "open"))
 check("no bet lost (the front page says so; change the box title if this ever fails)", not any(b["status"] == "lost" for b in bets))
 
 # ---- cube pages and the posts they quote ----
@@ -74,6 +75,41 @@ for c in cubes:
                 bad.append(f'{c["route"]} log {x["post"]}')
 check("every quote on a cube page is word for word in its post", not bad, str(bad))
 check("no cube page says @bitcoinerrrrr lost the Merge cube", "bitcoinerrrrr" not in [c["bet"] for c in cubes if "Merge" in c["title"]])
+
+# ---- open-bet pages: the terms, the thread, and a document posted as pictures ----
+opens = assemble.load_open()
+open_bets = [b for b in bets if b["status"] == "open"]
+check("open.json: each page is for open bets, at the route they name", all(o["bets"] and all(any(b["id"] == i and b["page"] == "/" + o["route"] for b in open_bets) for i in o["bets"]) for o in opens))
+check("every open bet has a page: /jamesob, or one in open.json", all(b["page"] == "/jamesob" or any(b["id"] in o["bets"] for o in opens) for b in open_bets), str([b["id"] for b in open_bets]))
+def open_rows(o):
+    """Every quoted row on an open-bet page: (where, row)."""
+    for x in o["terms"] + o["log"]:
+        yield "bet", x
+    for x in o.get("side", {}).get("standing", []) + o.get("side", {}).get("log", []):
+        yield "side", x
+    for x in o.get("asked", {}).get("log", []):
+        yield "asked", x
+missing = [f'{o["route"]}:{x["post"]}' for o in opens for _, x in open_rows(o) if x.get("post") and x["post"] not in posts]
+missing += [f'{o["route"]}:{o["side"]["doc"]["post"]}' for o in opens if o.get("side") and o["side"]["doc"]["post"] not in posts]
+check("open-bet pages quote only archived posts", not missing, str(missing))
+bad = []
+for o in opens:
+    for where, x in open_rows(o):
+        if x.get("post") not in posts:
+            continue
+        text = norm(posts[x["post"]]["text"])
+        if x.get("quote") and norm(x["quote"]) not in text:
+            bad.append(f'{o["route"]} {where} {x.get("k")}')
+        for frag in (x.get("excerpt") or "").split("[…]"):
+            if frag.strip() and norm(frag) not in text:
+                bad.append(f'{o["route"]} {where} log {x["post"]}')
+check("every quote on an open-bet page is word for word in its post", not bad, str(bad))
+docs = [(o, o["side"]["doc"]) for o in opens if o.get("side")]
+bad = [f'{o["route"]}: {s[:40]}' for o, d in docs if d["post"] in posts for s in assemble.doc_strings(d) if norm(s) not in norm(posts[d["post"]].get("image_text", ""))]
+check("a document set as text is word for word what its pictures say (image_text)", not bad, str(bad))
+gone = [f'{o["route"]}/{pg["file"]}' for o, d in docs for pg in d["pages"] if not (ROOT / "deploy" / "img" / o["route"] / pg["file"]).is_file()]
+check("the pictures of each document are in deploy/img/<route>", not gone, str(gone))
+check("open-bet pages date their record", all(re.fullmatch(r"20\d\d-\d\d-\d\d", o.get("as_of", "")) for o in opens))
 
 # ---- hexicans: the money bets ----
 hx, pls = assemble.load_hexicans()
@@ -101,6 +137,9 @@ check("no stray index.html at the repository root", not (ROOT / "index.html").ex
 cube_pages = assemble.build_cube_pages(bets, cubes, posts)
 stale = [p.name for p, html in cube_pages.items() if not p.exists() or p.read_text(encoding="utf-8") != html]
 check("deploy/<cube>.html pages are built from data/", not stale, str(stale))
+open_pages = assemble.build_open_pages(bets, cubes, opens, posts)
+stale = [p.name for p, html in open_pages.items() if not p.exists() or p.read_text(encoding="utf-8") != html]
+check("deploy/<open bet>.html pages are built from data/", not stale, str(stale))
 hexicans_html = assemble.build_hexicans(posts)
 check("deploy/hexicans.html is built from data/", (ROOT / "deploy" / "hexicans.html").read_text(encoding="utf-8") == hexicans_html)
 shown = sorted(set(re.findall(r'(?:src|href)="/(img/[^"]+)"', hexicans_html)))
@@ -108,7 +147,7 @@ check("hexicans: every picture the shipped page shows is in deploy/", all((ROOT 
 check("hexicans: a page published ahead of data/ ships only while its data is unchanged", assemble.published_ahead("hexicans") in (None, hexicans_html))
 
 # ---- page constraints (both pages) ----
-for name, html in [("jamesob", jamesob), ("front", front), ("hexicans", hexicans_html)] + [(p.stem, h) for p, h in cube_pages.items()]:
+for name, html in [("jamesob", jamesob), ("front", front), ("hexicans", hexicans_html)] + [(p.stem, h) for p, h in list(cube_pages.items()) + list(open_pages.items())]:
     check(f"{name}: no external <script src>", not re.search(r"<script[^>]+src=", html, re.I))
     check(f"{name}: only Google Fonts loaded externally", all("fonts.googleapis.com" in u for u in re.findall(r'<link[^>]+href="(https?://[^"]+)"', html)))
     check(f"{name}: one palette (no light theme, no theme toggle)", "theme-btn" not in html and "prefers-color-scheme" not in html and "data-theme" not in html)
@@ -123,8 +162,12 @@ check("jamesob: address line points at /jamesob and links home", 'href="/"' in j
 check("front: links to /jamesob", 'href="/jamesob"' in front)
 check("front: every bet row rendered", all(f'id="bet-{b["id"]}"' in front for b in bets))
 check("front: links to every cube page", all(f'href="{b["page"]}"' in front for b in won))
+check("front: links to every open bet's page", all(f'href="{b["page"]}"' in front for b in open_bets))
+check("front: the pyramid has a cube for every bet won or open", front.count('class="cubelet"') == len(won) + len(open_bets))
 check("front: [hexicans] in the top bar, before [github]", 0 <= front.find('href="/hexicans">[hexicans]') < front.find('[github]'))
-check("cube pages: each links home and to the open bet", all('href="/"' in h and 'href="/jamesob"' in h for h in cube_pages.values()))
+check("cube pages: each links home and to every open bet", all('href="/"' in h and all(f'href="{b["page"]}"' in h for b in open_bets) for h in cube_pages.values()))
+check("open-bet pages: each links home, to every cube and to the other open bets", all('href="/"' in h and all(f'href="{b["page"]}"' in h for b in won + open_bets if "/" + p.stem != b["page"]) for p, h in open_pages.items()))
+check("open-bet pages: a post's own 2^90 is never set as a superscript", all("2^90 &quot;operations&quot;" in h for p, h in open_pages.items() if p.stem == "secp256k1"))
 vercel = json.loads((ROOT / "deploy" / "vercel.json").read_text())
 check("vercel.json: cleanUrls on, no trailing slash", vercel.get("cleanUrls") is True and vercel.get("trailingSlash") is False)
 

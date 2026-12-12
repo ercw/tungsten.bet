@@ -40,6 +40,12 @@ Then add the item's row to `data/ladder.json` (`matter`, `necessary` true/false/
 
 `data/cubes.json` holds one page per won cube. Every quote on those pages points at a post in `data/posts.json`, which keeps the post's text as fetched from x.com (the @-names at the start of a reply removed, nothing else changed). `tests/check_static.py` fails if a quote or excerpt is not word for word in its post, so to quote a new post, fetch it and add it to `posts.json` first. `[…]` in an excerpt marks a cut.
 
+`data/open.json` holds one page per open bet that is a thread rather than a dataset. Its rows quote posts under the same rule. An open bet in `bets.json` also carries `opened`, `settles` and a `blurb`, the paragraph under its link on the front page. Each page gives the date of its record (`as_of`), because an open bet keeps moving: when the thread moves, fetch the new posts, add them, and move the date.
+
+Such a page keeps two things apart. A bet is on when Eric has said so in public, and the page names that person and nobody else. Terms someone proposed are that person's terms until both sides accept them, and the page says which points are still open.
+
+A document posted as pictures goes into `posts.json` as `image_text`, typed out exactly, with exponents written `2^90`. The page sets it as text from `open.json`, and the checks fail if the two differ. The pictures themselves go in `deploy/img/<route>/`.
+
 ## Build and check
 
 ```bash

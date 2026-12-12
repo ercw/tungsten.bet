@@ -1,0 +1,148 @@
+[
+  {
+    "route": "secp256k1",
+    "bets": ["gwart"],
+    "title": "secp256k1 at 90 bits",
+    "as_of": "2026-12-12",
+    "lede": "On 10 December 2026 Eric offered a cube to anyone who thinks 256-bit ECDSA keys will not be reduced to 90 bits of effective security or less within two years. Gwart took it thirteen minutes later, and on 12 December Eric told him he was on. Peter Rizun wrote two pages of terms for the same bet. Eric put $1,000 on those and kept the tungsten for, in his words, the psyop crowd.",
+    "terms": [
+      {"k": "Eric", "quote": "Anyone willing to bet a tungsten cube on that 256-bit ECDSA keys aren’t reduced to ≤90 bits of effective security within 2 yrs?", "post": "2131165799301906595"},
+      {"k": "Gwart", "quote": "Sure I’ll take this", "post": "2131168961504907619"},
+      {"k": "stake", "pre": "Gwart asked what size of cube, and whether he gets the whole collection if he wins. Eric: ", "quote": "1.5” inch cube and yes those are the rules of the (my) game", "post": "2131169367014428780"},
+      {"k": "on", "pre": "Eric, 12 Dec 2026: ", "quote": "fine @GwartyGwart you’re on", "post": "2131750500169064774"},
+      {"k": "sides", "pre": "Eric says the keys get there. Gwart says they do not. Eric to Gwart: ", "quote": "you do understand you’re betting *against* a cube-root/cube-root-adjacent attack being revealed to exist in the next 2 yrs right", "post": "2131750872715550785"},
+      {"k": "Gwart", "quote": "Gun to head I have no idea what I’m betting against but I know I’m probably getting at least 15:1 on my money. Anyways, deal 🤝", "post": "2131764671040380999"},
+      {"k": "why 90", "pre": "A 256-bit curve is rated at 128 bits because the best known attack takes about the square root of the number of keys, 2^128 steps. An attack at the cube root would take about 2^85, which is under 90."},
+      {"k": "deadline", "pre": "The offer says “within 2 yrs” and was posted on 10 Dec 2026 at 23:14 UTC, so 10 Dec 2028. Peter's terms, below, give the same date."},
+      {"k": "test", "pre": "None is written for this bet. The offer does not say how effective security is measured or who decides, and no arbiter is named. Eric's reading is the one he gave Gwart: a cube-root or cube-root-adjacent attack “being revealed to exist” inside the two years. Peter's terms, below, ask for more: a real solve or public code, within limits on time, setup and storage. They were written for Peter's bet, and neither Eric nor Gwart has said they apply here."}
+    ],
+    "log": [
+      {"post": "2131165799301906595"},
+      {"post": "2131168961504907619"},
+      {"post": "2131169102165152073"},
+      {"post": "2131169367014428780"},
+      {"post": "2131170130256175446"},
+      {"post": "2131750500169064774"},
+      {"sys": "bet on", "detail": "Eric says 256-bit ECDSA keys are reduced to 90 bits or less within two years; Gwart says they are not"},
+      {"post": "2131750872715550785"},
+      {"post": "2131764671040380999"},
+      {"post": "2131810407274713165"},
+      {"sys": "open", "detail": "settles 10 Dec 2028"}
+    ],
+    "side": {
+      "id": "peter",
+      "title": "Peter Rizun's terms",
+      "box": "peter.txt",
+      "intro": "Peter Rizun asked what the requirements were before he would agree: memory, precomputation, the machine it runs on. Eric asked what they would need to be, and Peter answered with two pages. They are Peter's terms for a bet between Peter and Eric, and they are given here in full.",
+      "standing": [
+        {"k": "Peter", "pre": "11 Dec 2026: ", "quote": "is this fair? I'll take the other side of your bet on these terms.", "post": "2131246777055707380"},
+        {"k": "Eric", "pre": "12 Dec, after asking whether Peter believes the labs found nothing: ", "quote": "If so, you're not my opponent. The people I want to bet against are the ones dismissing this whole thing as a conspiracy/ploy.", "post": "2131541777064604093"},
+        {"k": "stake", "pre": "Eric: ", "quote": "So: $1,000 on your terms (3x the value of the cube). Tungsten I'm saving for the psyop crowd.", "post": "2131541777064604093"},
+        {"k": "storage", "pre": "Eric: ", "quote": "The exabyte cap is unfair though. That’s like $25m, when we have single ECDSA keys holding north of a billion. Raise it to 100 EB to be fair.", "post": "2131545098676551890"},
+        {"k": "Peter", "pre": "On storage: ", "quote": "call it a $2.5B storage budget. Spend it how you like: e.g., 100 EB of disk, 25 EB of flash, or 1 EB of RAM. But each is charged at its real speed", "post": "2131790999597044013"},
+        {"k": "Peter", "pre": "On the stake: ", "quote": "If that's psyop crowd, I want the cube. If not, $1,000 it is.", "post": "2131790999597044013"},
+        {"k": "arbiter", "pre": "Peter: ", "quote": "We also need an arbiter. I propose @GAndrewStone.", "post": "2131790999597044013"},
+        {"k": "Eric", "quote": "I think everything you said is reasonable except for the part where things are intentionally exacerbated to FUD Bitcoin.", "post": "2131793134778495143"},
+        {"k": "standing", "pre": "As of 12 Dec 2026: Eric offered $1,000 on these terms, and Peter accepted that if he cannot have the cube. Eric called Peter's reply reasonable but for one point. He has not yet said cube or $1,000, and has not named an arbiter."}
+      ],
+      "doc": {
+        "post": "2131200962434064411",
+        "caption": "The two pages as Peter posted them, 11 Dec 2026.",
+        "pages": [
+          {
+            "file": "peter-terms-1.jpg", "w": 1400, "h": 1660,
+            "alt": "Page 1 of Peter Rizun's terms, headed “Bet terms: secp256k1”. The text is transcribed on this page.",
+            "label": "1 of 2 · Bet terms",
+            "blocks": [
+              {"t": "title", "text": "Bet terms: secp256k1"},
+              {"t": "sub", "text": "Will secp256k1 be reduced to ≤90 bits of security by 10 December 2028? Stake: one tungsten cube."},
+              {"t": "term", "n": "1.", "head": "Reference machine.", "text": "One core of an AMD Ryzen 9 9950X, running any code that executes on it."},
+              {"t": "term", "n": "2.", "head": "One operation.", "text": "100 nanoseconds of run time on the reference core. This is close to the time of one secp256k1 point addition, the basic step of every known attack on the curve."},
+              {"t": "term", "n": "3.", "head": "Cost of an attack.", "text": "Its total run time on the reference core, whatever instructions it uses, divided by 100 ns. Work split across many cores is added up."},
+              {"t": "term", "n": "4.", "head": "“90 bits.”", "text": "A uniformly random key is recovered from its public key alone, with success probability ≥ 1/2, at a cost of at most 2^90 operations. That is 3.9 trillion core-years."},
+              {"t": "head", "text": "5. Eric wins if either happens by the deadline"},
+              {"t": "route", "head": "(a) A real solve on the smaller sibling curve.", "text": "Someone publicly recovers the discrete log of a nothing-up-my-sleeve point on secp192k1 (derived by hashing a fixed public string, so nobody knows the key in advance)."},
+              {"t": "route", "head": "(b) Public code that demonstrates it.", "text": "Since no one can run 2^90 operations, the attack is tested on smaller versions of the curve and projected up. The code must:", "items": [
+                {"text": "actually crack keys on at least three smaller curves of the same type, the largest at least 112 bits;"},
+                {"text": "be measurably faster than today’s best attack (Pollard rho) on the largest of those;"},
+                {"text": "have its measured costs, projected to the full 256-bit curve, come in under all three limits:", "items": [
+                  {"text": "≤ 2^90 operations per key (3.9 trillion core-years);"},
+                  {"text": "≤ 2^95 operations of one-time setup that does not depend on the key (125 trillion core-years);"},
+                  {"text": "≤ 1 exabyte of stored data in total."}
+                ]}
+              ]},
+              {"t": "head", "text": "6. What doesn’t count"},
+              {"t": "list", "items": [
+                {"text": "Quantum attacks, unless a real machine breaks a real secp256k1 key."},
+                {"text": "Attacks on implementations: weak randomness, side channels, leaked or biased nonces."},
+                {"text": "Unpublished, classified or unverifiable claims."}
+              ]},
+              {"t": "term", "n": "7.", "head": "Disputes.", "text": "An arbiter agreed before the bet starts rules on anything unclear, in particular the projection in 5(b)."},
+              {"t": "term", "n": "8.", "head": "Default.", "text": "If neither 5(a) nor 5(b) has happened by 10 December 2028, Peter wins."}
+            ]
+          },
+          {
+            "file": "peter-terms-2.jpg", "w": 1400, "h": 1595,
+            "alt": "Page 2 of Peter Rizun's terms, headed “What the limits mean in core-years”. The text is transcribed on this page.",
+            "label": "2 of 2 · What the limits mean",
+            "blocks": [
+              {"t": "title", "text": "What the limits mean in core-years"},
+              {"t": "sub", "text": "A core-year is one core of the reference chip running flat out for one year."},
+              {"t": "para", "head": "Why define an operation as time.", "text": "“Bits of security” counts operations, but says nothing about how big an operation is. An attack could claim 2^90 “steps” where each step is itself an enormous computation. Fixing one operation at 100 ns on a named processor closes that gap: whatever the attack does, it is charged for how long it actually takes."},
+              {"t": "para", "head": "Why 100 ns.", "text": "It is a round number close to one point addition (measured at 127 ns on a slow cloud core with libsecp256k1; a fast desktop core should be somewhat under 100 ns). So “2^90 operations” still means roughly what cryptographers mean by 90-bit security on this curve."},
+              {"t": "para", "head": "The conversion.", "text": "At 100 ns, one core does 10 million operations per second, or 3.16 × 10^14 per year."},
+              {"t": "table", "cols": ["Limit", "Operations", "Core-years", "To picture it"], "rows": [
+                ["Per key", "2^90", "3.9 trillion", "A billion cores running for about 3,900 years"],
+                ["One-time setup", "2^95", "125 trillion", "A billion cores running for about 125,000 years"],
+                ["Today’s best attack", "about 2^126", "about 3 × 10^23", "A billion cores for roughly 20,000 times the age of the universe"]
+              ]},
+              {"t": "para", "head": "What Eric needs.", "text": "Today’s best attack (about 2^126.5 point additions) has to get roughly 100 billion times cheaper to reach the per-key limit."},
+              {"t": "head", "text": "How route (b) works"},
+              {"t": "list", "items": [
+                {"head": "Small curves.", "text": "secp256k1 has smaller relatives with the same shape (y² = x³ + b) but fewer bits. On those, an attack finishes in hours or days on real hardware, so it can be timed."},
+                {"head": "Three sizes.", "text": "The projection to 256 bits depends on how fast run time grows with curve size. One measurement gives no growth rate; three give a trend. The largest must be at least 112 bits so the trend isn’t drawn from toy sizes."},
+                {"head": "Faster than rho.", "text": "On a 112-bit curve Pollard rho needs about 2^56 point additions. The new attack must beat that on the clock, on the same machine. This rules out a method that is slower at every testable size but claimed to win at 256 bits."}
+              ]},
+              {"t": "head", "text": "Why route (a) is a fair test"},
+              {"t": "para", "text": "With today’s methods secp192k1 costs about 2^94.5 point additions, tens of trillions of core-years. That is more than the 90-bit limit itself, so nobody gets there by brute force. With an attack of the claimed strength it would drop to around 2^67, a few hundred thousand core-years, which a funded team could run."}
+            ]
+          }
+        ]
+      },
+      "log": [
+        {"post": "2131168997790101872"},
+        {"post": "2131192121709277662"},
+        {"post": "2131200962434064411", "media": "the two pages above"},
+        {"post": "2131246777055707380"},
+        {"post": "2131460249861369871", "note": "posted with a picture, not shown here"},
+        {"post": "2131541777064604093"},
+        {"post": "2131545098676551890"},
+        {"post": "2131790999597044013"},
+        {"post": "2131793134778495143"},
+        {"post": "2131799043940704672", "excerpt": "Neither. I'll grant the exponent. I just don't think exponents break keys. I expect AI to keep improving, and I take the NSA's hint at face value: 384/3 = 128, so they're planning as if a cube-root attack is real. I'm no expert, so treat this as a hunch with two reasons behind it. […] I think the labs found a pocket, and I'm betting there's no staircase under it.\n\nThe NSA has to plan for the exponent. I only have to bet on what a real CPU can do by 2028."},
+        {"sys": "not settled", "detail": "cube or $1,000, and the arbiter"}
+      ]
+    },
+    "asked": {
+      "title": "Also in the replies",
+      "box": "#hands-up",
+      "intro": "Others asked to join or offered a bet of their own, and three asked what would count. In these threads, as of 12 December 2026, Eric has said “you’re on” to Gwart and to nobody else.",
+      "log": [
+        {"sys": "asked to join"},
+        {"post": "2131189973235663081"},
+        {"post": "2131190531359429021", "note": "James has an open cube bet with Eric already"},
+        {"post": "2131191046537413026"},
+        {"post": "2131215609195303269", "note": "in reply to Peter's two pages"},
+        {"post": "2131283403999752610"},
+        {"post": "2131313692645953701"},
+        {"post": "2131560298645758233"},
+        {"post": "2131562106361205060"},
+        {"sys": "asked what counts"},
+        {"post": "2131167567947739367"},
+        {"post": "2131190700297318607"},
+        {"post": "2131194459417346179"},
+        {"sys": "no reply from Eric to these three", "detail": "what he told Gwart on 12 Dec is the nearest he came"}
+      ]
+    }
+  }
+]
