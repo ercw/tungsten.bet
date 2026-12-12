@@ -146,6 +146,20 @@
     "qubits": false,
     "why": "Mathematics, so it reaches none of James's steps, and no qubits are involved. If the reports are right, AI weakened elliptic curves on ordinary hardware, which is the job quantum computers were feared for. Two labs found it separately and decades of cryptographers had not, so Eric counts AI as necessary."
   },
+  "X5": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Pure mathematics, and so far only a list of statements. It reaches none of James's steps."
+  },
+  "X6": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Pure mathematics. Nothing was made or controlled, so it reaches none of James's steps. It is here for what it shows about speed: two labs' models claim the same deep results within a week of each other, by different routes."
+  },
   "M1": {
     "matter": true,
     "necessary": "arguable",

@@ -589,3 +589,38 @@ The paper sets itself beside two results already on this page: "a Lean-checked p
 README: "A Lean 4 / Mathlib formalization of one-dimensional dynamic fracture, from an interatomic pair potential to crack initiation and crack speed". "4489 theorems, no `sorry`, no added axioms."
 
 The ladder row for M18 is a proposal for the author to confirm. It reaches none of James's steps. "Necessary" is rated arguable: the author says formal proof at this size was not practical without the agents, and the effect and the Wiener–Hopf method are older human work.
+
+# Addition later on 12 December 2026: X5 and X6, number theory from both labs in one week
+
+The maintainer sent the 12 December entry of history.md in github.com/openai/math. That entry points back to a post of 7 December by Levent Alpöge, so both are added: X5 for the post, X6 for OpenAI's release. P9 (the catalogue) and X2 (the Riemann Hypothesis) each get a dated note.
+
+| Source | Read | Not read |
+|---|---|---|
+| github.com/openai/math at commit 0a7d702ba, 12 Dec 2026 | README.md and history.md in full; the CONTENTS.md entries for families 382, 383 and 384; lean/docs/382.md, 383.md and 384.md; the Comparator statement and configuration for the Riemann results; the first pages of the papers on the extended Riemann hypothesis, abc and Schanuel's conjecture | The proofs. The other nine manuscripts. The Lean library was not built |
+| Levent Alpöge's post, x.com/__alpoge__/status/2130080183470411888, 7 Dec 2026, read through api.fxtwitter.com | The whole post | Replies and quote posts |
+| alpo.ge/statements_only.tar.gz | The file list; a count of theorems and placeholders | The statements in detail |
+| Lean community blog and scottaaronson.blog, front pages on 12 Dec 2026 | Newest posts are of 9 Dec and 5 Dec; neither mentions these results | |
+| Coverage of Alpöge's post | Search summaries only | The articles |
+| B. Liu, arXiv 2612.00545, which OpenAI's paper cites as another AI-assisted proof for totally real and CM fields | Nothing | The paper; not on the page |
+
+OpenAI, history.md, 12 Dec: "We have added a total of twelve new manuscripts." "Perhaps surprisingly, the Euclidean geometry of tensors developed into a theory of arithmetic tensor geometry that turned out to be useful for studying transcendence." "Three manuscripts give an explicit bound for integer triples in the abc conjecture, an effective form of Vojta's truncated height inequality for points of bounded degree with applications to strong Bombieri–Lang, and effective results on Zilber–Pink for mixed Shimura varieties." "For every number field, the nontrivial zeros of its Dedekind zeta function lie on the critical line. The case of the rational numbers gives the Riemann hypothesis." "N.B. on December 7, 2026, Levent Alpöge announced that he and a colleague had used Claude to obtain results on several of the problems treated here (family 383 and family 384) by sharing their formal problem statements in Lean. We wanted to share our own approach".
+
+OpenAI, README: "This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model." "The current catalogue contains 748 manuscripts organized into 379 families." "On average, each result used three hours of ChatGPT Pro thinking compute with that model. Over the course of the evaluation, the model was posed approximately 4,000 problems." "Some of the unformalized results could have issues."
+
+OpenAI, the paper on the extended Riemann hypothesis, 145 pages: "our argument gives a new proof of the Riemann Hypothesis". "Alpöge announced a proof of the Generalized Riemann Hypothesis using Claude." "Alpöge later announced proofs by Claude of the ERH", "although the proofs have yet to appear." "The present work makes no claims of priority, insofar as this notion is applicable, although it was conducted independently of any knowledge about the proofs referred to in the announcement". "The nature of the argument is very different". "Our argument does not exclude poles on the critical line", said of Artin L-functions.
+
+OpenAI, the paper on abc, 82 pages, Theorem A: c is at most the larger of rad(abc)^(1+ε) and tow6(10^15 N), where N = 1 + ⌈1/ε⌉ and tow is a tower of exponentials of 2. The page calls this a tower of six exponentials.
+
+OpenAI, the Lean side. The Comparator file states the classical result with Mathlib's own definition: "This uses the `RiemannHypothesis` type from Mathlib". The configuration permits only the three standard axioms. lean/docs/382.md: "The Comparator statements do not cover the papers' general tensor bounds, adelic comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford–Tate conjecture for abelian varieties. They also do not state decidability of the real exponential field". lean/docs/383.md: "The finiteness statement does not give a bound for curves in terms of the genus and number field alone." The catalogue entry for family 383 says "the number of rational points is bounded in terms of the genus and the number field alone". A text search of the proof directories for abc, Vojta, Zilber–Pink, Schanuel and the Riemann results found no file containing `sorry` and no axiom declaration. That is a search, not a build.
+
+Alpöge, 7 Dec: "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta (Bombieri-Lang, …) 5. effective Zilber-Pink for all mixed Shimura varieties 6. a plausible candidate notion of absolute shtuki 7. a new proof of erh, artin, dedekind" "8. [lots of corollaries further afield, e.g. Skolem decidability etc.]" "the key thing searched for and eventually found was the right definition, at which point everything was ready." "the first hard-fought proof of grh i expect to teach us lots, but i think this one will be the one of the two that lasts". "it'll be out soon."
+
+Alpöge's archive holds 41 Lean files, 41 theorem declarations and 41 uses of `sorry`.
+
+X5 is marked company-reported because the page has no closer label. It is a personal post, and search summaries say Anthropic has not commented.
+
+Confidence. X5 is 0.5: nothing can be checked, and the same author's earlier proof was certified. X6 is 0.7: formal proofs are published and OpenAI's earlier Lean proofs passed outside checkers, but this one is a day old and was not built here.
+
+The ladder rows for X5 and X6 are proposals for the author to confirm. Neither reaches any of James's steps.
+
+Still for the update of 15 December: the other results in this repository that have no entry of their own, among them the matrix multiplication exponent, strongly polynomial linear programming, VP and VNP, the Exponential Time Hypothesis and the exotic four-spheres of 4 December.
