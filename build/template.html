@@ -249,6 +249,80 @@ h1 {
   .rec { transition: none; }
 }
 </style>
+<style>
+/* This page only. build/assemble.py copies the first <style> block into every page of the site;
+   the rules in this block stay here. They keep the page short: the bet shows its key messages,
+   each result is one row that opens, and the long lists sit behind a line you open. */
+
+/* The bet: key messages first, the rest behind a button */
+.log.short li:not(.key) { display: none; }
+.more { display: block; margin-top: 12px; color: var(--link); }
+.more:hover { background: var(--link); color: var(--paper); }
+
+/* Where each side stands */
+.claim .note a { white-space: nowrap; }
+
+/* Chart callouts: one or two lines each */
+.callouts .ct a { color: inherit; }
+.callouts .ct a:hover { color: var(--paper); }
+
+/* Results: one row each; the full record opens under it */
+.list-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 3ch; margin: 30px 0 -14px; color: var(--dim); font-size: 13.5px; }
+.list-key .steps-key b { font-weight: 700; color: var(--ink); }
+.list-key .steps-key b.off { color: var(--dim); opacity: 0.45; }
+.list-key .btn { margin-left: auto; color: var(--link); }
+.list-key .btn:hover { color: var(--paper); background: var(--link); }
+.recs { gap: 0; margin-top: 16px; border-top: 1px solid var(--rule); }
+.res { border-bottom: 1px solid var(--rule); scroll-margin-top: 34px; }
+.res.out { display: none; }
+.res > summary { display: block; list-style: none; cursor: pointer; }
+.res > summary::-webkit-details-marker { display: none; }
+.res > summary:hover, .res.hi > summary { background: var(--wash); }
+.res[open] > summary { background: var(--wash); }
+.res-row { display: grid; grid-template-columns: 1ch 3ch minmax(0, 1fr) 8ch 3ch 3ch; gap: 0 1.4ch; align-items: baseline; padding: 4px 0.8ch; }
+.res-row .r-tw::before { content: "+"; color: var(--dim); }
+.res[open] .res-row .r-tw::before { content: "−"; color: var(--ink); }
+.res-row .r-id { font-weight: 700; }
+.res-row .r-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res-row .r-name b { font-weight: 700; }
+.res-row .r-title { color: var(--dim); }
+.res-row .r-date { color: var(--ink-2); white-space: nowrap; }
+.res-row .r-steps { white-space: nowrap; }
+.res-row .r-steps i { font-style: normal; color: var(--dim); opacity: 0.45; }
+.res-row .r-steps i.on { color: var(--hot); opacity: 1; font-weight: 700; }
+.res-row .r-idx { color: var(--dim); text-align: right; }
+.res-row .g-q { color: var(--q); } .res-row .g-m { color: var(--m); } .res-row .g-p { color: var(--p); } .res-row .g-x { color: var(--x); }
+.res-row .contested { color: var(--hot); }
+.res-body.rec { border: 0; padding: 12px 0.8ch 22px 3.4ch; }
+.res-body.rec .badges-m { display: inline; }
+.res-body.rec h3 { margin-top: 4px; }
+.group-empty { color: var(--dim); padding: 6px 0.8ch; border-bottom: 1px solid var(--rule); }
+
+/* Sections that open: the Navier–Stokes footnote and the list of sources */
+.fold > summary { cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .rule-h { margin-bottom: 0; }
+.fold > summary .rule-h::before { content: "[+]"; }
+.fold[open] > summary .rule-h::before { content: "[−]"; }
+.fold[open] > summary .rule-h { margin-bottom: 18px; }
+.fold-line > summary { cursor: pointer; color: var(--link); list-style: none; }
+.fold-line > summary::-webkit-details-marker { display: none; }
+.fold-line > summary::before { content: "[+] "; }
+.fold-line[open] > summary::before { content: "[−] "; }
+.fold-line[open] > summary { margin-bottom: 8px; }
+
+@media (max-width: 720px) {
+  #cube { width: 170px; height: 170px; }
+  .cube-cap { max-width: 44ch; }
+  .list-key { margin-top: 24px; }
+  .res-row { grid-template-columns: 3ch minmax(0, 1fr) 6ch 3ch; gap: 0 1ch; padding: 8px 0.6ch; }
+  .res-row .r-tw, .res-row .r-title, .res-row .r-idx, .res-row .r-date .yy { display: none; }
+  .res-body.rec { padding: 10px 0.6ch 20px; }
+  .group-h { display: block; }
+  .group-h::before { margin-right: 1.2ch; }
+  .group-h .count { display: block; margin: 6px 0 0; }
+}
+</style>
 </head>
 <body>
 <div class="sheet" id="top">
@@ -275,13 +349,13 @@ h1 {
     <h2 class="rule-h" id="bet-h"><span>The bet</span><span class="fill" aria-hidden="true"></span></h2>
     <div class="box dbl">
       <span class="box-t">#tungsten-bet</span><span class="box-t r">x.com · times UTC</span>
-      <ol class="log">
-        <li><a class="ts" href="https://x.com/jamesob/status/1928857683571937656" target="_blank" rel="noopener">2025-05-31 16:54</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Would bet a lot of money that quantum computing is obvious bullshit.</span></li>
+      <ol class="log" id="log">
+        <li class="key"><a class="ts" href="https://x.com/jamesob/status/1928857683571937656" target="_blank" rel="noopener">2025-05-31 16:54</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Would bet a lot of money that quantum computing is obvious bullshit.</span></li>
         <li><a class="ts" href="https://x.com/jamesob/status/1928861979839455371" target="_blank" rel="noopener">2025-05-31 17:11</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Except AI, to its credit, has actually delivered interesting results. But it's virtual, and the limitations in QC are (at least in part) physical, and we've basically forgotten how to do things in the physical world.</span></li>
         <li><a class="ts" href="https://x.com/ercwl/status/1928882831175876997" target="_blank" rel="noopener">2025-05-31 18:34</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">They’re interlinked. Are you suggesting you would bet me copious amounts of money that AI cannot invent solutions/workarounds to the physical limitations within 5 years? <span class="gap">[…]</span></span></li>
-        <li><a class="ts" href="https://x.com/jamesob/status/1928911469342806444" target="_blank" rel="noopener">2025-05-31 20:28</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">This is the most internally consistent and credible objection. But - there is an easy way IMO to early detect if you're actually right: <b>if I see even a single huge leap in metallurgy or some other kind of physical engineering for which AI was a necessary input, I'll refresh my priors.</b> I very much doubt we'll see that come out of autocorrect++. Then whatever discoveries are made must actually be buildable and operatable by human construction for some huge number of physical qbits. But I think we'll see early signs well ahead in more primitive forms of engineering</span></li>
-        <li><a class="ts" href="https://x.com/ercwl/status/1928912066263269527" target="_blank" rel="noopener">2025-05-31 20:30</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Let’s do a 3 year bet. Tungsten cube? I hold your morals to such a high standard, I don’t think we need to specify further.</span></li>
-        <li><a class="ts" href="https://x.com/jamesob/status/1928913574241415202" target="_blank" rel="noopener">2025-05-31 20:36</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Done 🤝</span></li>
+        <li class="key"><a class="ts" href="https://x.com/jamesob/status/1928911469342806444" target="_blank" rel="noopener">2025-05-31 20:28</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">This is the most internally consistent and credible objection. But - there is an easy way IMO to early detect if you're actually right: <b>if I see even a single huge leap in metallurgy or some other kind of physical engineering for which AI was a necessary input, I'll refresh my priors.</b> I very much doubt we'll see that come out of autocorrect++. Then whatever discoveries are made must actually be buildable and operatable by human construction for some huge number of physical qbits. But I think we'll see early signs well ahead in more primitive forms of engineering</span></li>
+        <li class="key"><a class="ts" href="https://x.com/ercwl/status/1928912066263269527" target="_blank" rel="noopener">2025-05-31 20:30</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Let’s do a 3 year bet. Tungsten cube? I hold your morals to such a high standard, I don’t think we need to specify further.</span></li>
+        <li class="key"><a class="ts" href="https://x.com/jamesob/status/1928913574241415202" target="_blank" rel="noopener">2025-05-31 20:36</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Done 🤝</span></li>
         <li><a class="ts" href="https://x.com/jamesob/status/1928914802358808714" target="_blank" rel="noopener">2025-05-31 20:41</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Eric's track record with tungsten does not bode well for me, but what is life without skin in the game?</span></li>
         <li><a class="ts" href="https://x.com/ercwl/status/1928915231344091358" target="_blank" rel="noopener">2025-05-31 20:43</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Oh, only one caveat. If you’ve already conceded quantum computing is <em>not</em> bullshit before AI-driven contributions tilt the scale, you still lose, and have to submit the cube at that point. I just don’t want to get into an endless argument about whether human/AI was key.</span></li>
         <li><a class="ts" href="https://x.com/jamesob/status/1928916502855475433" target="_blank" rel="noopener">2025-05-31 20:48</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Of course - bet is locked in as of now, so if tomorrow I change my mind, I can't renege.</span></li>
@@ -291,25 +365,26 @@ h1 {
         <li><a class="ts" href="https://x.com/jamesob/status/1929671232015736962" target="_blank" rel="noopener">2025-06-02 22:47</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">We could still try to put terms around "huge leap in physical engineering with AI as a necessary input" if you want! But I was definitely thinking of physical things that are along (or closely related to) the critical path of quantum, not e.g. some ACTG pattern hacking that results in some new pharma research paper.</span></li>
         <li><a class="ts" href="https://x.com/ercwl/status/1929673839555817811" target="_blank" rel="noopener">2025-06-02 22:57</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Hm, yeah, sounds like a longer convo. AI-driven discoveries inferring huge leaps in metallurgy/other kinds of physical engineering, I’d bet a cube on. Whether those leaps will be along the critical path of quantum within 3 yrs, I don’t rule out, but wouldn’t bet a cube on.</span></li>
         <li class="sys"><span class="ts"></span><span class="msg">-!- <span class="hot"><b>not agreed:</b></span> Eric would not bet the cube on a skyscraper or on the quantum critical path within three years</span></li>
-        <li><a class="ts" href="https://x.com/ercwl/status/1941525148722659776" target="_blank" rel="noopener">2025-07-05 15:50</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Hey James, I’ve come up a way to simplify this bet. &gt; Would bet a lot of money that quantum computing is obvious bullshit. I bet that within 3 years, you’ll change your mind, and you now believe that quantum computing is not obvious bullshit. Works?</span></li>
-        <li><a class="ts" href="https://x.com/jamesob/status/1941570265416335402" target="_blank" rel="noopener">2025-07-05 18:49</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Yes, let's do it</span></li>
-        <li class="sys"><span class="ts"></span><span class="msg">-!- <b>terms simplified:</b> Eric wins if James changes his mind about quantum computing within three years</span></li>
+        <li class="key"><a class="ts" href="https://x.com/ercwl/status/1941525148722659776" target="_blank" rel="noopener">2025-07-05 15:50</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">Hey James, I’ve come up a way to simplify this bet. &gt; Would bet a lot of money that quantum computing is obvious bullshit. I bet that within 3 years, you’ll change your mind, and you now believe that quantum computing is not obvious bullshit. Works?</span></li>
+        <li class="key"><a class="ts" href="https://x.com/jamesob/status/1941570265416335402" target="_blank" rel="noopener">2025-07-05 18:49</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">Yes, let's do it</span></li>
+        <li class="sys key"><span class="ts"></span><span class="msg">-!- <b>terms simplified:</b> Eric wins if James changes his mind about quantum computing within three years</span></li>
         <li><a class="ts" href="https://x.com/ercwl/status/2022526356530114961" target="_blank" rel="noopener">2026-02-14 04:20</a><span class="nick">&lt;ercwl&gt;</span><span class="msg">”…if I see even a single huge leap in metallurgy or some other kind of physical engineering for which AI was a necessary input, I'll refresh my priors. I very much doubt we'll see that come out of autocorrect++…” <span class="gap">[quoting a post on a GPT-5.2 result in quantum field theory, item P6 below]</span></span></li>
         <li><a class="ts" href="https://x.com/jamesob/status/2022527098670526479" target="_blank" rel="noopener">2026-02-14 04:23</a><span class="nick j">&lt;jamesob&gt;</span><span class="msg">&gt; string theory &gt; quantum field theory I rest my case!</span></li>
       </ol>
+      <button type="button" class="btn more" id="log-more" hidden></button>
       <p class="status"><b>status:</b> James had not changed his mind as of 2 May 2026. On 24 April he wrote of <q>quantum computing for the bullshit that it is</q> <a href="https://x.com/jamesob/status/2047703606124482694" target="_blank" rel="noopener">[x.com]</a>. The deadline is <b>2028-05-31</b>, or 2028-07-05 if counted from the July message.</p>
     </div>
   </section>
 
   <section aria-labelledby="claims-h">
     <h2 class="rule-h" id="claims-h"><span>Where each side stands</span><span class="fill" aria-hidden="true"></span></h2>
-    <p class="sub">What each of them said on 31 May 2025, with Eric's verdict so far and the results since the bet that it rests on. The names link to those results further down.</p>
+    <p class="sub">What each of them said on 31 May 2025, with Eric's verdict so far and the results since the bet that it rests on.</p>
     <div class="claims" id="claims"></div>
   </section>
 
   <section aria-labelledby="ladder-h" id="filters">
     <h2 class="rule-h" id="ladder-h"><span>James's test, step by step</span><span class="fill" aria-hidden="true"></span></h2>
-    <p class="sub">Each step includes the ones above it. Pick a step to keep only the results that reach it; the rest are dimmed further down. Counts are for results since the bet, and the ratings are Eric's.</p>
+    <p class="sub">Each step includes the ones above it. Pick a step to keep only the results that reach it in the list further down. Counts are for results since the bet, and the ratings are Eric's.</p>
     <div class="box dbl">
       <span class="box-t">TEST.EXE</span><span class="box-t r" id="bar-count">since 31 May 2025</span>
       <p class="prompt" aria-hidden="true"><span class="ps">&gt;</span><span><span id="count">17</span><span class="of" id="count-of"> results</span></span><span id="slice-name">since the bet</span><span class="cursor"></span></p>
@@ -332,14 +407,17 @@ h1 {
 
   <div class="items" id="items">
     <div class="statusbar" id="statusbar" aria-hidden="true"></div>
+    <p class="list-key"><span>One row per result. Open a row for the full record.</span><span class="steps-key"><b>1</b><b class="off">2</b><b class="off">3</b> = steps of James's test reached</span><span><span class="hot">×</span> = contested</span><button type="button" class="btn" id="open-all" aria-pressed="false">[open all]</button></p>
   </div>
 
   <section aria-labelledby="ns-h">
-    <h2 class="rule-h" id="ns-h"><span>Footnote: the Navier–Stokes claim</span><span class="fill" aria-hidden="true"></span></h2>
-    <dl class="kv">
-      <dt>claimed</dt><dd id="ns-what"></dd>
-      <dt>caveat</dt><dd class="cav" id="ns-caveat"></dd>
-    </dl>
+    <details class="fold">
+      <summary><h2 class="rule-h" id="ns-h"><span>Footnote: the Navier–Stokes claim</span><span class="fill" aria-hidden="true"></span></h2></summary>
+      <dl class="kv">
+        <dt>claimed</dt><dd id="ns-what"></dd>
+        <dt>caveat</dt><dd class="cav" id="ns-caveat"></dd>
+      </dl>
+    </details>
   </section>
 
   <footer aria-labelledby="foot-h">
@@ -348,7 +426,10 @@ h1 {
       <div class="foot-notes">
         <p>The ratings on each result (touched matter, AI necessary, huge leap, bears on qubits) are Eric's. Dates are the month each result was announced; May 2025 or earlier counts as before the bet.</p>
         <p>The results checked against their primary sources, with the passages, are listed in <a href="https://github.com/ercw/tungsten.bet/blob/main/SOURCES.md" target="_blank" rel="noopener">SOURCES.md</a>.</p>
-        <ol class="sources" id="sources" aria-label="Sources"></ol>
+        <details class="fold-line">
+          <summary id="sources-sum">Source links</summary>
+          <ol class="sources" id="sources" aria-label="Sources"></ol>
+        </details>
         <p><a href="#top">[ back to top ]</a> &nbsp; <span class="dim">best viewed in any browser.</span></p>
       </div>
 <pre class="tile" aria-label="Tungsten, element 74">+-----------+
@@ -420,7 +501,7 @@ const CLAIMS = [
     note: () => {
       const m = AFTER.filter(e => L(e).matter), leaps = m.filter(e => L(e).leap === 'leap');
       if (!m.length) return 'Since the bet, no result has used AI as an input to something that was made or physically controlled.';
-      return `Since the bet, ${plural(m.length, 'result', 'results')} used AI as an input to something that was made or physically controlled: ${m.map(link).join(', ')}. James expected this much: “I think we'll see early signs well ahead in more primitive forms of engineering”. ${leaps.length ? `Eric rates ${leaps.map(link).join(', ')} as a huge leap.` : 'Eric rates none of them as a huge leap.'}`;
+      return `Since the bet, ${plural(m.length, 'result', 'results')} used AI as an input to something that was made or physically controlled. <a href="#group-matter">They are listed below.</a> James expected this much: “I think we'll see early signs well ahead in more primitive forms of engineering”. ${leaps.length ? `Eric rates ${leaps.map(link).join(', ')} as a huge leap.` : 'Eric rates none of them as a huge leap.'}`;
     } },
   { k: 'quantum', who: 'Eric', url: 'https://x.com/ercwl/status/1928882831175876997',
     quote: 'They’re interlinked. Are you suggesting you would bet me copious amounts of money that AI cannot invent solutions/workarounds to the physical limitations within 5 years?',
@@ -430,7 +511,7 @@ const CLAIMS = [
       const qa = AFTER.filter(e => e.domain === 'quantum').sort((a, b) => a.date.localeCompare(b.date));
       const b = AFTER.filter(e => L(e).matter && L(e).qubits);
       if (!qa.length) return 'No AI result on quantum computing since the bet is listed here yet.';
-      return `Since the bet there have been ${plural(qa.length, 'AI result', 'AI results')} on quantum computing: ${qa.map(link).join(', ')}. ${b.length ? `${plural(b.length, 'result', 'results')} touched matter and bear on qubits: ${b.map(link).join(', ')}.` : 'All of them are software or theory. None involves qubit materials, fabrication or cryogenics, which is what James asked for.'}`;
+      return `Since the bet there have been ${plural(qa.length, 'AI result', 'AI results')} on quantum computing, marked ${MK.q} in the list below. ${b.length ? `${plural(b.length, 'result', 'results')} touched matter and bear on qubits: ${b.map(link).join(', ')}.` : 'All of them are software or theory. None involves qubit materials, fabrication or cryogenics, which is what James asked for.'}`;
     } }
 ];
 
@@ -493,12 +574,12 @@ function buildItems() {
     sec.id = 'group-' + G.k;
     sec.setAttribute('aria-labelledby', 'group-h-' + G.k);
     const all = ITEMS.filter(G.test);
-    sec.innerHTML = `<h2 class="rule-h group-h" id="group-h-${G.k}"><span>${esc(G.name)}</span><span class="fill" aria-hidden="true"></span><span class="count" data-group="${G.k}"></span></h2><p class="group-desc">${esc(G.desc)}</p><div class="recs"></div>`;
+    sec.innerHTML = `<h2 class="rule-h group-h" id="group-h-${G.k}"><span>${esc(G.name)}</span><span class="fill" aria-hidden="true"></span><span class="count" data-group="${G.k}"></span></h2><p class="group-desc">${esc(G.desc)}</p><div class="recs"></div><p class="group-empty" hidden>No result in this group reaches the chosen step.</p>`;
     const list = sec.querySelector('.recs');
     all.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).forEach(e => {
-      const a = document.createElement('article');
+      const a = document.createElement('details');
       const art = ART[e.id];
-      a.className = 'rec' + (art ? ' has-art' : ''); a.id = 'item-' + e.id; a.dataset.month = e.date;
+      a.className = 'res'; a.id = 'item-' + e.id; a.dataset.month = e.date;
       const g = GROUP(e.domain), lad = L(e);
       const badges = `[${BADGE[e.verification] || ''} ${esc(e.verification)}]${e.contested ? ' <span class="contested">[× contested]</span>' : ''}`;
       const llm = e.llm ? ' · driven by a language model' : '';
@@ -508,24 +589,35 @@ function buildItems() {
         flag(lad.leap === 'leap', lad.leap === 'early sign' ? '3 huge leap (early sign)' : '3 huge leap'),
         flag(lad.qubits, 'bears on qubits')
       ].join('');
-      a.innerHTML = `<span class="box-t">${esc(e.id)} · ${label(e.date)}</span><span class="box-t r">${badges}</span>
-        <div class="rec-top">
-          <div>
-            <p class="dom"><span class="g-${g}" aria-hidden="true">${MK[g]}</span> ${esc(e.domain)}${llm}<span class="badges-m"> · ${badges}</span></p>
-            <h3>${esc(e.title)}</h3>
-            <p class="who">${esc(e.who)}</p>
-            <p class="what">${esc(e.what)}</p>
+      const n = STEPS.filter((s, i) => reaches(e, i + 1)).length;
+      const steps = STEPS.map((s, i) => `<i${i < n ? ' class="on"' : ''}>${i + 1}</i>`).join('');
+      const mon = label(e.date);
+      a.innerHTML = `<summary><span class="res-row">
+          <span class="r-tw" aria-hidden="true"></span>
+          <span class="r-id">${esc(e.id)}</span>
+          <span class="r-name"><span class="g-${g}" aria-hidden="true">${MK[g]}</span> <b>${esc(SHORT[e.id] || e.title)}</b>${e.contested ? ' <span class="contested" aria-hidden="true">×</span>' : ''}<span class="r-title"> · ${esc(e.title)}</span></span>
+          <span class="r-date">${mon.slice(0, 4)}<span class="yy">${mon.slice(4, 6)}</span>${mon.slice(6)}</span>
+          <span class="r-steps"><span aria-hidden="true">${steps}</span><span class="sr">${n ? `reaches step ${n} of James's test` : 'reaches no step of James\'s test'}</span></span>
+          <span class="r-idx" aria-hidden="true">${fmt(e.idx)}</span>
+        </span></summary>
+        <div class="res-body rec${art ? ' has-art' : ''}">
+          <div class="rec-top">
+            <div>
+              <p class="dom"><span class="g-${g}" aria-hidden="true">${MK[g]}</span> ${esc(e.domain)}${llm}<span class="badges-m"> · ${badges}</span></p>
+              <h3>${esc(e.title)}</h3>
+              <p class="who">${esc(e.who)}</p>
+              <p class="what">${esc(e.what)}</p>
+            </div>
+            ${art ? `<figure class="art" data-id="${esc(e.id)}" role="img" aria-label="${esc(art.alt)}"><pre aria-hidden="true"></pre><figcaption>${esc(art.cap)}</figcaption></figure>` : ''}
           </div>
-          ${art ? `<figure class="art" data-id="${esc(e.id)}" role="img" aria-label="${esc(art.alt)}"><pre aria-hidden="true"></pre><figcaption>${esc(art.cap)}</figcaption></figure>` : ''}
-        </div>
-        <dl class="kv">
-          <dt>artifact</dt><dd>${esc(e.artifact)}</dd>
-          <dt>caveat</dt><dd class="cav">${esc(e.caveat)}</dd>
-          <dt>test</dt><dd class="flags" aria-label="Steps of James's test">${rungs}</dd>
-          <dt>rating</dt><dd>Eric: ${esc(lad.why)}</dd>
-          <dt>source</dt><dd><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a> <span class="score">P${e.P} H:${esc(e.H)} W${e.W} C${e.C} → index ${fmt(e.idx)}</span></dd>
-        </dl>
-        <span class="sr out-note"></span>`;
+          <dl class="kv">
+            <dt>artifact</dt><dd>${esc(e.artifact)}</dd>
+            <dt>caveat</dt><dd class="cav">${esc(e.caveat)}</dd>
+            <dt>test</dt><dd class="flags" aria-label="Steps of James's test">${rungs}</dd>
+            <dt>rating</dt><dd>Eric: ${esc(lad.why)}</dd>
+            <dt>source</dt><dd><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a> <span class="score">P${e.P} H:${esc(e.H)} W${e.W} C${e.C} → index ${fmt(e.idx)}</span></dd>
+          </dl>
+        </div>`;
       CARD[e.id] = a;
       list.appendChild(a);
     });
@@ -534,6 +626,7 @@ function buildItems() {
   const ns = ITEMS.find(e => e.id === 'P8');
   $('#ns-what').textContent = ns.what;
   $('#ns-caveat').textContent = ns.caveat;
+  $('#sources-sum').textContent = `Source links for all ${ITEMS.length} results`;
   $('#sources').innerHTML = ITEMS.map(e => `<li><span class="sid">[${esc(e.id)}]</span><span>${esc(e.title)} · <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))}</a></span></li>`).join('');
 }
 
@@ -688,9 +781,11 @@ function series(list) {
   });
 }
 const FULL = series(ITEMS);
-const YMAX = Math.ceil(Math.max(...FULL.map(b => b.idx)) * 1.12 / 10) * 10;
+// A multiple of 30, so the three labelled rows are round numbers
+const YMAX = Math.ceil(Math.max(...FULL.map(b => b.idx)) * 1.12 / 30) * 30;
 let SERIES = FULL, CALLOUTS = [], hoverCol = -1;
-const CH = { ROWS: 12, AX: 4 };
+// AX is the width of the axis gutter in characters: the widest label, a space and the axis line
+const CH = { ROWS: 12, AX: String(YMAX).length + 2 };
 
 function renderChart() {
   const pre = $('#achart'), hostEl = pre.parentElement;
@@ -705,8 +800,8 @@ function renderChart() {
   const span = (cls, ch) => cls ? `<span class="${cls}">${ch}</span>` : ch;
   const lines = [];
   for (let r = ROWS + 1; r >= 1; r--) {
-    const val = Math.round(r * STEP), labelled = r <= ROWS && val % 20 === 0;
-    let row = span('ax', r > ROWS ? '    ' : labelled ? `${String(val).padStart(2)} ┤` : '   │');
+    const val = Math.round(r * STEP), labelled = r <= ROWS && r % 4 === 0;
+    let row = span('ax', r > ROWS ? ' '.repeat(AX) : labelled ? `${String(val).padStart(AX - 2)} ┤` : ' '.repeat(AX - 1) + '│');
     for (let i = 0; i < COLS; i++) {
       const h = hOf(SERIES[i].idx), hg = hOf(FULL[i].idx);
       let ch = ' ', cls = '';
@@ -722,12 +817,12 @@ function renderChart() {
     }
     lines.push(row);
   }
-  let base = span('ax', ' 0 ┼');
+  let base = span('ax', '0'.padStart(AX - 2) + ' ┼');
   for (let i = 0; i < COLS; i++) base += i === BC ? span('bet', '┼') : span('ax' + (i === hoverCol ? ' hl' : ''), MONTHS[i].endsWith('-01') ? '┴' : '─');
   lines.push(base);
   const yrs = Array(COLS).fill(' ');
   MONTHS.forEach((d, i) => { if (d.endsWith('-01')) d.slice(0, 4).split('').forEach((c, j) => { if (i + j < COLS) yrs[i + j] = c; }); });
-  lines.push('    ' + yrs.map((c, i) => i === BC && c === ' ' ? span('bet', '│') : span('yr', c)).join(''));
+  lines.push(' '.repeat(AX) + yrs.map((c, i) => i === BC && c === ' ' ? span('bet', '│') : span('yr', c)).join(''));
   const tag = 'bet made, 31 May 2025 ─┘';
   lines.push(' '.repeat(Math.max(0, CH.AX + BC - tag.length + 1)) + span('bet', tag));
   pre.innerHTML = lines.join('\n');
@@ -735,13 +830,13 @@ function renderChart() {
 function chartInfo(i) {
   const el = $('#chart-info');
   if (i < 0) {
-    el.innerHTML = '<span class="dim">Hover or tap a column to see that month. Click to jump to its results.</span>';
+    el.innerHTML = '<span class="dim">Hover or tap a column to see that month. Click, or tap it again, to jump to its results.</span>';
     return;
   }
   const b = SERIES[i], f = FULL[i], removed = f.items.length - b.items.length;
   let html = `<span class="when">${label(b.d)}</span> <span class="dim">· index ${fmt(b.idx)}</span>`;
   if (!f.items.length) html += ' <span class="dim">· no items this month</span>';
-  if (b.items.length) html += '<br>' + b.items.map(e => `${MK[GROUP(e.domain)]} ${esc(e.id)} ${esc(SHORT[e.id] || e.title)} <span class="dim">${fmt(e.idx)}</span>`).join(' &nbsp; ');
+  if (b.items.length) html += '<br>' + b.items.map(e => `${MK[GROUP(e.domain)]} <a href="#item-${esc(e.id)}">${esc(e.id)} ${esc(SHORT[e.id] || e.title)}</a> <span class="dim">${fmt(e.idx)}</span>`).join(' &nbsp; ');
   if (removed) html += `<br><span class="dim">${removed} result${removed > 1 ? 's' : ''} this month do${removed > 1 ? '' : 'es'} not reach the step (all results: ${fmt(f.idx)})</span>`;
   el.innerHTML = html;
 }
@@ -753,10 +848,22 @@ function chartInfo(i) {
     return i >= 0 && i < MONTHS.length ? i : -1;
   };
   const move = evt => { const i = colAt(evt); if (i !== hoverCol) { hoverCol = i; renderChart(); chartInfo(i); } };
-  pre.addEventListener('pointermove', move);
-  pre.addEventListener('pointerdown', move);
-  pre.addEventListener('pointerleave', () => { hoverCol = -1; renderChart(); chartInfo(-1); });
-  pre.addEventListener('click', evt => { const i = colAt(evt); if (i >= 0 && SERIES[i].items.length) highlightMonth(MONTHS[i]); });
+  // A mouse hovers a column and clicks to jump. A finger has no hover: the first tap selects the month
+  // (the nearest one with results, since a column is only a few pixels wide) and a second tap on it jumps.
+  const near = i => {
+    if (i < 0 || SERIES[i].items.length) return i;
+    for (let d = 1; d <= 3; d++) for (const j of [i - d, i + d]) if (j >= 0 && j < MONTHS.length && SERIES[j].items.length) return j;
+    return i;
+  };
+  let pointer = 'mouse';
+  pre.addEventListener('pointerdown', evt => { pointer = evt.pointerType; });
+  pre.addEventListener('pointermove', evt => { if (evt.pointerType === 'mouse') move(evt); });
+  pre.addEventListener('pointerleave', evt => { if (evt.pointerType === 'mouse') { hoverCol = -1; renderChart(); chartInfo(-1); } });
+  pre.addEventListener('click', evt => {
+    const mouse = pointer === 'mouse', i = mouse ? colAt(evt) : near(colAt(evt));
+    if (!mouse && i !== hoverCol) { hoverCol = i; renderChart(); chartInfo(i); return; }
+    if (i >= 0 && SERIES[i].items.length) highlightMonth(MONTHS[i]);
+  });
 })();
 function renderCallouts() {
   const ol = $('#callouts');
@@ -764,14 +871,16 @@ function renderCallouts() {
   if (!CALLOUTS.length) { ol.innerHTML = '<li class="empty">No results reach this step.</li>'; return; }
   CALLOUTS.forEach(b => {
     const li = document.createElement('li');
-    li.innerHTML = `<span class="cn">[${b.callout}]</span><span class="when">${label(b.d)}</span><span class="ct">${b.items.map(e => esc(e.title)).join(' · ')} <span class="dim">· ${fmt(b.idx)}</span></span>`;
+    const shown = b.items.slice(0, 4), rest = b.items.length - shown.length;
+    li.innerHTML = `<span class="cn">[${b.callout}]</span><span class="when">${label(b.d)}</span><span class="ct">${shown.map(e => esc(SHORT[e.id] || e.title)).join(' · ')}${rest ? ` · and ${rest} more` : ''} <span class="dim">· ${fmt(b.idx)}</span></span>`;
     li.addEventListener('click', () => highlightMonth(b.d));
     ol.appendChild(li);
   });
 }
 function highlightMonth(d) {
   ITEMS.forEach(e => CARD[e.id].classList.toggle('hi', e.date === d && passes(e)));
-  const first = ITEMS.filter(e => e.date === d && passes(e)).map(e => CARD[e.id])[0];
+  // The first one down the page, which is not the first in the dataset's order
+  const first = ITEMS.filter(e => e.date === d && passes(e)).map(e => CARD[e.id]).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
   if (first) first.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
 }
 
@@ -794,14 +903,14 @@ function update() {
     const ok = passes(e), card = CARD[e.id];
     card.classList.toggle('out', !ok);
     card.classList.remove('hi');
-    card.querySelector('.out-note').textContent = ok ? '' : 'Does not reach the chosen step.';
   });
   GROUPS.forEach(G => {
     const all = ITEMS.filter(G.test), n = all.filter(passes).length;
     $(`[data-group="${G.k}"]`).textContent = on ? `${n} of ${all.length} reach step ${level}` : plural(all.length, 'result', 'results');
+    $(`#group-${G.k} .group-empty`).hidden = n > 0;
   });
   $('#statusbar').innerHTML = on
-    ? `<span>-- step ${level}, ${esc(st.name)}: ${passA.length} of ${A} since the bet · the rest are dimmed --</span><a href="#filters">[change]</a>`
+    ? `<span>-- step ${level}, ${esc(st.name)}: ${passA.length} of ${A} since the bet · the rest are hidden --</span><a href="#filters">[change]</a>`
     : `<span>-- ${A} results since the bet, ${BEFORE.length} before --</span><a href="#filters">[filter by step]</a>`;
 
   cube.setHeat(on ? passA.length / A : 1);
@@ -816,28 +925,67 @@ function update() {
   CALLOUTS.forEach((b, i) => b.callout = i + 1);
   $('#ghost-key').hidden = !on;
   const peaks = CALLOUTS.map(b => `${label(b.d)} ${fmt(b.idx)}`).join(', ');
-  $('#chart-desc').textContent = pass.length ? `Monthly index for ${pass.length} results, January 2022 to October 2026, with the bet marked at May 2025. Peaks: ${peaks}.` : 'No results reach this step, so every month is at zero.';
+  $('#chart-desc').textContent = pass.length ? `Monthly index for ${pass.length} results, ${label(MONTHS[0])} to ${label(MONTHS[MONTHS.length - 1])}, with the bet marked at May 2025. Peaks: ${peaks}.` : 'No results reach this step, so every month is at zero.';
   renderChart();
   chartInfo(hoverCol);
   renderCallouts();
 
   const h = on ? '#f=' + STEPS.slice(0, level).map(s => s.k).join(',') : ' ';
-  try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (_) {}
+  // A link to one result (#item-…) is left in the address bar
+  if (on || !ITEM_HASH.test(location.hash)) { try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (_) {} }
 }
 
 // ---------- Theme ----------
 // One palette, the amber terminal; the cube draws to match it.
 Cubes.setTheme(true);
 
+// ---------- Short by default ----------
+// The bet shows its key messages; a button brings back the whole exchange.
+function setupLog() {
+  const log = $('#log'), btn = $('#log-more');
+  const hidden = log.querySelectorAll('li:not(.key)').length, total = log.querySelectorAll('li:not(.sys)').length;
+  const set = short => {
+    log.classList.toggle('short', short);
+    btn.setAttribute('aria-expanded', !short);
+    btn.textContent = short ? `[+] show the whole exchange (${total} messages)` : '[−] show only the key messages';
+  };
+  btn.hidden = !hidden;
+  btn.addEventListener('click', () => set(!log.classList.contains('short')));
+  set(true);
+}
+// One button opens or closes every record in the list.
+function setupOpenAll() {
+  const btn = $('#open-all');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-pressed') !== 'true';
+    ITEMS.forEach(e => { CARD[e.id].open = open; });
+    btn.setAttribute('aria-pressed', open);
+    btn.textContent = open ? '[close all]' : '[open all]';
+  });
+}
+// A link to one result opens its record. If the chosen step hides that result, the step is cleared first.
+const ITEM_HASH = /^#item-([A-Z]\d+)$/;
+function openFromHash() {
+  const m = ITEM_HASH.exec(location.hash), card = m && CARD[m[1]];
+  if (!card) return false;
+  if (card.classList.contains('out')) { level = 0; update(); }
+  card.open = true;
+  card.scrollIntoView({ block: 'start' });
+  return true;
+}
+
 // ---------- Init ----------
 level = levelFromHash(location.hash);
 buildClaims();
 buildControls();
 buildItems();
+setupLog();
+setupOpenAll();
 update();
 Cubes.start();
 startArt();
-addEventListener('hashchange', () => { level = levelFromHash(location.hash); update(); });
+openFromHash();
+addEventListener('hashchange', () => { if (openFromHash()) return; level = levelFromHash(location.hash); update(); });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChart, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderChart);
 </script>
