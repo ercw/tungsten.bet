@@ -118,6 +118,27 @@
     "qubits": true,
     "why": "Circuits for a machine that does not exist, so it reaches none of James's steps. It bears on qubits directly: this is the algorithm that takes Bitcoin's keys, getting cheaper with coding agents in the loop, and Google's team now counts on that trend continuing. People and agents worked side by side, so necessity is arguable."
   },
+  "Q18": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": true,
+    "why": "It bears on qubits, and it cuts against one kind of them. A proof about devices, not a device. The author says every step could have been done before, only far more slowly."
+  },
+  "Q19": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": true,
+    "why": "Useful arithmetic for error correction. No qubit was run, and a patient person with a solver could have found some of these."
+  },
+  "Q20": {
+    "matter": false,
+    "necessary": false,
+    "leap": "none",
+    "qubits": true,
+    "why": "Real hardware, but the models were coding assistants. James would call this virtual."
+  },
   "X1": {
     "matter": false,
     "necessary": true,
@@ -159,6 +180,20 @@
     "leap": "none",
     "qubits": false,
     "why": "Pure mathematics. Nothing was made or controlled, so it reaches none of James's steps. It is here for what it shows about speed: two labs' models claim the same deep results within a week of each other, by different routes."
+  },
+  "X7": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "Mathematics that touches the curve Bitcoin uses, in the limit only. I could not open the papers, and one of them is disputed."
+  },
+  "X8": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Theory of computation. It reaches none of James's steps, whatever it means for computer science."
   },
   "M1": {
     "matter": true,
@@ -286,6 +321,13 @@
     "qubits": false,
     "why": "The closest yet to the field James named: it is about how materials break. But it is a proof about a model of a crack. Nothing was made or measured, so it reaches none of his steps. The author says a formal proof of this size was not practical without the agents; the effect itself was known from simulation, and the method of proof is older human mathematics."
   },
+  "M19": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A model chose the recipes and people made and cycled the cells. Battery cathodes are the kind of primitive engineering James said to watch. Not a language model, and not reproduced."
+  },
   "P1": {
     "matter": true,
     "necessary": true,
@@ -404,5 +446,19 @@
     "leap": "none",
     "qubits": false,
     "why": "Mathematics of plasma equilibria. It bears on how stellarators are designed, but no device was built."
+  },
+  "P18": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "Theory of gravity. Nothing was made or measured."
+  },
+  "P19": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "A sharper bound in the theory of electrons. Nothing was made."
   }
 }

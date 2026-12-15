@@ -624,3 +624,48 @@ Confidence. X5 is 0.5: nothing can be checked, and the same author's earlier pro
 The ladder rows for X5 and X6 are proposals for the author to confirm. Neither reaches any of James's steps.
 
 Still for the update of 15 December: the other results in this repository that have no entry of their own, among them the matrix multiplication exponent, strongly polynomial linear programming, VP and VNP, the Exponential Time Hypothesis and the exotic four-spheres of 4 December.
+
+# Update of 15 December 2026
+
+The scheduled two-week update. It covers 30 November to 15 December, after the additions made on request on 4, 9 and 12 December. Eight items are new (Q18, Q19, Q20, M19, P18, P19, X7, X8) and eight carry a dated note (X1, X2, X4, X5, X6, P8, P9, Q12).
+
+How the period was searched: ten arXiv API queries by field for 30 Nov to 15 Dec (222 distinct papers, read by title, 17 by abstract, 7 opened); Scott Aaronson's blog; anthropic.com/news; claymath.org/news; the repositories github.com/openai/math (commit d8a83e95f of 14 Dec) and github.com/anthropics/formal-math (commit 6bb031d of 2 Dec); and web searches by lab and field.
+
+| Item | Read at the source | Not read |
+|---|---|---|
+| Q18 | arXiv 2612.22532 (Legg, 14 Dec, 52 pages): abstract, and the passages on the use of AI | The proofs and the physical premises; the Lean library was not built |
+| Q19 | arXiv 2612.06857 (Hu and Zhang, 4 Dec, 6 pages): abstract, and the passages on the agent and its limits | The supplemental material; no distance was recomputed |
+| Q20 | arXiv 2612.21178 (Bedaque and others, 13 Dec, 18 pages): abstract and the AI use disclosure | The results |
+| M19 | arXiv 2612.12839 (Dong, Ran, Wei and others, 8 Dec, 25 pages): abstract and acknowledgments | The synthesis and cell data |
+| P18 | arXiv 2612.17592 (Bassett, 10 Dec, 11 pages): abstract, and the passages on the models and the Lean verification | The proofs; the Lean development was not built |
+| P19 | arXiv 2612.12980 (Pálsson, 8 Dec, 53 pages): abstract and the AI use disclosure | The proofs; the Lean development was not built |
+| X7 | Nothing. eprint.iacr.org is blocked by this environment's network policy | Cryptology ePrint 2026/3020, 2026/3145 and 2026/3187, and Kaarelson's paper. The entry rests on search summaries of those pages and of coverage |
+| X8 | README of github.com/anthropics/formal-math; history.md of github.com/openai/math; Aaronson's posts of 24 and 25 Nov | The papers and the Lean projects |
+| X2, P8 | Clay Mathematics Institute, "Millennium Prize Problems Update", claymath.org/news/millennium-prize-problems-update, 4 Dec 2026, in full; arXiv 2612.04205, abstract | The Numberphile interview Clay links to |
+| X4, X5, X6 | Aaronson, "Statement from Cryptographers", 15 Dec, and "The Superhuman Era in Quantum Computing Theory", 13 Dec; openai/math history.md entry of 14 Dec | Anthropic's usage policy page; the four manuscripts of 14 Dec; Aaronson's slides |
+| Q12 | arXiv 2612.10644 (Bansal, Lovett and Sinha, 7 Dec), abstract | The paper; arXiv 2611.09773, which it credits for the lemma |
+| X1 | arXiv 2612.20473 (Saarinen, 13 Dec), the first 900 characters of the abstract | The rest |
+
+Passages. Q18: "The formal proofs, the numerical checks, and most of the analysis were produced by AI agents (Claude Opus 5.5 and Claude Fable 5.1, Anthropic) under the direction of the author and the agents also helped to draft and edit the text." "ChatGPT (Astra, OpenAI) was used for cross-checks." "Every step could in principle have been done before, but searching the literature for highly favourable values of each input and writing proofs of this length would have taken far longer, whereas the kernel allows proofs written by AI agents to be trusted without re-deriving them." "This raises the question of what a topological qubit, if realised, would actually gain compared with the conventional qubits that are already widely utilised in current quantum computers."
+
+Q19: "The agent (gpt-6.2-astra at extra-high reasoning effort) operates in a sandbox with only three tools". "Here, other language-model agents produced the Lean statements, proofs, and checkers after the search runs."
+
+P18: "The 200k line Lean formalisation was created by GPT-6.2 Astra and was subjected to extensive internal verification and independent adversarial audits using Astra and Claude (both Fable 5.2 and Opus 5.5)."
+
+P19: "The systems were OpenAI GPT-6.2 (configurations Sol and Astra, through Codex), Google Gemini 4 (configurations Neon and Carbon, through Antigravity) and Anthropic Claude Opus 5.5 (through Claude Code). The correctness of the theorems does not depend on trust in these systems". The first draft of P19's title said the upper bound had not improved in 47 years. The abstract says only that upper bounds stayed above the ion-sphere value for 47 years, and the title was corrected before publication.
+
+X8, Anthropic's README: "which refutes the Exponential Time Hypothesis (Claude, paper in the folder)"; "so VP ≠ VNP and VNP is not contained in the closure of VP (Claude, paper in the folder)". Aaronson, 24 Nov: "hot on the heels of its proof of the Generalized Riemann Hypothesis, Anthropic released a proof of Valiant's VP≠VNP conjecture—a central algebraic analogue of the P≠NP conjecture". He also writes that he had lowered his confidence in P≠NP "from 97% to 95% in light of OpenAI's and Anthropic's recent refutation of the Exponential Time Hypothesis". This settles the note of 12 December about results in OpenAI's repository with no entry of their own: the two complexity results get X8, and the matrix multiplication exponent, linear programming and the exotic four-spheres stay described under P9, because the rule admits mathematics only where it bears on physics, quantum computing, cryptography or a Millennium Prize problem.
+
+Aaronson, 13 Dec, on quantum computing theory: he lists "longstanding open problems of quantum computing theory that were recently solved (such as QMA=QMA1, or the oracle separation between QMA and QMA(2))", the Unitary Synthesis Problem and "the 2D area law". Unitary synthesis and the area law are families 283 and 265 of OpenAI's catalogue (P9). The two QMA results were not traced to a source and are not on the page.
+
+Seen and left off. arXiv 2612.04720: a Lean formalization of Hou, Wang and Yang's non-uniqueness proof for unforced Navier–Stokes, with Claude Code and ChatGPT assisting; the proof is the people's. arXiv 2612.20052: one author's agent harness for a Google circuit competition, a 6.6% gain. arXiv 2612.21475: a physics paper that uses the Riemann Hypothesis as a theorem. arXiv 2612.07261: an agent draws standard cells for an open 130 nm process; the abstract read does not say anything was fabricated. Anthropic's formal-math also holds a negative answer to the invariant subspace problem on Hilbert space, and a formalization of a 3SUM result; pure analysis and a human paper. The Google factoring paper and doubleAI's "WarpSpeed" post, carried over from 4 and 9 December, were not found.
+
+Open threads not re-checked this time. P10 and P14: api.github.com now refuses repositories that are not attached to the session, and the two repositories were not cloned. M7, M10, M12, P12, P13, P15, Q8, Q10, Q11: nothing new turned up in the searches, and no source was re-read. James O'Beirne: a web search found nothing new from him on quantum computing; x.com cannot be searched from here.
+
+Blocked hosts: eprint.iacr.org and x.com. openai.com refuses automated readers.
+
+X7 is not labelled as driven by a language model: the algorithms are people's, and the model's part is the construction they assume.
+
+Confidence. X7 is 0.3 because nothing was opened and one of its papers is disputed. M19 is 0.6: a preprint with its own baseline. The others are 0.6 to 0.7: preprints with formal proofs published, none built here.
+
+The ladder rows for the eight new items are proposals for the author to confirm. M19 is the only one that touches matter. None reaches step 2 or step 3.
