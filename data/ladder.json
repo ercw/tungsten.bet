@@ -195,6 +195,20 @@
     "qubits": false,
     "why": "Theory of computation. It reaches none of James's steps, whatever it means for computer science."
   },
+  "X9": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "Software and proofs for ordinary computers, so it reaches none of James's steps. Specialists write and verify code like this already, though not sixteen notes at once, so necessity is arguable. Its bearing on the bet is sideways: it is work to get cryptography, Bitcoin's included, ready for a quantum computer. Whether the Bitcoin design answers that fear or the elliptic-curve weakness of X4, the note does not say."
+  },
+  "X10": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Theory of computation and cryptography. It reaches none of James's steps. Where it touches quantum computers it mostly limits them: with little memory they gain nothing at finding hash collisions, and SHA-3 holds up to the known quantum attack."
+  },
   "M1": {
     "matter": true,
     "necessary": "arguable",

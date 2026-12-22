@@ -669,3 +669,56 @@ X7 is not labelled as driven by a language model: the algorithms are people's, a
 Confidence. X7 is 0.3 because nothing was opened and one of its papers is disputed. M19 is 0.6: a preprint with its own baseline. The others are 0.6 to 0.7: preprints with formal proofs published, none built here.
 
 The ladder rows for the eight new items are proposals for the author to confirm. M19 is the only one that touches matter. None reaches step 2 or step 3.
+
+# Addition of 22 December 2026: X9 and X10, Anthropic's crypto-notes
+
+The maintainer sent the notes folder of github.com/anthropics/crypto-notes. The repository has one commit, "Initial release", of 22 December 2026, and 223 folders: a readme, 222 notes signed "By Claude.", among them an index (000017) and a note relating the notes' security games to an outside Lean library (000222). Two items are added. X9 is the applied work, notes 000001 to 000016 and 000222. X10 is the theory, notes 000017 to 000221, which the index counts as running from 000018 to 000221, 204 notes. Q12 and X4 each get a dated note.
+
+| Source | Read | Not read |
+|---|---|---|
+| github.com/anthropics/crypto-notes at commit a9d52cd52, 22 Dec 2026 | README.md; notes/000000-readme; the opening pages of notes 000001, 000002, 000003, 000007, 000010, 000011, 000012, 000014, 000015 and 000222; in note 000011 also the opening of chapters 1 and 3 and the reference list; the index note 000017 (README, and the opening sections of encryption.md, cryptography.md and mathematics.md); the opening pages of notes 000020, 000081, 000086, 000087, 000094, 000095, 000139, 000140, 000220 and 000221; tools/README.md | Every paper and proof. The other notes, known only by their one-line entries in the index. No code was built or run, no Lean project was built, and none of the repository's check scripts was run |
+| The Bitcoin proposal that note 000011 reviews, delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338 | Nothing; the host is not reachable from here | The proposal and its thread. It is described on the page only as the note describes it |
+| The NSA advisory of December 2026 that note 000002 cites | Nothing | The advisory |
+| Reactions to the release | Nothing; none was searched for | |
+
+Counts made on the clone: 139,373 Lean files; each of the sixteen folders 000001 to 000016 holds Lean files and code.
+
+The repository's README: "This repo contains rough notes and working ideas related to cryptography research. Unless otherwise specified, these notes are presented “as is”, without warranty of any kind." "Pull requests and issues will not be accepted."
+
+Note 000007: "We implement ML-DSA-44, -65 and -87 (FIPS 204) and give a security proof in Lean that is stated for the bytes of the x86-64 and AArch64 binaries."
+
+Note 000003: "In back-to-back calls on ten server cores, the median speedup over the fastest of 25 other libraries is around 1.5 when each call starts from a key in its standard encoding."
+
+Note 000002: "On five recent server cores with AVX-512 IFMA, ECDH in the C implementation is 3.4 to 5.3 times as fast as in AWS-LC." It also says that the NSA's advisory "names curves other than these two, for ECDH and ECDSA, among the algorithms not approved in CNSA 2.0 or 1.0".
+
+Note 000001: "We cover published schemes and 35 fully worked-out designs, with specifications, proofs, Rust implementations and benchmarks, as well as lower bounds and open problems."
+
+Note 000014: "It covers 88 documents: 31 publications of NIST, 55 RFCs (CFRG's among them), SEC 1 and the part of X.690 that keys need."
+
+Note 000012: "This note is not a proposal for Zcash." "We try hashes and lattices at each job that curves do there, and then assemble the parts into twelve experimental ledgers, each starting from an empty chain."
+
+Note 000011: "Antoine Poinsot and nine collaborators have proposed a new kind of Bitcoin output. This note asks what it takes for the design's mechanisms to do what the authors intend." "An *ECC leaf* is for everyday use, with small signatures on the elliptic curve P-521. A *PQC leaf* is the backup. It uses SHRINCS, a post-quantum scheme built from SHA-256." "So as long as hybrids are permanent, the Tripwire is in effect optional." "The signers are written for experiments, are not constant-time and do not clear secrets." The note does not say whether the design answers the prospect of a quantum computer or the weakness of X4, and the page does not say either.
+
+Index note 000017: "Does public-key encryption need a hard problem with an algebraic trapdoor, or two secrets that commute? These notes show that it needs neither." Its cryptography page: "The results are theoretical, and many hold only in an ideal model or at very large sizes." Its encryption page: "Most of the resulting schemes are much too big to run." Its complexity page: "All four are also proved in Lean. So are the other notes, in full or for the most part, and the README in each `lean` folder says how far."
+
+Note 000139: "Kolmogorov is said to have conjectured that everything in P can be computed with a linear number of gates. The conjecture is false." The theorem is that for some c > 0 a problem in P needs more than n (log n)^c gates for all large n. "It holds for quantum circuits too, and it has been proved in Lean." "Daniel Weis and others observed that OpenAI's recent work on the exponent of matrix multiplication implies a bound of the same form for Boolean circuits on a different problem." "The proof here was found independently of that work." The index: "Being only slightly more than linear, the bound leaves P versus NP as open as ever."
+
+Note 000020: "We prove, assuming nothing, that some public-key encryption scheme is harder to break than to use." "The gap we get is far too small to protect anything. It is of interest because it can be proved." The index: "The gap grows much too slowly to protect anything, and it vanishes on a computer with random-access memory."
+
+Note 000095: "As far as exponents go, the lesson of this bound is that a table and Grover's search are the best use of any amount of memory, and that a quantum computer with little memory has no advantage whatsoever." The index: "For a hash of 256 bits, our bound falls well short of showing this."
+
+Note 000094, as the index puts it: "if its permutation is random, the sponge passes for a random hash up to 2^167 queries at the size of SHA3-256, against 2^171 for the known attack" (exponents written inline here).
+
+Note 000081: "Our protocol has Alice and Bob send one message each and work for time about n. We prove that if the hash is a random function, every quantum eavesdropper must query it about n² times."
+
+Note 000140: "We prove their conjecture in about four pages, and we bring the number of queries down from the T^6 of Huffstutler, Miloschewsky and Podder and of Bansal, Lovett and Sinha to T^5. Turturean has also recently proved that they are right, by the same main steps. Our proof was found independently. The proof and the simulation have been checked in Lean." (exponents written inline here). This is the dated note on Q12.
+
+Note 000220: "Berta, Fanizza and Fraser have announced such an inequality on only five systems, a stronger result; our proof was found independently of theirs."
+
+Labels. Both items are `preprint`: a company's own repository with papers, as X8 was. X9 is `quantum: false`, since post-quantum cryptography runs on ordinary computers, as X1 and X4 are. X10 is `quantum: true`, since a good part of it is about quantum circuits, queries and attackers.
+
+Confidence. Both are 0.6. Formal proofs and code are published, and Scott Aaronson took Anthropic's earlier Lean release seriously (Q11), but this release is hours old, nothing was built here, and only opening pages were read.
+
+Ratings, for the author to confirm. Neither item reaches any of James's steps. X9 is rated arguable on necessity: specialists write and verify such code already. X10 is rated necessary, as the other mathematical results by models are (X6, X8, Q12).
+
+Not given entries of their own: the individual theory notes stay inside X10, among them the four-sphere result of note 000142 (P9 has OpenAI's exotic four-spheres, a different result) and the algorithms of notes 000178 and 000182. The site's secp256k1 page was not touched; note 000011 bears on it, since the proposed Bitcoin design moves everyday signing to P-521.
