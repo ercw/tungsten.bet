@@ -769,3 +769,23 @@ Left off the page, from the same announcement. The GPU kernel results ("a team o
 Open threads from this addition. Outside reaction to both preprints, P20 above all, where string theorists disagree about de Sitter space. Any paper, numbers or partner report on the robot. Whether the processor core's files are released or the core is fabricated. A November post on OpenAI's science blog about Craig's earlier lattice work with GPT-6 Astra, which has no entry. And since openai.com now opens from here, the other entries that rest on press coverage of OpenAI posts can be re-read at the source.
 
 Still open from earlier sections. The list of 15 December stands. From 22 December: outside reaction to crypto-notes (X9, X10), the Delving Bitcoin proposal that note 000011 reviews, and whether anyone checks the circuit bound of note 000139. The page's chart runs to December 2026 and needs its months extended in build/template.html for January 2027.
+
+# Note of 23 December 2026: Anthropic's Claude Conjectures, read and left off
+
+The maintainer sent anthropic.com/conjectures. It is biology, so it has no entry and the page is unchanged.
+
+| Source | Read | Not read |
+|---|---|---|
+| anthropic.com/conjectures, "Introducing Claude Conjectures", published 17 Dec 2026 and updated 18 Dec | The whole text | |
+| The catalog, conjectures.claude.com | Nothing; the host is not on this environment's allowed list and was not tried | The several hundred conjectures and their evidence |
+| The preprint with Anthropic's own lab tests, biorxiv.org/content/10.64898/2026.12.17.774882v1 | Nothing; the host is not on this environment's allowed list and was not tried | The preprint |
+
+What it is. "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries. The agents analyzed publicly available genomics data, using existing techniques and new ones developed with our team." "We ran teams of thousands of Claude agents across publicly available data on genomes and protein structures." Several hundred are published as a catalog, with a grant program "providing up to $100 million in funding for scientists to pursue these conjectures". One method is called genome gazing: "We provide Claude with up to 64,000 letters of raw DNA from public databases and ask it to identify noteworthy patterns without using any specialist software."
+
+What is tested. "We use the term conjectures to mean statements that are supported by strong evidence, but that haven't been confirmed by experiment." "We've also begun testing some of the conjectures in our own lab. We have preliminary evidence supporting four of them", among them a family of RNA-guided enzymes that cut DNA, which Anthropic names FRIDGE. "Some will undoubtedly prove false; others may already be known to scientists."
+
+Why it is left off. James, 2 June 2025, in the exchange shown on the page: "But I was definitely thinking of physical things that are along (or closely related to) the critical path of quantum, not e.g. some ACTG pattern hacking that results in some new pharma research paper." Reading patterns out of raw DNA is the thing he named. The earlier biology results were left off on the same ground (vault particles, AlphaGenome 2, protein design with GPT-6).
+
+If the author wants it on the page all the same: it would be one item, `company-reported`, opening "Not verified here:". On Anthropic's four lab tests it would reach step 1 and raise that count from 17 to 18, with a result James excluded in advance.
+
+Its bearing on the bet is by analogy only. It shows a method: many agents search public data, propose candidates by the thousand, and a lab tests the best. The page's M5 (Lila) and M19 are the nearest things to that in materials.
