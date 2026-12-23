@@ -527,6 +527,18 @@ still many ways you could win though, not a bad bet!</span></li>
         </dl>
       </div>
       <div class="box dbl">
+        <span class="box-t">peter-progress.txt</span><span class="box-t r">measured on these terms</span>
+        <dl class="kv terms">
+          <dt>Peter</dt><dd>12 Dec, before any of it: <q>I&#x27;ll grant the exponent. I just don&#x27;t think exponents break keys.</q> <a class="x" href="https://x.com/PeterRizun/status/2131799043940704672" target="_blank" rel="noopener">[x.com]</a></dd>
+          <dt>so far</dt><dd>Every result since the bet (see “Since the bet” above) lowers the exponent: the constant of an L[1/2] attack went from √12 to 2 in two days. None comes with code that recovers a key faster than Pollard&#x27;s rho at a size anyone can run, which is what Peter&#x27;s terms count.</dd>
+          <dt>route (a)</dt><dd>A public solve on secp192k1: none attempted. With c = 2 the formula&#x27;s leading term at 192 bits is about 2<sup>73.6</sup>, but the hidden costs come on top, and Sanso puts his algorithm&#x27;s crossover with Pollard&#x27;s rho at about 2,104 bits, so at 192 bits rho, about 2<sup>94.5</sup> on Peter&#x27;s page, is still the cheaper attack.</dd>
+          <dt>route (b)</dt><dd>Code that cracks three smaller curves, the largest at least 112 bits, faster than rho: none. The only public code found runs these methods on toy curves (Sussman&#x27;s Python prototypes, over fields as small as 211 and 277 elements). By the authors&#x27; own estimates rho stays faster far above 112 bits: up to about 418-bit fields for Zhang&#x27;s bound (daedalus&#x27;s check) and about 2,104 bits for Sanso&#x27;s group.</dd>
+          <dt>limits</dt><dd>Per key at most 2<sup>90</sup> operations: the lowest full cost anyone has stated at 256 bits is Sanso&#x27;s 2<sup>391</sup>. His memory figure, 2<sup>53</sup>, would fit Peter&#x27;s storage limit. Setup: no figure given by anyone.</dd>
+          <dt>as of</dt><dd>23 Dec 2026, on Peter&#x27;s terms nothing has moved toward either of Eric&#x27;s routes. The stake (cube or $1,000) and the arbiter were still open on 12 Dec; no later post was checked.</dd>
+        </dl>
+        <p class="b-note dim">The results themselves, with sources, are under <a href="#progress-h">Since the bet</a>.</p>
+      </div>
+      <div class="box dbl">
         <span class="box-t">the two pages</span><span class="box-t r">set as text</span>
         <div class="doc" id="page-1">
           <h3>Bet terms: secp256k1</h3>

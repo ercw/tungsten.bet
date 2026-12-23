@@ -85,7 +85,7 @@ def open_rows(o):
     """Every quoted row on an open-bet page: (where, row)."""
     for x in o["terms"] + o["log"]:
         yield "bet", x
-    for x in o.get("side", {}).get("standing", []) + o.get("side", {}).get("log", []):
+    for x in o.get("side", {}).get("standing", []) + o.get("side", {}).get("progress", []) + o.get("side", {}).get("log", []):
         yield "side", x
     for x in o.get("asked", {}).get("log", []):
         yield "asked", x

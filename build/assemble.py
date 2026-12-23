@@ -467,6 +467,16 @@ def build_open_pages(bets, cubes, opens, posts):
         side = o.get("side")
         if side:
             doc = dict(side["doc"], dir=o["route"])
+            side_progress = ""
+            if side.get("progress"):
+                side_progress = f"""      <div class="box dbl">
+        <span class="box-t">{H.escape(side["id"])}-progress.txt</span><span class="box-t r">measured on these terms</span>
+        <dl class="kv terms">
+{chr(10).join("  " + rich_term_row(t, posts) for t in side["progress"])}
+        </dl>
+        <p class="b-note dim">The results themselves, with sources, are under <a href="#progress-h">Since the bet</a>.</p>
+      </div>
+"""
             more.append(f"""  <section aria-labelledby="{H.escape(side["id"])}-h">
     <h2 class="rule-h" id="{H.escape(side["id"])}-h"><span>{H.escape(side["title"])}</span><span class="fill" aria-hidden="true"></span></h2>
     <p class="sub">{H.escape(side["intro"])}</p>
@@ -477,7 +487,7 @@ def build_open_pages(bets, cubes, opens, posts):
 {chr(10).join("  " + rich_term_row(t, posts) for t in side["standing"])}
         </dl>
       </div>
-      <div class="box dbl">
+{side_progress}      <div class="box dbl">
         <span class="box-t">the two pages</span><span class="box-t r">set as text</span>
 {doc_html(doc, posts)}
       </div>
