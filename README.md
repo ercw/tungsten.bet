@@ -24,7 +24,7 @@ build/template.html  the James page template; build/root.html the front page tem
 build/cube.html      the cube page template; build/cube.js the ASCII cube every page draws
 build/bet.html       the open-bet page template
 build/assemble.py    builds deploy/ from data/ and build/
-build/published/     a page published by hand ahead of its data; shipped as it is until that data changes
+build/published/     (only when needed) a page published by hand ahead of its data, shipped as it is until that data changes; empty now
 deploy/              what Vercel serves: index.html, jamesob.html, secp256k1.html, ziggamon.html, the five cube pages, img/, vercel.json
 tests/               check_static.py (data, built pages, page rules); check_revision.py (PR rules)
 SOURCES.md           the primary-source passages behind the corrections on the James page
