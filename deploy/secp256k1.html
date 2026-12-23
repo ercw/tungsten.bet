@@ -269,6 +269,33 @@ h1 {
 #cube { width: 260px; height: 260px; filter: blur(1.6px); opacity: 0.85; }
 .cube-cap::after { content: "_"; animation: blink 1.1s steps(1) infinite; }
 .stack { display: grid; gap: 30px; }
+/* Since the bet: the leading term of each attack against the 90-bit line */
+.bits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; }
+.bits li { display: grid; grid-template-columns: 11ch 31ch minmax(8ch, 1fr) 19ch; gap: 0 1.4ch; align-items: center; }
+.bits .b-when { color: var(--dim); white-space: nowrap; }
+.bits .b-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bits .b-track { position: relative; height: 14px; border-left: 1px solid var(--rule); }
+.bits .b-track::before, .bits .b-track::after { content: ""; position: absolute; top: -4px; bottom: -4px; width: 0; }
+.bits .b-track::before { left: var(--l90); border-left: 2px solid var(--hot); z-index: 1; }
+.bits .b-track::after { left: var(--l128); border-left: 1px dashed var(--ink-2); }
+.bits .b-bar { position: absolute; left: 0; top: 2px; bottom: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 8px); opacity: 0.85; }
+.bits li.rho .b-bar { background: repeating-linear-gradient(90deg, var(--dim) 0 6px, transparent 6px 8px); }
+.bits li.hot .b-bar { background: repeating-linear-gradient(90deg, var(--hot) 0 6px, transparent 6px 8px); opacity: 1; }
+.bits li.hot .b-val { color: var(--hot); font-weight: 700; }
+.bits .b-val { white-space: nowrap; }
+.bits .b-val sup, .steps sup, .before sup, .b-note sup, .sub sup { font-size: 0.72em; line-height: 0; }
+.bits li.axis { margin-top: -2px; font-size: 11px; color: var(--dim); }
+.bits .b-ticks { position: relative; height: 1.4em; }
+.bits .b-ticks span { position: absolute; transform: translateX(-50%); }
+.bits .b-ticks span:first-child { transform: none; }
+.bits .b-ticks span:last-child { transform: translateX(-100%); }
+.b-note { font-size: 12px; line-height: 1.45; margin: 12px 0 0; max-width: 80ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.steps .step + .step { border-top: 1px dashed var(--rule); padding-top: 18px; }
+.steps h3 { margin: 0; font: inherit; font-weight: 700; }
+.steps .kv { margin-top: 8px; }
+.log.before li { grid-template-columns: 12ch minmax(0, 1fr); }
+
 /* A document someone posted as pictures, set as text: the page's own type, the document's own order. */
 .doc { display: grid; gap: 9px; max-width: 84ch; margin-top: 4px; }
 .doc + .doc { margin-top: 18px; border-top: 1px dashed var(--rule); padding-top: 18px; }
@@ -296,6 +323,12 @@ h1 {
 .pages figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); max-width: 70ch; }
 .sublog { margin-top: 20px; border-top: 1px dashed var(--rule); padding-top: 14px; }
 @media (max-width: 720px) {
+  .bits li { grid-template-columns: minmax(0, 1fr) 17ch; gap: 2px 1ch; }
+  .bits .b-when { display: none; }
+  .bits .b-name { grid-column: 1 / -1; }
+  .bits li.axis .b-ticks { grid-column: 1; }
+  .bits li.axis > span:first-child, .bits li.axis > span:nth-child(2) { display: none; }
+  .log.before li { grid-template-columns: minmax(0, 1fr); }
   .terms { grid-template-columns: minmax(0, 1fr); }
   .log.wide li, .log.wide li.sys { grid-template-columns: minmax(0, 1fr); }
   .log.wide li.sys .msg { grid-column: 1; }
@@ -349,6 +382,93 @@ h1 {
         <dt>deadline</dt><dd>The offer says “within 2 yrs” and was posted on 10 Dec 2026 at 23:14 UTC, so 10 Dec 2028. Peter&#x27;s terms, below, give the same date.</dd>
         <dt>test</dt><dd>None is written for this bet. The offer does not say how effective security is measured or who decides, and no arbiter is named. Eric&#x27;s reading is the one he gave Gwart: a cube-root or cube-root-adjacent attack “being revealed to exist” inside the two years. Peter&#x27;s terms, below, ask for more: a real solve or public code, within limits on time, setup and storage. They were written for Peter&#x27;s bet, and neither Eric nor Gwart has said they apply here.</dd>
       </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="progress-h">
+    <h2 class="rule-h" id="progress-h"><span>Since the bet</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">What has been published on attacks against secp256k1 without a quantum computer since Eric made the offer. The new results are L[1/2] algorithms: their cost is written L[1/2, c], and the smaller the constant c, the faster the attack. For a 256-bit curve the formula&#x27;s leading term comes to about 43.7 × c bits, so c has to fall below about 2.06 for that term alone to be at or under 90 bits. The formula leaves out a factor that does not grow as fast, the hidden cost, and at 256 bits that factor is the larger part.</p>
+    <div class="stack">
+      <div class="box dbl">
+        <span class="box-t">progress.txt</span><span class="box-t r">as of 23 Dec 2026</span>
+        <dl class="kv terms">
+          <dt>best attack</dt><dd>Pollard&#x27;s rho, about 2<sup>128</sup> operations, is still the cheapest known way to recover a secp256k1 key once every cost is counted. Nobody has published a method that is cheaper at 256 bits.</dd>
+          <dt>constant</dt><dd>In two days the published constant went from √12 to √6 to 2. With c = 2 the leading term at 256 bits is 2<sup>87.5</sup>, under the bet&#x27;s 90 bits for the first time.</dd>
+          <dt>hidden cost</dt><dd>Antonio Sanso puts the hidden factor of his group&#x27;s L[1/2, 2] algorithm at 2<sup>304</sup>, for a total of 2<sup>391</sup> operations on a 256-bit curve, and its crossover with Pollard&#x27;s rho at about 2,104 bits. He says there may be considerable room for improvement.</dd>
+          <dt>checked</dt><dd>None of it is peer-reviewed. Zhang&#x27;s and Kiltz&#x27;s papers say no part has been checked and understood by a human. The Ethereum Foundation group&#x27;s algorithm is not public.</dd>
+          <dt>the test</dt><dd>Still unwritten for this bet (see the terms above). On Peter Rizun&#x27;s terms Eric would need code that breaks a 112-bit curve faster than Pollard&#x27;s rho. No one has shown that.</dd>
+        </dl>
+      </div>
+      <div class="box dbl">
+        <span class="box-t">bits.txt</span><span class="box-t r">secp256k1 · 256 bits</span>
+        <ol class="bits" style="--l90:27.08%;--l128:66.67%">
+        <li class="rho"><span class="b-when">today</span><span class="b-name">Pollard&#x27;s rho, generic</span><span class="b-track"><span class="b-bar" style="width:66.67%"></span></span><span class="b-val">2<sup>128</sup> <span class="dim">· in full</span></span></li>
+        <li class=""><span class="b-when">15 Dec 2026</span><span class="b-name">Zhang · L[1/2, √12]</span><span class="b-track"><span class="b-bar" style="width:91.14%"></span></span><span class="b-val">2<sup>151.5</sup></span></li>
+        <li class=""><span class="b-when">16 Dec 2026</span><span class="b-name">Miller; Chai, Fan · L[1/2, √6]</span><span class="b-track"><span class="b-bar" style="width:44.92%"></span></span><span class="b-val">2<sup>107.1</sup> <span class="dim">· 2<sup>507</sup> in full</span></span></li>
+        <li class="hot"><span class="b-when">16 Dec 2026</span><span class="b-name">Kiltz · L[1/2, 2]</span><span class="b-track"><span class="b-bar" style="width:24.45%"></span></span><span class="b-val">2<sup>87.5</sup></span></li>
+        <li class="hot"><span class="b-when">17 Dec 2026</span><span class="b-name">Sanso&#x27;s group · L[1/2, 2]</span><span class="b-track"><span class="b-bar" style="width:24.45%"></span></span><span class="b-val">2<sup>87.5</sup> <span class="dim">· 2<sup>391</sup> in full</span></span></li>
+        <li class="axis" aria-hidden="true"><span></span><span></span><span class="b-ticks"><span style="left:0.00%">64</span><span style="left:27.08%">90</span><span style="left:66.67%">128</span><span style="left:100.00%">160</span></span><span class="dim">bits</span></li>
+        </ol>
+        <p class="b-note dim">Leading term of each attack at 256 bits, in bits. The hidden cost is not drawn; where a source gives the full cost it is on the right. Rho&#x27;s 2<sup>128</sup> is its full cost. The red line is the bet's 90 bits; the dashed line is Pollard's rho.</p>
+      </div>
+      <div class="box dbl">
+        <span class="box-t">#results</span><span class="box-t r">oldest first</span>
+        <ol class="steps">
+        <li class="step">
+          <h3><span class="dim">15 Dec 2026</span> Kaiyi Zhang (Tsinghua), with OpenAI Codex</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, √12]</b> on all elliptic curves</dd>
+            <dt>claim</dt><dd>A deterministic classical algorithm for elliptic-curve discrete logarithms in L[1/2, √12], which the paper calls, to its authors&#x27; knowledge, the first publicly described classical approach to an L[1/2] bound for the general problem.</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>151.5</sup>. Full cost: not given in the paper; Paul Miller: “a bare 2<sup>151</sup>” for secp256k1</dd>
+            <dt>status</dt><dd>preprint; the paper says it is primarily AI-generated and that no part has been both checked and understood by a human</dd>
+            <dt>caveat</dt><dd class="cav">The √12 bound rests on a mathematical argument awaiting review. The Lean 4 proof that accompanies it is for a different algorithm with an unspecified constant c. An independent check by daedalus finds the bound gives about 2<sup>157.8</sup> steps on a 256-bit field, against 2<sup>127.8</sup> for Pollard&#x27;s rho, which stays better up to about 418-bit fields.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.02490v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.02490v1, 15 Dec)]</a> <a class="x" href="https://github.com/kzoacn/math" target="_blank" rel="noopener">[repository and Lean proofs]</a> <a class="x" href="https://github.com/daedalus/kzoacn-math-verification" target="_blank" rel="noopener">[daedalus&#x27;s check]</a></dd>
+          </dl>
+        </li>
+        <li class="step">
+          <h3><span class="dim">16 Dec 2026</span> Paul Miller; Raullen Chai and Xinxin Fan; Panu Horsmalahti</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, √6]</b> on curves with j = 0 or 1728, which include secp256k1</dd>
+            <dt>claim</dt><dd>secp256k1&#x27;s extra symmetry (the endomorphism behind the GLV speed-up) lowers Zhang&#x27;s constant from √12 to √6 on curves of its kind. Miller posted it at 00:28 UTC; Chai and Fan wrote it up the same day; Horsmalahti proposed it as an issue on Zhang&#x27;s repository and claims no priority.</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>107.1</sup>. Full cost: Miller: “Practically still 127 bits (2<sup>107</sup> leading + 2<sup>400</sup> hidden work)”. Chai and Fan: about 2<sup>1</sup>,489.6 in full, never below 2<sup>570.7</sup> with their lattice solver</dd>
+            <dt>status</dt><dd>posts and repositories; not reviewed</dd>
+            <dt>caveat</dt><dd class="cav">Chai and Fan&#x27;s note is titled “… and Why Bitcoin Is Still 100% Safe”. Horsmalahti&#x27;s version is conditional on the other costs of Zhang&#x27;s paper carrying over, and he says it is not a practical attack on secp256k1.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://x.com/paulmillr/status/2132996184528531848" target="_blank" rel="noopener">[Miller, 16 Dec]</a> <a class="x" href="https://github.com/raullenchai/open-research/tree/main/secp256k1-lhalf" target="_blank" rel="noopener">[Chai and Fan]</a> <a class="x" href="https://github.com/kzoacn/math/issues/5" target="_blank" rel="noopener">[Horsmalahti, issue #5]</a></dd>
+          </dl>
+        </li>
+        <li class="step">
+          <h3><span class="dim">16 Dec 2026</span> Eike Kiltz, with OpenAI Codex 6.3</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, 2]</b> on all elliptic curves</dd>
+            <dt>claim</dt><dd>Discrete logarithms on arbitrary elliptic curves in L[1/2, 2], improving Zhang&#x27;s √12. The deterministic version needs the factorization of the group order; a Las Vegas version gets the same time in expectation.</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: not given; the abstract says large hidden constants currently make it impractical for P-256 and secp256k1</dd>
+            <dt>status</dt><dd>preprint; declared primarily AI-generated, with no part checked and understood by a human</dd>
+            <dt>caveat</dt><dd class="cav">Sanso writes that Kiltz reached the same bound with extensive use of Astra; Kiltz&#x27;s own page names OpenAI Codex 6.3.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.03048v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.03048v1, 16 Dec)]</a></dd>
+          </dl>
+        </li>
+        <li class="step">
+          <h3><span class="dim">17 Dec 2026</span> Antonio Sanso and a group of elliptic-curve cryptanalysts working with unreleased frontier models (Ethereum Foundation)</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, 2]</b> on a 256-bit curve, in his estimate</dd>
+            <dt>claim</dt><dd>The group had its own algorithm; an idea in Zhang&#x27;s paper resolved a step it was stuck on, bringing it down to L[1/2, 2]. Sanso calls it “still galactic”.</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: 2^(304 + 87) = 2<sup>391</sup> operations and 2<sup>53</sup> memory, “for now”; crossover with Pollard&#x27;s rho at about 2,104 bits</dd>
+            <dt>status</dt><dd>a post; the algorithm is not public, and Sanso says a Lean 4 statement will follow</dd>
+            <dt>caveat</dt><dd class="cav">The day before, Justin Drake told a webinar that a team of seven experts had a much more devastating attack, not yet released, and that institutions holding over a billion dollars should move funds relatively soon. That is known here only from Unchained&#x27;s report, which says neither account can be checked.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://x.com/asanso/status/2133564920021020885" target="_blank" rel="noopener">[Sanso, 17 Dec]</a> <a class="x" href="https://unchainedcrypto.com/justin-drake-says-ethereum-foundation-team-has-an-unreleased-elliptic-curve-attack/" target="_blank" rel="noopener">[Unchained on Drake and Sanso, 17 Dec]</a></dd>
+          </dl>
+        </li>
+        </ol>
+      </div>
+      <div class="box">
+        <span class="box-t">before the bet</span><span class="box-t r">before 10 Dec 2026</span>
+        <p class="b-note dim">What was public when Eric made the offer on 10 December.</p>
+        <ol class="log before">
+        <li><span class="ts">24 Nov 2026</span><span class="msg">Cryptology ePrint 2026/3020 (Liu, Zhang and Ren), then 2026/3187 (Akshima, Bacho and Huang): classical algorithms that beat Pollard&#x27;s rho in the limit, resting on a tensor construction credited to OpenAI&#x27;s model, with no effect at real key sizes. Item X7 on the James page. <a class="x" href="https://eprint.iacr.org/2026/3187" target="_blank" rel="noopener">[2026/3187]</a> <a class="x" href="/jamesob#item-X7">[X7]</a></span></li>
+        <li><span class="ts">3 Dec 2026</span><span class="msg">Justin Drake: “secp256k1 can no longer be considered unconditionally safe”. He calls his figures speculative best guesses and says the attack&#x27;s runtime is not public: “It could be a 2^{n/3} attack, a weak L_{1/2} subexponential attack, or something else entirely”, and a 2^{n/3} attack “could degrade security to ~85 bits”. <a class="x" href="https://x.com/drakefjustin/status/2128545577956782355" target="_blank" rel="noopener">[Drake, 3 Dec]</a></span></li>
+        <li><span class="ts">5 Dec 2026</span><span class="msg">Anthropic and OpenAI say their unreleased models found weaknesses in cryptography that protects the internet, without saying which or by how much. Item X4 on the James page. <a class="x" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">[the statement]</a> <a class="x" href="/jamesob#item-X4">[X4]</a></span></li>
+        </ol>
+      </div>
     </div>
   </section>
 

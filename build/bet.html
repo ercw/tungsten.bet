@@ -31,6 +31,33 @@
 #cube { width: 260px; height: 260px; filter: blur(1.6px); opacity: 0.85; }
 .cube-cap::after { content: "_"; animation: blink 1.1s steps(1) infinite; }
 .stack { display: grid; gap: 30px; }
+/* Since the bet: the leading term of each attack against the 90-bit line */
+.bits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; }
+.bits li { display: grid; grid-template-columns: 11ch 31ch minmax(8ch, 1fr) 19ch; gap: 0 1.4ch; align-items: center; }
+.bits .b-when { color: var(--dim); white-space: nowrap; }
+.bits .b-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bits .b-track { position: relative; height: 14px; border-left: 1px solid var(--rule); }
+.bits .b-track::before, .bits .b-track::after { content: ""; position: absolute; top: -4px; bottom: -4px; width: 0; }
+.bits .b-track::before { left: var(--l90); border-left: 2px solid var(--hot); z-index: 1; }
+.bits .b-track::after { left: var(--l128); border-left: 1px dashed var(--ink-2); }
+.bits .b-bar { position: absolute; left: 0; top: 2px; bottom: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 8px); opacity: 0.85; }
+.bits li.rho .b-bar { background: repeating-linear-gradient(90deg, var(--dim) 0 6px, transparent 6px 8px); }
+.bits li.hot .b-bar { background: repeating-linear-gradient(90deg, var(--hot) 0 6px, transparent 6px 8px); opacity: 1; }
+.bits li.hot .b-val { color: var(--hot); font-weight: 700; }
+.bits .b-val { white-space: nowrap; }
+.bits .b-val sup, .steps sup, .before sup, .b-note sup, .sub sup { font-size: 0.72em; line-height: 0; }
+.bits li.axis { margin-top: -2px; font-size: 11px; color: var(--dim); }
+.bits .b-ticks { position: relative; height: 1.4em; }
+.bits .b-ticks span { position: absolute; transform: translateX(-50%); }
+.bits .b-ticks span:first-child { transform: none; }
+.bits .b-ticks span:last-child { transform: translateX(-100%); }
+.b-note { font-size: 12px; line-height: 1.45; margin: 12px 0 0; max-width: 80ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.steps .step + .step { border-top: 1px dashed var(--rule); padding-top: 18px; }
+.steps h3 { margin: 0; font: inherit; font-weight: 700; }
+.steps .kv { margin-top: 8px; }
+.log.before li { grid-template-columns: 12ch minmax(0, 1fr); }
+
 /* A document someone posted as pictures, set as text: the page's own type, the document's own order. */
 .doc { display: grid; gap: 9px; max-width: 84ch; margin-top: 4px; }
 .doc + .doc { margin-top: 18px; border-top: 1px dashed var(--rule); padding-top: 18px; }
@@ -58,6 +85,12 @@
 .pages figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); max-width: 70ch; }
 .sublog { margin-top: 20px; border-top: 1px dashed var(--rule); padding-top: 14px; }
 @media (max-width: 720px) {
+  .bits li { grid-template-columns: minmax(0, 1fr) 17ch; gap: 2px 1ch; }
+  .bits .b-when { display: none; }
+  .bits .b-name { grid-column: 1 / -1; }
+  .bits li.axis .b-ticks { grid-column: 1; }
+  .bits li.axis > span:first-child, .bits li.axis > span:nth-child(2) { display: none; }
+  .log.before li { grid-template-columns: minmax(0, 1fr); }
   .terms { grid-template-columns: minmax(0, 1fr); }
   .log.wide li, .log.wide li.sys { grid-template-columns: minmax(0, 1fr); }
   .log.wide li.sys .msg { grid-column: 1; }
@@ -105,6 +138,8 @@
       </dl>
     </div>
   </section>
+
+/*PROGRESS*/
 
   <section aria-labelledby="log-h">
     <h2 class="rule-h" id="log-h"><span>The thread</span><span class="fill" aria-hidden="true"></span></h2>

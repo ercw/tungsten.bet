@@ -789,3 +789,22 @@ Why it is left off. James, 2 June 2025, in the exchange shown on the page: "But 
 If the author wants it on the page all the same: it would be one item, `company-reported`, opening "Not verified here:". On Anthropic's four lab tests it would reach step 1 and raise that count from 17 to 18, with a result James excluded in advance.
 
 Its bearing on the bet is by analogy only. It shows a method: many agents search public data, propose candidates by the thousand, and a lab tests the best. The page's M5 (Lila) and M19 are the nearest things to that in materials.
+
+# Addition of 23 December 2026: the secp256k1 page tracks the attacks published since the bet
+
+The Gwart page (tungsten.bet/secp256k1, data in `data/open.json` under `progress`) gets a section "Since the bet": where things stand, a chart of the leading term of each published L[1/2] attack at 256 bits against the bet's 90 bits, each result with its claim, cost, status, caveat and sources, and what was public before 10 December. The leading term is computed in `build/assemble.py` as c · √(ln q · ln ln q) / ln 2 at q = 2^256, about 43.7 × c bits, with the o(1) dropped: √12 gives 151.5 (Miller: "a bare 2^151"), √6 gives 107.1 (Miller: "2^107 leading"), 2 gives 87.5 (Sanso: "2^(304 + 87)").
+
+| Source | Read | Not read |
+|---|---|---|
+| hexagonmath.org/2612.02490v1 (Kaiyi Zhang, v1 15 Dec 2026) | The HTML page: abstract, provenance, author comments | The PDF (served compressed, not readable here), so no page of the body |
+| github.com/kzoacn/math, README and issue #5 | The README's table and review note; issue #5 and its replies to 18 Dec | The Lean releases; nothing was built |
+| hexagonmath.org/2612.03048v1 (Eike Kiltz, v1 16 Dec 2026) | The HTML page: abstract, provenance, references | The PDF |
+| github.com/raullenchai/open-research, folder secp256k1-lhalf (Chai and Fan, 16 Dec) | The README | The paper PDF; the verification script was not run |
+| github.com/panuhorsmalahti/ecdlp-cm-lhalf-improvements | The README | NOTE.md |
+| github.com/daedalus/kzoacn-math-verification | The README | The scripts |
+| x.com/paulmillr/status/2132996184528531848 (16 Dec 00:28 UTC) | The post, through api.fxtwitter.com | |
+| x.com/asanso/status/2133564920021020885 (17 Dec 14:08 UTC) | The post, through api.fxtwitter.com | The algorithm, which is not public |
+| x.com/drakefjustin/status/2128545577956782355 (3 Dec 17:43 UTC) | The post, through api.fxtwitter.com | |
+| unchainedcrypto.com, 17 Dec, on Drake's webinar of 16 Dec | The article | The webinar itself (youtube.com/watch?v=wou8PLzIN0M) |
+
+Not settled: Sanso writes that Kiltz reached L[1/2, 2] "with extensive use of Astra"; Kiltz's Hexagon page declares OpenAI Codex 6.3. Both are given on the page. No post by Drake after 3 December was found; his remarks of 16 December are from Unchained's report only. Searched Hexagon for a second Kiltz paper and found only 2612.03048 on his contributor page.

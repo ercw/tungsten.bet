@@ -102,7 +102,7 @@
     "claim_url": "https://x.com/ercwl/status/2131165799301906595",
     "stake": "a 1.5-inch tungsten cube",
     "page": "/secp256k1",
-    "blurb": "Eric bet that 256-bit ECDSA keys, the kind Bitcoin uses, will be down to 90 bits of effective security or less by December 2028. Gwart took the other side. The page has the thread, the people who asked to join, and the two pages of terms Peter Rizun wrote for the same bet. Eric put $1,000 on those terms instead of a cube.",
+    "blurb": "Eric bet that 256-bit ECDSA keys, the kind Bitcoin uses, will be down to 90 bits of effective security or less by December 2028. Gwart took the other side. The page tracks the attacks published since: in a week the L[1/2] constant went from √12 to 2, which puts the formula's leading term at 2^87.5 bits, though the hidden costs keep every real attack above Pollard's rho. It also has the thread, the people who asked to join, and the two pages of terms Peter Rizun wrote for the same bet. Eric put $1,000 on those terms instead of a cube.",
     "note": "The quote is Eric's offer, 10 Dec 2026. Gwart, 13 minutes later: “Sure I’ll take this”. Eric, 12 Dec: “fine @GwartyGwart you’re on”. Gwart: “Anyways, deal 🤝”. The offer says “within 2 yrs”, which from 10 Dec 2026 is 10 Dec 2028.",
     "sources": [
       {"label": "Eric's offer, 10 Dec 2026", "url": "https://x.com/ercwl/status/2131165799301906595"},

@@ -26,7 +26,7 @@ The templates hold everything else:
 """
 import hashlib
 import html as H
-import json, pathlib, re, sys
+import json, math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA, BUILD, DEPLOY = ROOT / "data", ROOT / "build", ROOT / "deploy"
@@ -372,6 +372,88 @@ def doc_html(doc, posts):
     return "\n".join(out)
 
 
+BITS_PER_C = math.sqrt(256 * math.log(2) * math.log(256 * math.log(2))) / math.log(2)  # log2 of L_q[1/2, c] at q = 2^256, per unit of c
+LO, HI = 64, 160  # the bits the chart spans
+
+
+def leading_bits(c):
+    """The leading term of L_q[1/2, c] = exp((c + o(1)) sqrt(ln q ln ln q)) at q = 2^256, in bits, with the o(1) dropped."""
+    return c * BITS_PER_C
+
+
+def src_links(sources):
+    return " ".join(f'<a class="x" href="{H.escape(s["url"])}"{"" if s["url"].startswith("/") else " target=\"_blank\" rel=\"noopener\""}>[{H.escape(s["label"])}]</a>'
+                    for s in sources)
+
+
+def bar_row(when, name, bits, cls="", note=""):
+    pct = lambda b: f"{(min(max(b, LO), HI) - LO) / (HI - LO) * 100:.2f}%"
+    return (f'        <li class="{cls}"><span class="b-when">{H.escape(when)}</span><span class="b-name">{rich(name)}</span>'
+            f'<span class="b-track"><span class="b-bar" style="width:{pct(bits)}"></span></span>'
+            f'<span class="b-val">2<sup>{bits:.{0 if bits == int(bits) else 1}f}</sup>{note}</span></li>')
+
+
+def progress_html(pr):
+    """Since the bet: where it stands, the leading term of each published attack against the 90-bit line, then each result in full."""
+    pct = lambda b: f"{(b - LO) / (HI - LO) * 100:.2f}%"
+    standing = "\n".join(f'          <dt>{H.escape(t["k"])}</dt><dd>{rich(t["text"])}</dd>' for t in pr["standing"])
+    rows = [bar_row("today", "Pollard's rho, generic", 128, "rho", ' <span class="dim">· in full</span>')]
+    for st in pr["steps"]:
+        rows.append(bar_row(day(st["date"]), f'{st["name"]} · L[1/2, {st["c"]}]', leading_bits(st["cv"]), "hot" if leading_bits(st["cv"]) <= 90 else "",
+                            f' <span class="dim">· {rich(st["full_short"])}</span>' if st.get("full_short") else ""))
+    axis = "".join(f'<span style="left:{pct(b)}">{b}</span>' for b in (64, 90, 128, 160))
+    rows.append(f'        <li class="axis" aria-hidden="true"><span></span><span></span><span class="b-ticks">{axis}</span><span class="dim">bits</span></li>')
+    chart = f"""      <div class="box dbl">
+        <span class="box-t">bits.txt</span><span class="box-t r">secp256k1 · 256 bits</span>
+        <ol class="bits" style="--l90:{pct(90)};--l128:{pct(128)}">
+{chr(10).join(rows)}
+        </ol>
+        <p class="b-note dim">{rich(pr["chart_note"])} The red line is the bet's 90 bits; the dashed line is Pollard's rho.</p>
+      </div>"""
+    items = []
+    for st in pr["steps"]:
+        b = leading_bits(st["cv"])
+        items.append(f"""        <li class="step">
+          <h3><span class="dim">{day(st["date"])}</span> {H.escape(st["who"])}</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, {H.escape(st["c"])}]</b> on {H.escape(st["curves"])}</dd>
+            <dt>claim</dt><dd>{rich(st["claim"])}</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>{b:.1f}</sup>{' <b class="hot">· under 90</b>' if b <= 90 else ""}. Full cost: {rich(st["full"])}</dd>
+            <dt>status</dt><dd>{rich(st["verification"])}</dd>
+            <dt>caveat</dt><dd class="cav">{rich(st["caveat"])}</dd>
+            <dt>sources</dt><dd>{src_links(st["sources"])}</dd>
+          </dl>
+        </li>""")
+    bf = pr["before"]
+    before = "\n".join(f'        <li><span class="ts">{day(r["date"])}</span><span class="msg">{rich(r["text"])} {src_links(r["sources"])}</span></li>' for r in bf["rows"])
+    return f"""  <section aria-labelledby="progress-h">
+    <h2 class="rule-h" id="progress-h"><span>{H.escape(pr["title"])}</span><span class="fill" aria-hidden="true"></span></h2>
+    <p class="sub">{rich(pr["intro"])}</p>
+    <div class="stack">
+      <div class="box dbl">
+        <span class="box-t">progress.txt</span><span class="box-t r">as of {day(pr["as_of"])}</span>
+        <dl class="kv terms">
+{standing}
+        </dl>
+      </div>
+{chart}
+      <div class="box dbl">
+        <span class="box-t">#results</span><span class="box-t r">oldest first</span>
+        <ol class="steps">
+{chr(10).join(items)}
+        </ol>
+      </div>
+      <div class="box">
+        <span class="box-t">{H.escape(bf["title"].lower())}</span><span class="box-t r">before 10 Dec 2026</span>
+        <p class="b-note dim">{rich(bf["intro"])}</p>
+        <ol class="log before">
+{before}
+        </ol>
+      </div>
+    </div>
+  </section>"""
+
+
 def build_open_pages(bets, cubes, opens, posts):
     """One page per open bet that is a thread, at tungsten.bet/<route>: the terms, the thread, and whatever was
     written beside it (terms someone else proposed, the people who asked to join)."""
@@ -431,6 +513,7 @@ def build_open_pages(bets, cubes, opens, posts):
             "/*TERMS*/": "\n".join(rich_term_row(t, posts) for t in o["terms"]),
             "/*LOG*/": "\n".join(rich_log_row(e, posts) for e in o["log"]),
             "/*MORE*/": "\n\n".join(more),
+            "/*PROGRESS*/": progress_html(o["progress"]) if o.get("progress") else "",
             "/*NAV*/": collection_nav(bets, cubes, b["id"]),
             "/*ASOF*/": day(o["as_of"]),
             "/*TURN*/": f'{0.4 + (order.index(b["id"]) + 1) * 1.37:.2f}',

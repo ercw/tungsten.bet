@@ -143,6 +143,84 @@
         {"post": "2131194459417346179"},
         {"sys": "no reply from Eric to these three", "detail": "what he told Gwart on 12 Dec is the nearest he came"}
       ]
+    },
+    "progress": {
+      "title": "Since the bet",
+      "as_of": "2026-12-23",
+      "intro": "What has been published on attacks against secp256k1 without a quantum computer since Eric made the offer. The new results are L[1/2] algorithms: their cost is written L[1/2, c], and the smaller the constant c, the faster the attack. For a 256-bit curve the formula's leading term comes to about 43.7 × c bits, so c has to fall below about 2.06 for that term alone to be at or under 90 bits. The formula leaves out a factor that does not grow as fast, the hidden cost, and at 256 bits that factor is the larger part.",
+      "standing": [
+        {"k": "best attack", "text": "Pollard's rho, about 2^128 operations, is still the cheapest known way to recover a secp256k1 key once every cost is counted. Nobody has published a method that is cheaper at 256 bits."},
+        {"k": "constant", "text": "In two days the published constant went from √12 to √6 to 2. With c = 2 the leading term at 256 bits is 2^87.5, under the bet's 90 bits for the first time."},
+        {"k": "hidden cost", "text": "Antonio Sanso puts the hidden factor of his group's L[1/2, 2] algorithm at 2^304, for a total of 2^391 operations on a 256-bit curve, and its crossover with Pollard's rho at about 2,104 bits. He says there may be considerable room for improvement."},
+        {"k": "checked", "text": "None of it is peer-reviewed. Zhang's and Kiltz's papers say no part has been checked and understood by a human. The Ethereum Foundation group's algorithm is not public."},
+        {"k": "the test", "text": "Still unwritten for this bet (see the terms above). On Peter Rizun's terms Eric would need code that breaks a 112-bit curve faster than Pollard's rho. No one has shown that."}
+      ],
+      "chart_note": "Leading term of each attack at 256 bits, in bits. The hidden cost is not drawn; where a source gives the full cost it is on the right. Rho's 2^128 is its full cost.",
+      "steps": [
+        {
+          "date": "2026-12-15",
+          "who": "Kaiyi Zhang (Tsinghua), with OpenAI Codex",
+          "name": "Zhang",
+          "c": "√12",
+          "cv": 3.4641016151377544,
+          "curves": "all elliptic curves",
+          "claim": "A deterministic classical algorithm for elliptic-curve discrete logarithms in L[1/2, √12], which the paper calls, to its authors' knowledge, the first publicly described classical approach to an L[1/2] bound for the general problem.",
+          "full": "not given in the paper; Paul Miller: “a bare 2^151” for secp256k1",
+          "verification": "preprint; the paper says it is primarily AI-generated and that no part has been both checked and understood by a human",
+          "caveat": "The √12 bound rests on a mathematical argument awaiting review. The Lean 4 proof that accompanies it is for a different algorithm with an unspecified constant c. An independent check by daedalus finds the bound gives about 2^157.8 steps on a 256-bit field, against 2^127.8 for Pollard's rho, which stays better up to about 418-bit fields.",
+          "sources": [{"label": "the paper (Hexagon 2612.02490v1, 15 Dec)", "url": "https://hexagonmath.org/2612.02490v1"}, {"label": "repository and Lean proofs", "url": "https://github.com/kzoacn/math"}, {"label": "daedalus's check", "url": "https://github.com/daedalus/kzoacn-math-verification"}]
+        },
+        {
+          "date": "2026-12-16",
+          "who": "Paul Miller; Raullen Chai and Xinxin Fan; Panu Horsmalahti",
+          "name": "Miller; Chai, Fan",
+          "c": "√6",
+          "cv": 2.449489742783178,
+          "curves": "curves with j = 0 or 1728, which include secp256k1",
+          "claim": "secp256k1's extra symmetry (the endomorphism behind the GLV speed-up) lowers Zhang's constant from √12 to √6 on curves of its kind. Miller posted it at 00:28 UTC; Chai and Fan wrote it up the same day; Horsmalahti proposed it as an issue on Zhang's repository and claims no priority.",
+          "full_short": "2^507 in full",
+          "full": "Miller: “Practically still 127 bits (2^107 leading + 2^400 hidden work)”. Chai and Fan: about 2^1,489.6 in full, never below 2^570.7 with their lattice solver",
+          "verification": "posts and repositories; not reviewed",
+          "caveat": "Chai and Fan's note is titled “… and Why Bitcoin Is Still 100% Safe”. Horsmalahti's version is conditional on the other costs of Zhang's paper carrying over, and he says it is not a practical attack on secp256k1.",
+          "sources": [{"label": "Miller, 16 Dec", "url": "https://x.com/paulmillr/status/2132996184528531848"}, {"label": "Chai and Fan", "url": "https://github.com/raullenchai/open-research/tree/main/secp256k1-lhalf"}, {"label": "Horsmalahti, issue #5", "url": "https://github.com/kzoacn/math/issues/5"}]
+        },
+        {
+          "date": "2026-12-16",
+          "who": "Eike Kiltz, with OpenAI Codex 6.3",
+          "name": "Kiltz",
+          "c": "2",
+          "cv": 2.0,
+          "curves": "all elliptic curves",
+          "claim": "Discrete logarithms on arbitrary elliptic curves in L[1/2, 2], improving Zhang's √12. The deterministic version needs the factorization of the group order; a Las Vegas version gets the same time in expectation.",
+          "full": "not given; the abstract says large hidden constants currently make it impractical for P-256 and secp256k1",
+          "verification": "preprint; declared primarily AI-generated, with no part checked and understood by a human",
+          "caveat": "Sanso writes that Kiltz reached the same bound with extensive use of Astra; Kiltz's own page names OpenAI Codex 6.3.",
+          "sources": [{"label": "the paper (Hexagon 2612.03048v1, 16 Dec)", "url": "https://hexagonmath.org/2612.03048v1"}]
+        },
+        {
+          "date": "2026-12-17",
+          "who": "Antonio Sanso and a group of elliptic-curve cryptanalysts working with unreleased frontier models (Ethereum Foundation)",
+          "name": "Sanso's group",
+          "c": "2",
+          "cv": 2.0,
+          "curves": "a 256-bit curve, in his estimate",
+          "claim": "The group had its own algorithm; an idea in Zhang's paper resolved a step it was stuck on, bringing it down to L[1/2, 2]. Sanso calls it “still galactic”.",
+          "full_short": "2^391 in full",
+          "full": "2^(304 + 87) = 2^391 operations and 2^53 memory, “for now”; crossover with Pollard's rho at about 2,104 bits",
+          "verification": "a post; the algorithm is not public, and Sanso says a Lean 4 statement will follow",
+          "caveat": "The day before, Justin Drake told a webinar that a team of seven experts had a much more devastating attack, not yet released, and that institutions holding over a billion dollars should move funds relatively soon. That is known here only from Unchained's report, which says neither account can be checked.",
+          "sources": [{"label": "Sanso, 17 Dec", "url": "https://x.com/asanso/status/2133564920021020885"}, {"label": "Unchained on Drake and Sanso, 17 Dec", "url": "https://unchainedcrypto.com/justin-drake-says-ethereum-foundation-team-has-an-unreleased-elliptic-curve-attack/"}]
+        }
+      ],
+      "before": {
+        "title": "Before the bet",
+        "intro": "What was public when Eric made the offer on 10 December.",
+        "rows": [
+          {"date": "2026-11-24", "text": "Cryptology ePrint 2026/3020 (Liu, Zhang and Ren), then 2026/3187 (Akshima, Bacho and Huang): classical algorithms that beat Pollard's rho in the limit, resting on a tensor construction credited to OpenAI's model, with no effect at real key sizes. Item X7 on the James page.", "sources": [{"label": "2026/3187", "url": "https://eprint.iacr.org/2026/3187"}, {"label": "X7", "url": "/jamesob#item-X7"}]},
+          {"date": "2026-12-03", "text": "Justin Drake: “secp256k1 can no longer be considered unconditionally safe”. He calls his figures speculative best guesses and says the attack's runtime is not public: “It could be a 2^{n/3} attack, a weak L_{1/2} subexponential attack, or something else entirely”, and a 2^{n/3} attack “could degrade security to ~85 bits”.", "sources": [{"label": "Drake, 3 Dec", "url": "https://x.com/drakefjustin/status/2128545577956782355"}]},
+          {"date": "2026-12-05", "text": "Anthropic and OpenAI say their unreleased models found weaknesses in cryptography that protects the internet, without saying which or by how much. Item X4 on the James page.", "sources": [{"label": "the statement", "url": "https://www.anthropic.com/news/joint-statement-cryptography"}, {"label": "X4", "url": "/jamesob#item-X4"}]}
+        ]
+      }
     }
   }
 ]
