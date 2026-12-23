@@ -277,14 +277,14 @@
     "necessary": "arguable",
     "leap": "early sign",
     "qubits": false,
-    "why": "Circuits improved by a model are in a fabricated chip, as with M4. Whether AI was necessary is arguable: the reports describe assistance and a faster schedule. Not verified at the source."
+    "why": "Circuits improved by a model are in a fabricated chip, as with M4. Whether AI was necessary is arguable: the reports describe assistance and a faster schedule. The post was read at the source on 23 Dec 2026; it says some of AMD's changes are in a design sent for manufacturing."
   },
   "M11": {
     "matter": true,
     "necessary": false,
     "leap": "early sign",
     "qubits": false,
-    "why": "A device designed by a model was manufactured, as with M9. People design such devices routinely, so AI was not necessary. Not verified at the source."
+    "why": "A device designed by a model was manufactured, as with M9. People design such devices routinely, so AI was not necessary. The post was read at the source on 23 Dec 2026."
   },
   "M12": {
     "matter": false,
@@ -341,6 +341,20 @@
     "leap": "early sign",
     "qubits": false,
     "why": "A model chose the recipes and people made and cycled the cells. Battery cathodes are the kind of primitive engineering James said to watch. Not a language model, and not reproduced."
+  },
+  "M20": {
+    "matter": true,
+    "necessary": "arguable",
+    "leap": "early sign",
+    "qubits": false,
+    "why": "A real robot did physical tasks under a language model's control, so it reaches step 1. Each task is one that a person does, or a robot built and programmed for that task alone, so necessity is arguable. What is new is one general model doing fifty of them, some on objects it had not seen. Eric rates it an early sign and no more: the only real-robot numbers are OpenAI's own, and nothing new was made."
+  },
+  "M21": {
+    "matter": false,
+    "necessary": "arguable",
+    "leap": "none",
+    "qubits": false,
+    "why": "A processor that exists as code and simulation, so it does not reach step 1. Engineers design such cores already, which makes necessity arguable; the claim is that a model did it from a written specification. M10 is the made counterpart: circuits from OpenAI's earlier models are in a fabricated chip."
   },
   "P1": {
     "matter": true,
@@ -474,5 +488,19 @@
     "leap": "none",
     "qubits": false,
     "why": "A sharper bound in the theory of electrons. Nothing was made."
+  },
+  "P20": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Theory of quantum gravity. Nothing was made or measured, and the model universe is not ours. Eric rates the AI as necessary because the construction came from the model: the authors asked for one, got it, then checked and extended it."
+  },
+  "P21": {
+    "matter": false,
+    "necessary": true,
+    "leap": "none",
+    "qubits": false,
+    "why": "Theory. OpenAI says it could help simulate the Standard Model on quantum computers. That bears on what a quantum computer would be for and not on whether one can be built, and the paper does not mention them. The rigorous proof sits in a supplement the model mostly wrote."
   }
 }
