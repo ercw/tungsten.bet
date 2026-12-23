@@ -393,9 +393,9 @@ h1 {
         <span class="box-t">progress.txt</span><span class="box-t r">as of 23 Dec 2026</span>
         <dl class="kv terms">
           <dt>best attack</dt><dd>Pollard&#x27;s rho, about 2<sup>128</sup> operations, is still the cheapest known way to recover a secp256k1 key once every cost is counted. Nobody has published a method that is cheaper at 256 bits.</dd>
-          <dt>constant</dt><dd>In two days the published constant went from √12 to √6 to 2. With c = 2 the leading term at 256 bits is 2<sup>87.5</sup>, under the bet&#x27;s 90 bits for the first time.</dd>
+          <dt>constant</dt><dd>In two days the published constant went from √12 to √6 to 2, and three groups reached 2 independently: Kiltz, David Burkett and Sanso&#x27;s. With c = 2 the leading term at 256 bits is 2<sup>87.5</sup>, under the bet&#x27;s 90 bits for the first time.</dd>
           <dt>hidden cost</dt><dd>Antonio Sanso puts the hidden factor of his group&#x27;s L[1/2, 2] algorithm at 2<sup>304</sup>, for a total of 2<sup>391</sup> operations on a 256-bit curve, and its crossover with Pollard&#x27;s rho at about 2,104 bits. He says there may be considerable room for improvement.</dd>
-          <dt>checked</dt><dd>None of it is peer-reviewed. Zhang&#x27;s and Kiltz&#x27;s papers say no part has been checked and understood by a human. The Ethereum Foundation group&#x27;s algorithm is not public.</dd>
+          <dt>checked</dt><dd>None of it is peer-reviewed. Zhang&#x27;s and Kiltz&#x27;s papers say no part has been checked and understood by a human. Kiltz&#x27;s result has a Lean 4 formalization by Jacob Sussman, but its end-to-end theorem assumes the paper&#x27;s hardest algebraic-geometry steps. The Ethereum Foundation group&#x27;s algorithm is not public.</dd>
           <dt>the test</dt><dd>Still unwritten for this bet (see the terms above). On Peter Rizun&#x27;s terms Eric would need code that breaks a 112-bit curve faster than Pollard&#x27;s rho. No one has shown that.</dd>
         </dl>
       </div>
@@ -406,6 +406,7 @@ h1 {
         <li class=""><span class="b-when">15 Dec 2026</span><span class="b-name">Zhang · L[1/2, √12]</span><span class="b-track"><span class="b-bar" style="width:91.14%"></span></span><span class="b-val">2<sup>151.5</sup></span></li>
         <li class=""><span class="b-when">16 Dec 2026</span><span class="b-name">Miller; Chai, Fan · L[1/2, √6]</span><span class="b-track"><span class="b-bar" style="width:44.92%"></span></span><span class="b-val">2<sup>107.1</sup> <span class="dim">· 2<sup>507</sup> in full</span></span></li>
         <li class="hot"><span class="b-when">16 Dec 2026</span><span class="b-name">Kiltz · L[1/2, 2]</span><span class="b-track"><span class="b-bar" style="width:24.45%"></span></span><span class="b-val">2<sup>87.5</sup></span></li>
+        <li class="hot"><span class="b-when">16 Dec 2026</span><span class="b-name">Burkett · L[1/2, 2]</span><span class="b-track"><span class="b-bar" style="width:24.45%"></span></span><span class="b-val">2<sup>87.5</sup></span></li>
         <li class="hot"><span class="b-when">17 Dec 2026</span><span class="b-name">Sanso&#x27;s group · L[1/2, 2]</span><span class="b-track"><span class="b-bar" style="width:24.45%"></span></span><span class="b-val">2<sup>87.5</sup> <span class="dim">· 2<sup>391</sup> in full</span></span></li>
         <li class="axis" aria-hidden="true"><span></span><span></span><span class="b-ticks"><span style="left:0.00%">64</span><span style="left:27.08%">90</span><span style="left:66.67%">128</span><span style="left:100.00%">160</span></span><span class="dim">bits</span></li>
         </ol>
@@ -437,14 +438,25 @@ h1 {
           </dl>
         </li>
         <li class="step">
-          <h3><span class="dim">16 Dec 2026</span> Eike Kiltz, with OpenAI Codex 6.3</h3>
+          <h3><span class="dim">16 Dec 2026</span> Eike Kiltz, “Joint with GPT Astra 6.3”</h3>
           <dl class="kv terms">
             <dt>constant</dt><dd><b>L[1/2, 2]</b> on all elliptic curves</dd>
-            <dt>claim</dt><dd>Discrete logarithms on arbitrary elliptic curves in L[1/2, 2], improving Zhang&#x27;s √12. The deterministic version needs the factorization of the group order; a Las Vegas version gets the same time in expectation.</dd>
+            <dt>claim</dt><dd>Discrete logarithms on arbitrary elliptic curves in L[1/2, 2], improving Zhang&#x27;s √12. The deterministic version needs the factorization of the group order; a Las Vegas version gets the same time in expectation. Kiltz&#x27;s post: “No practical implications (huge constants).”</dd>
             <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: not given; the abstract says large hidden constants currently make it impractical for P-256 and secp256k1</dd>
-            <dt>status</dt><dd>preprint; declared primarily AI-generated, with no part checked and understood by a human</dd>
-            <dt>caveat</dt><dd class="cav">Sanso writes that Kiltz reached the same bound with extensive use of Astra; Kiltz&#x27;s own page names OpenAI Codex 6.3.</dd>
-            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.03048v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.03048v1, 16 Dec)]</a></dd>
+            <dt>status</dt><dd>preprint; the paper page declares it primarily AI-generated, with no part checked and understood by a human. On 17 Dec Jacob Sussman published a Lean 4 formalization, which Kiltz shared; in it the end-to-end theorem takes the paper&#x27;s abelian-scheme and Siegel-modular-form steps as a stated hypothesis, because Mathlib does not have them yet</dd>
+            <dt>caveat</dt><dd class="cav">Kiltz&#x27;s post names GPT Astra 6.3, as Sanso&#x27;s does; the paper page&#x27;s declared tool reads OpenAI Codex 6.3. Sussman&#x27;s repository also proves, in its own Theorem E, that the idealized floor of this kind of attack at 256 bits stays above 135 bits, so that secp256k1 and P-256 “remain safe against this paradigm”, while P-521 would cross below Pollard&#x27;s rho. That repository was not built here.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.03048v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.03048v1, 16 Dec)]</a> <a class="x" href="https://x.com/crypto_theory" target="_blank" rel="noopener">[Kiltz on x.com, 16 and 17 Dec]</a> <a class="x" href="https://github.com/jacobalansussman/ec-dlog-lhalf2-lean" target="_blank" rel="noopener">[Sussman&#x27;s Lean 4 formalization]</a></dd>
+          </dl>
+        </li>
+        <li class="step">
+          <h3><span class="dim">16 Dec 2026</span> David Burkett, with an AI agent</h3>
+          <dl class="kv terms">
+            <dt>constant</dt><dd><b>L[1/2, 2]</b> on Zhang&#x27;s method, in general</dd>
+            <dt>claim</dt><dd>Burkett: “My clanker hasn&#x27;t found anything too insane yet, but it was able to get Zhang&#x27;s method down to L[1/2,2]. So that&#x27;s fun, but still doesn&#x27;t lead to any kind of practical break.” A third reaching of the same constant, the same day as Kiltz.</dd>
+            <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: not given; “still doesn&#x27;t lead to any kind of practical break”</dd>
+            <dt>status</dt><dd>a post; no write-up of the method was found</dd>
+            <dt>caveat</dt><dd class="cav">Known here from a screenshot of the post. Tim Ruffing quoted it on 16 Dec.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://x.com/DavidBurkett38" target="_blank" rel="noopener">[Burkett on x.com, 16 Dec]</a></dd>
           </dl>
         </li>
         <li class="step">
