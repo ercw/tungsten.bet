@@ -203,7 +203,7 @@
           "full": "not given; the abstract says large hidden constants currently make it impractical for P-256 and secp256k1",
           "verification": "preprint; the paper page declares it primarily AI-generated, with no part checked and understood by a human. On 17 Dec Jacob Sussman published a Lean 4 formalization, which Kiltz shared; in it the end-to-end theorem takes the paper's abelian-scheme and Siegel-modular-form steps as a stated hypothesis, because Mathlib does not have them yet",
           "caveat": "Kiltz's post names GPT Astra 6.3, as Sanso's does; the paper page's declared tool reads OpenAI Codex 6.3. Sussman's repository also proves, in its own Theorem E, that the idealized floor of this kind of attack at 256 bits stays above 135 bits, so that secp256k1 and P-256 “remain safe against this paradigm”, while P-521 would cross below Pollard's rho. That repository was not built here.",
-          "sources": [{"label": "the paper (Hexagon 2612.03048v1, 16 Dec)", "url": "https://hexagonmath.org/2612.03048v1"}, {"label": "Kiltz on x.com, 16 and 17 Dec", "url": "https://x.com/crypto_theory"}, {"label": "Sussman's Lean 4 formalization", "url": "https://github.com/jacobalansussman/ec-dlog-lhalf2-lean"}]
+          "sources": [{"label": "the paper (Hexagon 2612.03048v1, 16 Dec)", "url": "https://hexagonmath.org/2612.03048v1"}, {"label": "Kiltz, 16 Dec", "url": "https://x.com/crypto_theory/status/2133297832375541942"}, {"label": "Kiltz on the Lean proof, 17 Dec", "url": "https://x.com/crypto_theory/status/2133612764912578988"}, {"label": "Sussman's Lean 4 formalization", "url": "https://github.com/jacobalansussman/ec-dlog-lhalf2-lean"}]
         },
         {
           "date": "2026-12-16",
@@ -214,9 +214,9 @@
           "curves": "Zhang's method, in general",
           "claim": "Burkett: “My clanker hasn't found anything too insane yet, but it was able to get Zhang's method down to L[1/2,2]. So that's fun, but still doesn't lead to any kind of practical break.” A third reaching of the same constant, the same day as Kiltz.",
           "full": "not given; “still doesn't lead to any kind of practical break”",
-          "verification": "a post; no write-up of the method was found",
-          "caveat": "Known here from a screenshot of the post. Tim Ruffing quoted it on 16 Dec.",
-          "sources": [{"label": "Burkett on x.com, 16 Dec", "url": "https://x.com/DavidBurkett38"}]
+          "verification": "a post",
+          "caveat": "Posted at 19:55 UTC, half an hour before Kiltz's post. Tim Ruffing replied to Kiltz's post with a link to it and no other words. No write-up of Burkett's method was found.",
+          "sources": [{"label": "Burkett, 16 Dec", "url": "https://x.com/DavidBurkett38/status/2133289882092990630"}, {"label": "Ruffing's reply to Kiltz", "url": "https://x.com/real_or_random/status/2133311924037386407"}]
         },
         {
           "date": "2026-12-17",

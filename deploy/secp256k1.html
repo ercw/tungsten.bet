@@ -445,7 +445,7 @@ h1 {
             <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: not given; the abstract says large hidden constants currently make it impractical for P-256 and secp256k1</dd>
             <dt>status</dt><dd>preprint; the paper page declares it primarily AI-generated, with no part checked and understood by a human. On 17 Dec Jacob Sussman published a Lean 4 formalization, which Kiltz shared; in it the end-to-end theorem takes the paper&#x27;s abelian-scheme and Siegel-modular-form steps as a stated hypothesis, because Mathlib does not have them yet</dd>
             <dt>caveat</dt><dd class="cav">Kiltz&#x27;s post names GPT Astra 6.3, as Sanso&#x27;s does; the paper page&#x27;s declared tool reads OpenAI Codex 6.3. Sussman&#x27;s repository also proves, in its own Theorem E, that the idealized floor of this kind of attack at 256 bits stays above 135 bits, so that secp256k1 and P-256 “remain safe against this paradigm”, while P-521 would cross below Pollard&#x27;s rho. That repository was not built here.</dd>
-            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.03048v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.03048v1, 16 Dec)]</a> <a class="x" href="https://x.com/crypto_theory" target="_blank" rel="noopener">[Kiltz on x.com, 16 and 17 Dec]</a> <a class="x" href="https://github.com/jacobalansussman/ec-dlog-lhalf2-lean" target="_blank" rel="noopener">[Sussman&#x27;s Lean 4 formalization]</a></dd>
+            <dt>sources</dt><dd><a class="x" href="https://hexagonmath.org/2612.03048v1" target="_blank" rel="noopener">[the paper (Hexagon 2612.03048v1, 16 Dec)]</a> <a class="x" href="https://x.com/crypto_theory/status/2133297832375541942" target="_blank" rel="noopener">[Kiltz, 16 Dec]</a> <a class="x" href="https://x.com/crypto_theory/status/2133612764912578988" target="_blank" rel="noopener">[Kiltz on the Lean proof, 17 Dec]</a> <a class="x" href="https://github.com/jacobalansussman/ec-dlog-lhalf2-lean" target="_blank" rel="noopener">[Sussman&#x27;s Lean 4 formalization]</a></dd>
           </dl>
         </li>
         <li class="step">
@@ -454,9 +454,9 @@ h1 {
             <dt>constant</dt><dd><b>L[1/2, 2]</b> on Zhang&#x27;s method, in general</dd>
             <dt>claim</dt><dd>Burkett: “My clanker hasn&#x27;t found anything too insane yet, but it was able to get Zhang&#x27;s method down to L[1/2,2]. So that&#x27;s fun, but still doesn&#x27;t lead to any kind of practical break.” A third reaching of the same constant, the same day as Kiltz.</dd>
             <dt>at 256 bits</dt><dd>leading term 2<sup>87.5</sup> <b class="hot">· under 90</b>. Full cost: not given; “still doesn&#x27;t lead to any kind of practical break”</dd>
-            <dt>status</dt><dd>a post; no write-up of the method was found</dd>
-            <dt>caveat</dt><dd class="cav">Known here from a screenshot of the post. Tim Ruffing quoted it on 16 Dec.</dd>
-            <dt>sources</dt><dd><a class="x" href="https://x.com/DavidBurkett38" target="_blank" rel="noopener">[Burkett on x.com, 16 Dec]</a></dd>
+            <dt>status</dt><dd>a post</dd>
+            <dt>caveat</dt><dd class="cav">Posted at 19:55 UTC, half an hour before Kiltz&#x27;s post. Tim Ruffing replied to Kiltz&#x27;s post with a link to it and no other words. No write-up of Burkett&#x27;s method was found.</dd>
+            <dt>sources</dt><dd><a class="x" href="https://x.com/DavidBurkett38/status/2133289882092990630" target="_blank" rel="noopener">[Burkett, 16 Dec]</a> <a class="x" href="https://x.com/real_or_random/status/2133311924037386407" target="_blank" rel="noopener">[Ruffing&#x27;s reply to Kiltz]</a></dd>
           </dl>
         </li>
         <li class="step">
