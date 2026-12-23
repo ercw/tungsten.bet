@@ -9,6 +9,8 @@ The data is the source of truth:
     data/bets.json    Eric's tungsten bets: the cubes he has announced winning, and the open ones
     data/cubes.json   one page per won cube: the terms and the thread
     data/open.json    one page per open bet that is a thread, not a dataset: terms, thread, anything written beside it
+    data/incoming.json  one page per bet that is settled while its cube has not arrived (tungsten.bet/ziggamon):
+                      terms and the story, in the page's own words
     data/posts.json   the text of every post those pages quote, as fetched from x.com
     data/hexicans.json  the money bets with HEX and PulseChain holders (tungsten.bet/hexicans)
     data/pls_daily.json PLS daily prices from PulseX, launch to the last deadline
@@ -16,8 +18,10 @@ The templates hold everything else:
     build/template.html   the James page; /*ITEMS*/ and /*LADDER*/ are replaced by the data blocks
     build/root.html       the front page; /*STYLE*/ takes the James page's stylesheet so the two stay
                           in one visual system, /*SHELF*/ the pyramid of cubes, /*TROPHIES*/ the cubes won,
-                          /*OPEN*/ the open bets, one box each, /*RECORD*/ the tally
-    build/cube.html       one cube page (tungsten.bet/adam and the others), filled from cubes.json and posts.json
+                          /*INCOMING*/ the cubes owed but not here yet, /*OPEN*/ the open bets, one box each,
+                          /*RECORD*/ the tally
+    build/cube.html       one cube page (tungsten.bet/adam and the others), filled from cubes.json and posts.json;
+                          an incoming cube's page uses it too, with its story where the thread would be
     build/bet.html        one open-bet page (tungsten.bet/secp256k1), filled from open.json and posts.json
     build/cube.js         the ASCII cube renderer, pasted into every page where /*CUBE*/ stands
     build/hexicans.html   the money-bets page; build/assets/ holds the HEX and PulseChain logos it draws as ASCII
@@ -49,6 +53,10 @@ def load_open():
     return json.loads((DATA / "open.json").read_text(encoding="utf-8"))
 
 
+def load_incoming():
+    return json.loads((DATA / "incoming.json").read_text(encoding="utf-8"))
+
+
 def items_block(items):
     return "[\n" + ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in items) + "\n]"
 
@@ -69,7 +77,7 @@ def build_exhibit(items, ladder):
             .replace("/*CUBE*/", cube_js(), 1))
 
 
-STATUS = {"won": ("WON", "won"), "lost": ("LOST", "lost"), "open": ("OPEN", "open")}
+STATUS = {"won": ("WON", "won"), "lost": ("LOST", "lost"), "incoming": ("INCOMING", "incoming"), "open": ("OPEN", "open")}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -77,6 +85,12 @@ def day(d):
     """2024-01-15 -> 15 Jan 2024"""
     y, m, dd = d.split("-")
     return f"{int(dd)} {MON[int(m) - 1]} {y}"
+
+
+def month(d):
+    """2026-04 -> Apr 2026"""
+    y, m = d.split("-")[:2]
+    return f"{MON[int(m) - 1]} {y}"
 
 
 def who(b):
@@ -126,11 +140,42 @@ def open_card(b):
       </div>"""
 
 
+def incoming_card(b, title):
+    """One cube that is owed but has not arrived, on the front page: who owes it, the link to its page, and the bet."""
+    page = H.escape(b["page"])
+    return f"""      <div class="box dbl open-card">
+        <span class="box-t">#tungsten-bet</span><span class="box-t r">settled {month(b["settled"])}, cube not here yet</span>
+        <ol class="open-list">
+<li id="bet-{H.escape(b["id"])}"><span class="when">{day(b["opened"])} <span class="dim">→ {month(b["settled"])}</span></span><span>{who(b)}: {H.escape(title)}</span></li>
+        </ol>
+        <a class="big-link" href="{page}">[ tungsten.bet{page} ]</a>
+        <p>{H.escape(b["blurb"])}</p>
+      </div>"""
+
+
+def incoming_section(bets):
+    """The front page's section for cubes that are owed. Nothing at all when none is."""
+    owed = [b for b in bets if b["status"] == "incoming"]
+    if not owed:
+        return ""
+    titles = {c["bet"]: c["title"] for c in load_incoming()}
+    return f"""  <section aria-labelledby="inc-h">
+    <h2 class="rule-h" id="inc-h"><span>Incoming</span><span class="fill" aria-hidden="true"></span></h2>
+    <div class="open-cards">
+{chr(10).join(incoming_card(b, titles[b["id"]]) for b in owed)}
+    </div>
+  </section>
+
+"""
+
+
 def slot(n, b):
     """One cube in the pyramid. Each links to its own page."""
     handle = H.escape(b["counterparty"]["handle"])
     if b["status"] == "open":
         href, cls, when = H.escape(b["page"]), "slot wip", "in progress"
+    elif b["status"] == "incoming":
+        href, cls, when = H.escape(b["page"]), "slot wip", "incoming"
     else:
         href, cls, when = H.escape(b["page"]), "slot", day(b["announced"]).split(" ", 1)[1]
     return (f'<a class="{cls}" href="{href}"><canvas class="cubelet" aria-hidden="true"></canvas>'
@@ -138,10 +183,11 @@ def slot(n, b):
 
 
 def shelf(bets):
-    """The won cubes, oldest at the base, stacked as a pyramid; the open bets sit on top, still in progress.
+    """The won cubes, oldest at the base, stacked as a pyramid; then the cubes owed but not here yet; the open
+    bets sit on top, still in progress.
     Tiers are emitted bottom first (CSS reverses them), so the reading order runs #1, #2, #3 ..."""
     won = sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"])
-    cubes = won + [b for b in bets if b["status"] == "open"]
+    cubes = won + [b for b in bets if b["status"] == "incoming"] + [b for b in bets if b["status"] == "open"]
     base = 1
     while base * (base + 1) // 2 < len(cubes):
         base += 1
@@ -162,11 +208,12 @@ def record(bets):
 def build_root(bets):
     tpl = (BUILD / "root.html").read_text(encoding="utf-8")
     style = stylesheet()
-    for ph in ("/*STYLE*/", "/*SHELF*/", "/*TROPHIES*/", "/*OPEN*/", "/*RECORD*/", "/*SOURCES*/", "/*CUBE*/"):
+    for ph in ("/*STYLE*/", "/*SHELF*/", "/*TROPHIES*/", "/*INCOMING*/", "/*OPEN*/", "/*RECORD*/", "/*SOURCES*/", "/*CUBE*/"):
         assert tpl.count(ph) == 1, f"root placeholder {ph} missing"
     n = record(bets)
     tally = (f'<b>{n["won"]}</b> cubes won &nbsp;·&nbsp; <b class="{"hot" if n["lost"] else ""}">{n["lost"]}</b> lost'
-             f' &nbsp;·&nbsp; <b>{n["open"]}</b> open')
+             + (f' &nbsp;·&nbsp; <b>{n["incoming"]}</b> incoming' if n["incoming"] else "")
+             + f' &nbsp;·&nbsp; <b>{n["open"]}</b> open')
     won = sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"])
     lost = [b for b in bets if b["status"] == "lost"]
     trophies = "\n".join(trophy_row(b) for b in won + lost)
@@ -177,7 +224,7 @@ def build_root(bets):
             if s["url"] not in seen:
                 seen.add(s["url"])
                 srcs.append(f'<li><a href="{H.escape(s["url"])}" target="_blank" rel="noopener">{H.escape(s["label"])}</a> <span class="dim">{H.escape(s["url"])}</span></li>')
-    return (tpl.replace("/*STYLE*/", style, 1).replace("/*TROPHIES*/", trophies, 1).replace("/*OPEN*/", opened, 1)
+    return (tpl.replace("/*STYLE*/", style, 1).replace("/*TROPHIES*/", trophies, 1).replace("/*INCOMING*/\n", incoming_section(bets), 1).replace("/*OPEN*/", opened, 1)
             .replace("/*RECORD*/", tally, 1).replace("/*SOURCES*/", "\n".join(srcs), 1)
             .replace("/*SHELF*/", shelf(bets), 1).replace("/*CUBE*/", cube_js(), 1))
 
@@ -214,7 +261,8 @@ def log_row(e, posts):
 
 
 def collection_nav(bets, cubes, here):
-    """The list at the foot of every bet page: each cube won, then the bets still open. `here` is the bet the page is about."""
+    """The list at the foot of every bet page: each cube won, then the cubes owed but not here yet, then the bets
+    still open. `here` is the bet the page is about."""
     nav = []
     for w in sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"]):
         cw = next(x for x in cubes if x["bet"] == w["id"])
@@ -223,6 +271,14 @@ def collection_nav(bets, cubes, here):
             nav.append(f'        <li><span class="n">#{w["n"]}</span><span aria-current="page">{label} <span class="here">(this page)</span></span></li>')
         else:
             nav.append(f'        <li><span class="n">#{w["n"]}</span><a href="{H.escape(w["page"])}">{label}</a></li>')
+    owed = [b for b in bets if b["status"] == "incoming"]
+    titles = {c["bet"]: c["title"] for c in load_incoming()} if owed else {}
+    for i in owed:
+        label = H.escape(i["counterparty"].get("name") or "@" + i["counterparty"]["handle"]) + f' <span class="dim">· {H.escape(titles[i["id"]])}</span>'
+        if i["id"] == here:
+            nav.append(f'        <li><span class="n">next</span><span aria-current="page">{label} <span class="here">(this page, incoming)</span></span></li>')
+        else:
+            nav.append(f'        <li><span class="n">next</span><a href="{H.escape(i["page"])}">{label} <span class="dim">· incoming</span></a></li>')
     for o in (b for b in bets if b["status"] == "open"):
         label = H.escape(o["counterparty"].get("name") or "@" + o["counterparty"]["handle"]) + ' <span class="dim">· still open, not a cube yet</span>'
         if o["id"] == here:
@@ -263,6 +319,90 @@ def build_cube_pages(bets, cubes, posts):
             html = html.replace(ph, v, 1)
         assert html.count("/*CUBE*/") == 1, "cube placeholder /*CUBE*/ missing"
         pages[DEPLOY / f'{c["route"]}.html'] = html.replace("/*CUBE*/", cube_js(), 1)
+    return pages
+
+
+STORY_CSS = """
+/* an incoming cube's page: the story */
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; max-width: 76ch; }
+.beat { display: grid; gap: 10px; }
+.beat h3 { margin: 0; font-family: var(--pixel); font-weight: 400; font-size: 28px; line-height: 1; text-shadow: var(--glow); }
+.beat h3 .when { font-family: var(--mono); font-size: 12px; color: var(--dim); text-shadow: none; margin-left: 1ch; white-space: nowrap; }
+.beat p { max-width: 70ch; }
+.ex { margin: 4px 0 0; display: grid; gap: 6px; justify-items: start; }
+.ex a { display: block; background: none; }
+.ex img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); background: #000;
+  filter: sepia(1) saturate(1.9) hue-rotate(-14deg) brightness(0.92) contrast(1.08); }
+.ex a:hover img, .ex a:focus-visible img { filter: none; }
+.ex.small img { max-width: 240px; }
+.ex figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); max-width: 64ch; }
+.story-note { color: var(--dim); font-size: 13px; max-width: 70ch; }
+@media (max-width: 720px) { .beat h3 { font-size: 24px; } .ex.small img { max-width: 200px; } }"""
+
+
+def story_beat(b, route):
+    ex = ""
+    if b.get("ex"):
+        e = b["ex"]
+        ex = (f'<figure class="ex {H.escape(e["cls"])}"><a href="{H.escape(e["href"])}" target="_blank" rel="noopener">'
+              f'<img src="/img/{H.escape(route)}/{H.escape(e["file"])}" alt="{H.escape(e["alt"])}" loading="lazy"></a>'
+              f'<figcaption>{H.escape(e["cap"])}</figcaption></figure>')
+    return (f'      <li class="beat"><h3>{H.escape(b["label"])} <a class="when" href="{H.escape(b["url"])}" target="_blank" rel="noopener">[{H.escape(b["when"])}]</a></h3>'
+            f'<p>{H.escape(b["text"])}</p>{ex}</li>')
+
+
+def build_incoming_pages(bets, cubes, incoming):
+    """One page per bet that is settled while its cube has not arrived, at tungsten.bet/<route>. Such a bet has
+    no public thread to quote, so the page tells it in its own words: the terms, then the story, each date
+    linked to its source. The page is the cube page with the story where the thread would be."""
+    tpl = (BUILD / "cube.html").read_text(encoding="utf-8")
+    by_bet = {b["id"]: b for b in bets}
+    order = [b["id"] for b in sorted((b for b in bets if b["status"] == "won"), key=lambda b: b["n"])] + [b["id"] for b in bets if b["status"] == "incoming"]
+    pages = {}
+    for c in incoming:
+        b = by_bet[c["bet"]]
+        y, m, d = c["as_of"].split("-")
+        terms = c["terms"] + [{"k": "status", "text": f"Incoming. Not received as of {int(d)} {MON_LONG[int(m) - 1]} {y}."}]
+        story = c["story"]
+        fill = {
+            "/*TITLE*/": H.escape(f'Incoming cube: {c["title"]} · tungsten.bet'),
+            "/*DESC*/": H.escape(c["lede"]),
+            "/*ROUTE*/": H.escape(c["route"]),
+            "/*CAP*/": "incoming, not received yet",
+            "/*KICKER*/": "An incoming tungsten cube",
+            "/*H1*/": H.escape(c["title"]),
+            "/*LEDE*/": H.escape(c["lede"]),
+            "/*META*/": f"Owed by {who(b)}. Not in the collection until it arrives.",
+            "/*TERMS*/": "\n".join(f'        <dt>{H.escape(t["k"])}</dt><dd>{H.escape(t["text"])}</dd>' for t in terms),
+            "/*LOG*/": "",
+            "/*NAV*/": collection_nav(bets, cubes, c["bet"]),
+            "/*TURN*/": f'{0.4 + (order.index(b["id"]) + 1) * 1.37:.2f}',
+            "/*STYLE*/": stylesheet() + "\n" + STORY_CSS,
+        }
+        html = tpl
+        for ph, v in fill.items():
+            assert html.count(ph) == 1, f"cube placeholder {ph} missing"
+            html = html.replace(ph, v, 1)
+        assert html.count("/*CUBE*/") == 1, "cube placeholder /*CUBE*/ missing"
+        html = html.replace("/*CUBE*/", cube_js(), 1)
+        # The thread section becomes the story.
+        a = html.index('  <section aria-labelledby="log-h">')
+        z = html.index("  </section>\n", a) + len("  </section>\n")
+        html = html[:a] + f"""  <section aria-labelledby="story-h">
+    <h2 class="rule-h" id="story-h"><span>{H.escape(story["title"])}</span><span class="fill" aria-hidden="true"></span></h2>
+    <ol class="story">
+{chr(10).join(story_beat(x, c["route"]) for x in story["beats"])}
+    </ol>
+    <p class="story-note">{H.escape(story["note"])}</p>
+  </section>
+""" + html[z:]
+        for old, new in (
+            ('<span class="box-t r">from x.com</span>', '<span class="box-t r">from Eric\'s records</span>'),
+            ("Cubes.make(document.getElementById('cube'), { heat: 0.55,", "Cubes.make(document.getElementById('cube'), { heat: 1,"),
+        ):
+            assert html.count(old) == 1, f"cube template lost {old[:40]!r}"
+            html = html.replace(old, new, 1)
+        pages[DEPLOY / f'{c["route"]}.html'] = html
     return pages
 
 
@@ -733,6 +873,8 @@ def main(argv):
     out.update(build_cube_pages(bets, cubes, posts))
     opens = load_open()
     out.update(build_open_pages(bets, cubes, opens, posts))
+    incoming = load_incoming()
+    out.update(build_incoming_pages(bets, cubes, incoming))
     out[DEPLOY / "hexicans.html"] = build_hexicans(posts)
     if "--check" in argv:
         stale = [p.name for p, s in out.items() if not p.exists() or p.read_text(encoding="utf-8") != s]
@@ -743,7 +885,7 @@ def main(argv):
     for p, s in out.items():
         p.write_text(s, encoding="utf-8")
         print(f"wrote {p.relative_to(ROOT)} ({len(s):,} bytes)")
-    print(f"{len(items)} items, {len(ladder)} ladder rows, {len(bets)} bets, {len(cubes)} cube pages, {len(opens)} open-bet pages, {len(posts)} archived posts")
+    print(f"{len(items)} items, {len(ladder)} ladder rows, {len(bets)} bets, {len(cubes)} cube pages, {len(opens)} open-bet pages, {len(incoming)} incoming-cube pages, {len(posts)} archived posts")
 
 
 if __name__ == "__main__":

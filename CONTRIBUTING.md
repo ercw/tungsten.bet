@@ -44,6 +44,8 @@ Then add the item's row to `data/ladder.json` (`matter`, `necessary` true/false/
 
 Such a page keeps two things apart. A bet is on when Eric has said so in public, and the page names that person and nobody else. Terms someone proposed are that person's terms until both sides accept them, and the page says which points are still open.
 
+A bet that is settled while its cube has not arrived goes in as `incoming`, with `opened`, `settled` (the month) and a `blurb`, and its page in `data/incoming.json`. Such a bet may have no public thread: the one there now was made in a private Slack. Its page quotes no private message. It gives the terms and the story in the page's own words, says they are from Eric's records, and links every date in the story to a public source. The pictures it shows go in `deploy/img/<route>/`. When the cube arrives and Eric announces it, the bet becomes `won` with the next number, quoting that post like every other row, and gets a page in `cubes.json`.
+
 A document posted as pictures goes into `posts.json` as `image_text`, typed out exactly, with exponents written `2^90`. The page sets it as text from `open.json`, and the checks fail if the two differ. The pictures themselves go in `deploy/img/<route>/`.
 
 ## Build and check

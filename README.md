@@ -4,6 +4,7 @@ Eric Wall bets a tungsten cube against people who are sure. The claim is public,
 
 - **tungsten.bet** — what this is, how it works, and the record.
 - **tungsten.bet/adam, /keroles, /bitcoinerrrrr, /brad, /midas** — one page per cube won: the terms in both sides' words and the thread with times.
+- **tungsten.bet/ziggamon** — a cube that is owed but has not arrived: the 2017 bet with Sergej Kotliar on whether a Bitcoin Cash upgrade would leave two coins, settled in April 2026, told from Eric's records with the chain's history from the Internet Archive.
 - **tungsten.bet/jamesob** — the open bet with James O'Beirne (31 May 2025 → 31 May 2028): the AI results since the bet, rated step by step against the test James named, with the results from before the bet in a section of their own and a source and a caveat on every item.
 - **tungsten.bet/secp256k1** — the open bet with Gwart (10 Dec 2026 → 10 Dec 2028) that 256-bit ECDSA keys are reduced to 90 bits of effective security or less: the thread, the two pages of terms Peter Rizun wrote for the same bet and where that stands, and the others who asked to join.
 
@@ -14,16 +15,17 @@ Corrections are welcome as pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md
 ```
 data/items.json      the items on the James page (the source of truth; edit here)
 data/ladder.json     the author's four ladder ratings per item
-data/bets.json       the cubes won and the open bets, on the front page
+data/bets.json       the cubes won, the cubes owed and the open bets, on the front page
 data/cubes.json      one page per cube won: terms and thread
 data/open.json       one page per open bet that is a thread (secp256k1): terms, thread, a document posted beside it
+data/incoming.json   one page per cube that is owed but has not arrived (ziggamon): terms and the story
 data/posts.json      the text of every post the bet pages quote, as fetched from x.com
 build/template.html  the James page template; build/root.html the front page template
 build/cube.html      the cube page template; build/cube.js the ASCII cube every page draws
 build/bet.html       the open-bet page template
 build/assemble.py    builds deploy/ from data/ and build/
 build/published/     a page published by hand ahead of its data; shipped as it is until that data changes
-deploy/              what Vercel serves: index.html, jamesob.html, secp256k1.html, the five cube pages, img/, vercel.json
+deploy/              what Vercel serves: index.html, jamesob.html, secp256k1.html, ziggamon.html, the five cube pages, img/, vercel.json
 tests/               check_static.py (data, built pages, page rules); check_revision.py (PR rules)
 SOURCES.md           the primary-source passages behind the corrections on the James page
 ```

@@ -74,6 +74,16 @@
     ]
   },
   {
+    "id": "ziggamon",
+    "status": "incoming",
+    "page": "/ziggamon",
+    "opened": "2017-11-13",
+    "settled": "2026-04",
+    "counterparty": {"handle": "ziggamon", "name": "Sergej Kotliar"},
+    "stake": "a 1.5-inch tungsten cube",
+    "blurb": "In November 2017 Sergej Kotliar bet that a Bitcoin Cash upgrade would leave two Bitcoin Cash coins trading side by side, and Eric gave him 3:1 that it would not. The old chain lived on as Bitcoin Clashic until 2023 without reaching any exchange the bet named. In April 2026 both agreed it was dead, and Sergej took a tungsten cube in place of the 3,000 SEK he owed. The bet was made in a private Slack, so the page is told from Eric's records, with the chain's own history from the Internet Archive. The cube has not arrived yet."
+  },
+  {
     "id": "jamesob",
     "status": "open",
     "opened": "2025-05-31",
